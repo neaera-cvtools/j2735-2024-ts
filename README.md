@@ -41,4 +41,5 @@ npm run build
 
 ## License
 
-Copyright 2026 Neaera Consulting LLC.  Licensed under the Apache License 2.0 with the LLVM Exceptions, in [LICENSE](LICENSE).
+Copyright 2026 Neaera Consulting LLC.  Licensed under the [Apache License 2.0](LICENSE).  The runtime that `build` puts in `dist` has its own license, the
+Apache License 2.0 with the LLVM Exceptions.
