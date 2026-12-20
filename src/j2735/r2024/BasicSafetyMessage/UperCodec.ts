@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 import { BitBuffer, Bounds, UperRuntime, present } from "../../../../../asn1ts-runtime/src/index.ts";
@@ -581,7 +595,7 @@ export function decodeSupplementalVehicleExtensions(bits: BitBuffer): $.Suppleme
     let trailers: $Common.TrailersJ2945Slash1B | undefined = undefined;
     let schoolBus: $Common.SchoolBusJ2945Slash1C | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -674,7 +688,7 @@ export function encodeSupplementalVehicleExtensions(bits: BitBuffer, value: $.Su
         encodeSupplementalVehicleExtensions_SequenceOfRegional(bits, regional);
     }
     if (fhwaVehicleClassPresent || trailersPresent || schoolBusPresent) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 2);
+        UperRuntime.appendNormallySmallLength(bits, 3);
         bits.append((fhwaVehicleClassPresent ? 1 : 0), 1);
         bits.append((trailersPresent ? 1 : 0), 1);
         bits.append((schoolBusPresent ? 1 : 0), 1);
@@ -951,7 +965,7 @@ export function decodeVehicleData(bits: BitBuffer): $.VehicleData {
     let axles: $Common.Axles | undefined = undefined;
     let leanAngle: number | undefined = undefined;
     if (extensions) {
-        const count = UperRuntime.consumeNormallySmallWholeNumber(bits) + 1;
+        const count = UperRuntime.consumeNormallySmallLength(bits);
         const bitmap = bits.consume(count);
         if (0 < count && bitmap.get(0)) {
             const content = UperRuntime.consumeOpenType(bits);
@@ -1010,7 +1024,7 @@ export function encodeVehicleData(bits: BitBuffer, value: $.VehicleData): void {
         UperRuntime.appendInteger(bits, doNotUse, BOUNDS_23, "TrailerWeight");
     }
     if (trailerPresentPresent || pivotPointPresent || axlesPresent || leanAnglePresent) {
-        UperRuntime.appendNormallySmallWholeNumber(bits, 3);
+        UperRuntime.appendNormallySmallLength(bits, 4);
         bits.append((trailerPresentPresent ? 1 : 0), 1);
         bits.append((pivotPointPresent ? 1 : 0), 1);
         bits.append((axlesPresent ? 1 : 0), 1);

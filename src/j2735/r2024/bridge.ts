@@ -4,11 +4,25 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
-import { JerException, JerRuntime, Oer, Uper, checkConstraints, jsonObject, parseJson, writeJson }
+import { Aper, Ber, Der, JerException, JerRuntime, Oer, Uper, checkConstraints, jsonObject, parseJson, writeJson }
     from "../../../../asn1ts-runtime/src/index.ts";
-import type { Checked, JerType, JsonValue, OerType,
+import type { AperType, BerType, Checked, JerType, JsonValue, OerType,
         UperType } from "../../../../asn1ts-runtime/src/index.ts";
 
 import * as m0_Checks from "./AddGrpB/Checks.ts";
@@ -187,6 +201,8 @@ interface Entry {
     readonly name: string;
     readonly uper?: UperType<unknown>;
     readonly oer?: OerType<unknown>;
+    readonly ber?: BerType<unknown>;
+    readonly aper?: AperType<unknown>;
     readonly jer: JerType<unknown>;
     readonly checked: Checked<unknown>;
 }
@@ -217,6 +233,9 @@ function fromHex(entry: Entry, encoding: string, hex: string): unknown {
     switch (encoding) {
         case "uper": return Uper.decodeHex(entry.uper ?? none(entry, "UPER"), hex);
         case "oer": return Oer.decodeHex(entry.oer ?? none(entry, "OER"), hex);
+        case "ber": return Ber.decodeHex(entry.ber ?? none(entry, "BER"), hex);
+        case "der": return Der.decodeHex(entry.ber ?? none(entry, "BER"), hex);
+        case "aper": return Aper.decodeHex(entry.aper ?? none(entry, "aligned PER"), hex);
         default: throw new RangeError(`No encoding ${encoding}`);
     }
 }
@@ -225,6 +244,9 @@ function toHex(entry: Entry, encoding: string, value: unknown): string {
     switch (encoding) {
         case "uper": return Uper.encodeHex(entry.uper ?? none(entry, "UPER"), value);
         case "oer": return Oer.encodeHex(entry.oer ?? none(entry, "OER"), value);
+        case "ber": return Ber.encodeHex(entry.ber ?? none(entry, "BER"), value);
+        case "der": return Der.encodeHex(entry.ber ?? none(entry, "BER"), value);
+        case "aper": return Aper.encodeHex(entry.aper ?? none(entry, "aligned PER"), value);
         default: throw new RangeError(`No encoding ${encoding}`);
     }
 }
@@ -2937,7 +2959,7 @@ export function types(): string {
 }
 
 /**
- * Reads a value from hex in the encoding, uper or oer.  The value of the result is its JER.
+ * Reads a value from hex in the encoding, uper, oer, ber, der or aper.  The value of the result is its JER.
  * [strict] is whether a value outside the root of an extensible constraint is a violation.
  */
 export function decode(type: string, encoding: string, hex: string, strict: boolean): string {
