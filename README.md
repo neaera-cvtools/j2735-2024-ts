@@ -1,7 +1,7 @@
 # j2735-2024-ts
 
 The types and codecs of SAE J2735 2024, in TypeScript.  asn1jvm, [Neaera Consulting](https://neaeraconsulting.com)'s in-house
-ASN.1 compiler, generated them from the standard's ASN.1.  [`pcap-decoders`](https://github.com/iyourshaw/pcap-decoders) uses them
+ASN.1 compiler, generated them from the standard's ASN.1.  [`pcap-decoders`](https://github.com/neaera-cvtools/pcap-decoders) uses them
 to decode the J2735 layer, and to check its constraints.
 
 ## What's in it
@@ -17,7 +17,7 @@ folder has a file for each type, and these:
 
 `bridge.ts` reaches any type by name, with values as JER text and hex.  `src/cli.ts` runs it from the command line.
 
-The codecs need [`asn1ts-runtime`](https://github.com/iyourshaw/asn1ts-runtime).  They import it by a relative path, so clone it
+The codecs need [`asn1ts-runtime`](https://github.com/neaera-asn1-compiler/asn1ts-runtime).  They import it by a relative path, so clone it
 into a folder named `asn1ts-runtime`, next to this one.
 
 ## Use
