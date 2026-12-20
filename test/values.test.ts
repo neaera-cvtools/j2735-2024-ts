@@ -1,3 +1,4 @@
+import * as bridge from "../src/j2735/r2024/bridge.ts";
 import { testVectors } from "./vectors.ts";
 
-testVectors("made-up values of the types of every module", "./values.tsv", 850);
+testVectors(bridge, "made-up values of the types of every module", "./values.tsv", "uper", 850);

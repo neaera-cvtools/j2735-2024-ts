@@ -1,3 +1,4 @@
+import * as bridge from "../src/j2735/r2024/bridge.ts";
 import { testVectors } from "./vectors.ts";
 
-testVectors("made-up messages", "./messages.tsv", 50);
+testVectors(bridge, "made-up messages", "./messages.tsv", "uper", 50);
