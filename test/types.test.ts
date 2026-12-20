@@ -1,4 +1,5 @@
-// The types and codecs themselves, without the bridge
+// Tests the generated TypeScript types and codecs directly, without bridge.ts.  It decodes a message, reads its
+// fields through the types, encodes it as UPER and JER, and checks its constraints.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Jer, Uper, checkConstraints } from "../../asn1ts-runtime/src/index.ts";
@@ -7,6 +8,7 @@ import type { MessageFrame } from "../src/j2735/r2024/MessageFrame/index.ts";
 import * as JerCodec from "../src/j2735/r2024/MessageFrame/JerCodec.ts";
 import * as UperCodec from "../src/j2735/r2024/MessageFrame/UperCodec.ts";
 
+// A MessageFrame that holds a Basic Safety Message (BSM), in UPER
 const HEX = "00142503C04080C100FA2768FA971CB31B5F8832050A00000032005A7E7D07D07F7FFFA32A640FA0";
 
 function read(): MessageFrame {

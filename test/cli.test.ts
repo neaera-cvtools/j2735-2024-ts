@@ -1,4 +1,4 @@
-// The command line tool
+// Tests the command line tool, src/cli.ts, by running it in a separate Node process
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const CLI = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
 
+// Runs the tool with these arguments, and returns its exit status, its output and its error output
 function run(...args: string[]): { status: number | null; out: string; error: string } {
   const result = spawnSync(process.execPath, ["--experimental-strip-types", CLI, ...args], { encoding: "utf8" });
   return { status: result.status, out: result.stdout.trim(), error: result.stderr };
