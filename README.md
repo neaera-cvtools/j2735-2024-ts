@@ -8,7 +8,7 @@ web tool [PCAP Decoder](https://cvtools.neaeraconsulting.com/pcap-decoder) uses 
 It handles two encodings:
 
 - **UPER** (Unaligned Packed Encoding Rules), the compact binary encoding that J2735 messages are sent in.
-- **JER** (JSON Encoding Rules), the same values as JSON.
+- **JER** (JSON Encoding Rules)
 
 ## What's in it
 
