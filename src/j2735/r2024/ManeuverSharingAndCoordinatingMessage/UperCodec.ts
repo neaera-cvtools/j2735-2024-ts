@@ -29,20 +29,21 @@ import * as $Common_UperCodec from "../Common/UperCodec.ts";
 const MSCMType_ROOT = ["maneuverIntent", "maneuverRequest", "maneuverResponse", "maneuverReservation",
         "hVManeuverCancellation", "rVManeuverCancellationRequest", "emergencyManeuverReservation",
         "maneuverExecutionStatus"] as readonly $.MSCMType[];
-const MSCMType_ADDITIONS = [] as readonly $.MSCMType[];
+const MSCMType_ADDITIONS = ["$unknown"] as readonly $.MSCMType[];
 const ReasonCode_ROOT = ["unknown", "unableToConform", "unwanted", "unableToUnderstand", "erroneousBehaviorDetected",
         "misbehaviorAttackDetected", "rVManeuverCancellationRequestIssued",
         "sessionIDConflicted"] as readonly $.ReasonCode[];
-const ReasonCode_ADDITIONS = [] as readonly $.ReasonCode[];
+const ReasonCode_ADDITIONS = ["$unknown"] as readonly $.ReasonCode[];
 const ManeuverExecutionStatus_ROOT =
         ["started", "inProgress", "completed", "terminated"] as readonly $.ManeuverExecutionStatus[];
-const ManeuverExecutionStatus_ADDITIONS = [] as readonly $.ManeuverExecutionStatus[];
+const ManeuverExecutionStatus_ADDITIONS = ["$unknown"] as readonly $.ManeuverExecutionStatus[];
 const MSCMType_NUMBERS = { maneuverIntent: 0, maneuverRequest: 1, maneuverResponse: 2, maneuverReservation: 3,
         hVManeuverCancellation: 4, rVManeuverCancellationRequest: 5, emergencyManeuverReservation: 6,
         maneuverExecutionStatus: 7 } as Record<$.MSCMType, number>;
 const MSCMType_EXTENSIONS = { maneuverIntent: false, maneuverRequest: false, maneuverResponse: false,
         maneuverReservation: false, hVManeuverCancellation: false, rVManeuverCancellationRequest: false,
-        emergencyManeuverReservation: false, maneuverExecutionStatus: false } as Record<$.MSCMType, boolean>;
+        emergencyManeuverReservation: false, maneuverExecutionStatus: false, $unknown: true } as Record<$.MSCMType,
+        boolean>;
 const BOUNDS = new Bounds(4, 4, false);
 const BOUNDS_2 = new Bounds(0, 255, false);
 const ReasonCode_NUMBERS = { unknown: 0, unableToConform: 1, unwanted: 2, unableToUnderstand: 3,
@@ -50,27 +51,29 @@ const ReasonCode_NUMBERS = { unknown: 0, unableToConform: 1, unwanted: 2, unable
         sessionIDConflicted: 7 } as Record<$.ReasonCode, number>;
 const ReasonCode_EXTENSIONS = { unknown: false, unableToConform: false, unwanted: false, unableToUnderstand: false,
         erroneousBehaviorDetected: false, misbehaviorAttackDetected: false, rVManeuverCancellationRequestIssued: false,
-        sessionIDConflicted: false } as Record<$.ReasonCode, boolean>;
+        sessionIDConflicted: false, $unknown: true } as Record<$.ReasonCode, boolean>;
 const ManeuverExecutionStatus_NUMBERS =
         { started: 0, inProgress: 1, completed: 2, terminated: 3 } as Record<$.ManeuverExecutionStatus, number>;
-const ManeuverExecutionStatus_EXTENSIONS = { started: false, inProgress: false, completed: false,
-        terminated: false } as Record<$.ManeuverExecutionStatus, boolean>;
+const ManeuverExecutionStatus_EXTENSIONS = { started: false, inProgress: false, completed: false, terminated: false,
+        $unknown: true } as Record<$.ManeuverExecutionStatus, boolean>;
 const BOUNDS_3 = new Bounds(1, 32, false);
 const BOUNDS_4 = new Bounds(0, 8191, false);
 const BOUNDS_5 = new Bounds(0, 28800, false);
 const BOUNDS_6 = new Bounds(-32767, 32767, false);
 const TRRType_ROOT = ["tRRType1", "tRRType2", "tRRType3"] as readonly $.TRRType[];
-const TRRType_ADDITIONS = [] as readonly $.TRRType[];
+const TRRType_ADDITIONS = ["$unknown"] as readonly $.TRRType[];
 const TRRType_NUMBERS = { tRRType1: 0, tRRType2: 1, tRRType3: 2 } as Record<$.TRRType, number>;
-const TRRType_EXTENSIONS = { tRRType1: false, tRRType2: false, tRRType3: false } as Record<$.TRRType, boolean>;
+const TRRType_EXTENSIONS = { tRRType1: false, tRRType2: false, tRRType3: false, $unknown: true } as Record<$.TRRType,
+        boolean>;
 const LaneOffset_ROOT = ["currentLane", "firstLeftLane", "firstRightLane", "secondLeftLane", "secondRightLane",
         "thirdLeftLane", "thirdRightLane"] as readonly $.LaneOffset[];
-const LaneOffset_ADDITIONS = [] as readonly $.LaneOffset[];
+const LaneOffset_ADDITIONS = ["$unknown"] as readonly $.LaneOffset[];
 const BOUNDS_7 = new Bounds(0, 4095, false);
 const LaneOffset_NUMBERS = { currentLane: 0, firstLeftLane: 1, firstRightLane: 2, secondLeftLane: 3, secondRightLane: 4,
         thirdLeftLane: 5, thirdRightLane: 6 } as Record<$.LaneOffset, number>;
 const LaneOffset_EXTENSIONS = { currentLane: false, firstLeftLane: false, firstRightLane: false, secondLeftLane: false,
-        secondRightLane: false, thirdLeftLane: false, thirdRightLane: false } as Record<$.LaneOffset, boolean>;
+        secondRightLane: false, thirdLeftLane: false, thirdRightLane: false, $unknown: true } as Record<$.LaneOffset,
+        boolean>;
 const BOUNDS_8 = new Bounds(null, null, false);
 
 export function decodeManeuverSharingAndCoordinatingMessage(bits: BitBuffer): $.ManeuverSharingAndCoordinatingMessage {
@@ -164,7 +167,7 @@ export function encodeManeuverSharingAndCoordinatingMessage(bits: BitBuffer,
     }
     if (MSCMType_EXTENSIONS[mSCMType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[mSCMType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[UperRuntime.known(mSCMType, "MSCMType")]);
     } else {
         bits.append(0, 1);
         bits.append(MSCMType_NUMBERS[mSCMType], 3);
@@ -185,7 +188,8 @@ export function encodeManeuverSharingAndCoordinatingMessage(bits: BitBuffer,
     if (reasonCodePresent) {
         if (ReasonCode_EXTENSIONS[reasonCode]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ReasonCode_NUMBERS[reasonCode]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ReasonCode_NUMBERS[UperRuntime.known(reasonCode, "ReasonCode")]);
         } else {
             bits.append(0, 1);
             bits.append(ReasonCode_NUMBERS[reasonCode], 3);
@@ -194,7 +198,8 @@ export function encodeManeuverSharingAndCoordinatingMessage(bits: BitBuffer,
     if (maneuverExecutionStatusPresent) {
         if (ManeuverExecutionStatus_EXTENSIONS[maneuverExecutionStatus]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ManeuverExecutionStatus_NUMBERS[maneuverExecutionStatus]);
+            UperRuntime.appendNormallySmallWholeNumber(bits, ManeuverExecutionStatus_NUMBERS[
+                    UperRuntime.known(maneuverExecutionStatus, "ManeuverExecutionStatus")]);
         } else {
             bits.append(0, 1);
             bits.append(ManeuverExecutionStatus_NUMBERS[maneuverExecutionStatus], 2);
@@ -210,7 +215,7 @@ export function decodeMSCMType(bits: BitBuffer): $.MSCMType {
 export function encodeMSCMType(bits: BitBuffer, value: $.MSCMType): void {
     if (MSCMType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[UperRuntime.known(value, "MSCMType")]);
     } else {
         bits.append(0, 1);
         bits.append(MSCMType_NUMBERS[value], 3);
@@ -443,7 +448,7 @@ export function encodeTargetRoadResource(bits: BitBuffer, value: $.TargetRoadRes
     bits.append(0, 1);
     if (TRRType_EXTENSIONS[tRRType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[tRRType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[UperRuntime.known(tRRType, "TRRType")]);
     } else {
         bits.append(0, 1);
         bits.append(TRRType_NUMBERS[tRRType], 2);
@@ -459,7 +464,7 @@ export function decodeTRRType(bits: BitBuffer): $.TRRType {
 export function encodeTRRType(bits: BitBuffer, value: $.TRRType): void {
     if (TRRType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[UperRuntime.known(value, "TRRType")]);
     } else {
         bits.append(0, 1);
         bits.append(TRRType_NUMBERS[value], 2);
@@ -552,7 +557,8 @@ export function encodeTRRLocationType1(bits: BitBuffer, value: $.TRRLocationType
     encodePositionOffsetXYZ(bits, frontSidePosition);
     if (LaneOffset_EXTENSIONS[laneOffset]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[laneOffset]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                LaneOffset_NUMBERS[UperRuntime.known(laneOffset, "LaneOffset")]);
     } else {
         bits.append(0, 1);
         bits.append(LaneOffset_NUMBERS[laneOffset], 3);
@@ -613,7 +619,8 @@ export function encodeTRRLocationType2(bits: BitBuffer, value: $.TRRLocationType
     }
     if (LaneOffset_EXTENSIONS[laneOffset]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[laneOffset]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                LaneOffset_NUMBERS[UperRuntime.known(laneOffset, "LaneOffset")]);
     } else {
         bits.append(0, 1);
         bits.append(LaneOffset_NUMBERS[laneOffset], 3);
@@ -657,7 +664,7 @@ export function decodeLaneOffset(bits: BitBuffer): $.LaneOffset {
 export function encodeLaneOffset(bits: BitBuffer, value: $.LaneOffset): void {
     if (LaneOffset_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[UperRuntime.known(value, "LaneOffset")]);
     } else {
         bits.append(0, 1);
         bits.append(LaneOffset_NUMBERS[value], 3);
@@ -702,7 +709,7 @@ export function decodeReasonCode(bits: BitBuffer): $.ReasonCode {
 export function encodeReasonCode(bits: BitBuffer, value: $.ReasonCode): void {
     if (ReasonCode_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ReasonCode_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ReasonCode_NUMBERS[UperRuntime.known(value, "ReasonCode")]);
     } else {
         bits.append(0, 1);
         bits.append(ReasonCode_NUMBERS[value], 3);
@@ -718,7 +725,8 @@ export function decodeManeuverExecutionStatus(bits: BitBuffer): $.ManeuverExecut
 export function encodeManeuverExecutionStatus(bits: BitBuffer, value: $.ManeuverExecutionStatus): void {
     if (ManeuverExecutionStatus_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ManeuverExecutionStatus_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                ManeuverExecutionStatus_NUMBERS[UperRuntime.known(value, "ManeuverExecutionStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(ManeuverExecutionStatus_NUMBERS[value], 2);

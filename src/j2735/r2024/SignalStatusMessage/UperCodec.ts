@@ -34,7 +34,7 @@ const BasicVehicleRole_ROOT = ["basicVehicle", "publicTransport", "specialTransp
         "roadRescue", "emergency", "safetyCar", "none-unknown", "truck", "motorcycle", "roadSideSource", "police",
         "fire", "ambulance", "dot", "transit", "slowMoving", "stopNgo", "cyclist", "pedestrian", "nonMotorized",
         "military"] as readonly $Common.BasicVehicleRole[];
-const BasicVehicleRole_ADDITIONS = [] as readonly $Common.BasicVehicleRole[];
+const BasicVehicleRole_ADDITIONS = ["$unknown"] as readonly $Common.BasicVehicleRole[];
 const BOUNDS_5 = new Bounds(0, 255, false);
 const BasicVehicleRole_NUMBERS = { basicVehicle: 0, publicTransport: 1, specialTransport: 2, dangerousGoods: 3,
         roadWork: 4, roadRescue: 5, emergency: 6, safetyCar: 7, "none-unknown": 8, truck: 9, motorcycle: 10,
@@ -44,17 +44,18 @@ const BasicVehicleRole_EXTENSIONS = { basicVehicle: false, publicTransport: fals
         dangerousGoods: false, roadWork: false, roadRescue: false, emergency: false, safetyCar: false,
         "none-unknown": false, truck: false, motorcycle: false, roadSideSource: false, police: false, fire: false,
         ambulance: false, dot: false, transit: false, slowMoving: false, stopNgo: false, cyclist: false,
-        pedestrian: false, nonMotorized: false, military: false } as Record<$Common.BasicVehicleRole, boolean>;
+        pedestrian: false, nonMotorized: false, military: false, $unknown: true } as Record<$Common.BasicVehicleRole,
+        boolean>;
 const BOUNDS_6 = new Bounds(1, 32, false);
 const PrioritizationResponseStatus_ROOT = ["unknown", "requested", "processing", "watchOtherTraffic", "granted",
         "rejected", "maxPresence", "reserviceLocked"] as readonly $Common.PrioritizationResponseStatus[];
-const PrioritizationResponseStatus_ADDITIONS = [] as readonly $Common.PrioritizationResponseStatus[];
+const PrioritizationResponseStatus_ADDITIONS = ["$unknown"] as readonly $Common.PrioritizationResponseStatus[];
 const PrioritizationResponseStatus_NUMBERS = { unknown: 0, requested: 1, processing: 2, watchOtherTraffic: 3,
         granted: 4, rejected: 5, maxPresence: 6, reserviceLocked: 7 } as Record<$Common.PrioritizationResponseStatus,
         number>;
 const PrioritizationResponseStatus_EXTENSIONS = { unknown: false, requested: false, processing: false,
-        watchOtherTraffic: false, granted: false, rejected: false, maxPresence: false,
-        reserviceLocked: false } as Record<$Common.PrioritizationResponseStatus, boolean>;
+        watchOtherTraffic: false, granted: false, rejected: false, maxPresence: false, reserviceLocked: false,
+        $unknown: true } as Record<$Common.PrioritizationResponseStatus, boolean>;
 
 export function decodeSignalStatusMessage(bits: BitBuffer): $.SignalStatusMessage {
     const extensions = bits.consumeBit();
@@ -163,7 +164,8 @@ export function encodeSignalRequesterInfo(bits: BitBuffer, value: $.SignalReques
     if (rolePresent) {
         if (BasicVehicleRole_EXTENSIONS[role]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[role]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    BasicVehicleRole_NUMBERS[UperRuntime.known(role, "BasicVehicleRole")]);
         } else {
             bits.append(0, 1);
             bits.append(BasicVehicleRole_NUMBERS[role], 5);
@@ -284,7 +286,8 @@ export function encodeSignalStatusPackage(bits: BitBuffer, value: $.SignalStatus
     }
     if (PrioritizationResponseStatus_EXTENSIONS[status]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PrioritizationResponseStatus_NUMBERS[status]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PrioritizationResponseStatus_NUMBERS[UperRuntime.known(status, "PrioritizationResponseStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(PrioritizationResponseStatus_NUMBERS[status], 3);

@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type RptWiperStatus = "off" | "low" | "medium" | "high";
+export type RptWiperStatus = "off" | "low" | "medium" | "high" | "$unknown";
 export const RptWiperStatus = {
     off: "off",
     low: "low",
     medium: "medium",
     high: "high",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

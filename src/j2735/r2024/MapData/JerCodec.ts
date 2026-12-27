@@ -31,7 +31,8 @@ const LayerType_ITEMS = [{ name: "none", number: 0, extension: false }, { name: 
         extension: false }, { name: "generalMapData", number: 2, extension: false }, { name: "intersectionData",
         number: 3, extension: false }, { name: "curveData", number: 4, extension: false }, { name: "roadwaySectionData",
         number: 5, extension: false }, { name: "parkingAreaData", number: 6,
-        extension: false }, { name: "sharedLaneData", number: 7, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "sharedLaneData", number: 7, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const RestrictionAppliesTo_ITEMS = [{ name: "none", number: 0, extension: false }, { name: "equippedTransit", number: 1,
         extension: false }, { name: "equippedTaxis", number: 2, extension: false }, { name: "equippedOther", number: 3,
         extension: false }, { name: "emissionCompliant", number: 4, extension: false }, { name: "equippedBicycle",
@@ -40,7 +41,8 @@ const RestrictionAppliesTo_ITEMS = [{ name: "none", number: 0, extension: false 
         extension: false }, { name: "slowMovingPersons", number: 9, extension: false }, { name: "wheelchairUsers",
         number: 10, extension: false }, { name: "visualDisabilities", number: 11,
         extension: false }, { name: "audioDisabilities", number: 12,
-        extension: false }, { name: "otherUnknownDisabilities", number: 13, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "otherUnknownDisabilities", number: 13, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeMapData(json: JsonValue): $.MapData {
     const members = JerRuntime.obj(json, "MapData");
@@ -115,7 +117,7 @@ export function encodeMapData(value: $.MapData): JsonValue {
     }
     members.set("msgIssueRevision", JerRuntime.number(msgIssueRevision));
     if (layerTypePresent) {
-        members.set("layerType", layerType);
+        members.set("layerType", JerRuntime.known(layerType, "LayerType"));
     }
     if (layerIDPresent) {
         members.set("layerID", JerRuntime.number(layerID));
@@ -761,7 +763,7 @@ export function encodeRestrictionUserType(value: $.RestrictionUserType): JsonVal
     let json2: JsonValue;
     switch (value.kind) {
         case "basicType": {
-            json2 = jsonObject(["basicType", value.value]);
+            json2 = jsonObject(["basicType", JerRuntime.known(value.value, "RestrictionAppliesTo")]);
             break;
         }
         case "regional": {
@@ -1009,7 +1011,7 @@ export function decodeLayerType(json: JsonValue): $.LayerType {
 }
 
 export function encodeLayerType(value: $.LayerType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "LayerType");
 }
 
 export function decodeRestrictionAppliesTo(json: JsonValue): $.RestrictionAppliesTo {
@@ -1017,7 +1019,7 @@ export function decodeRestrictionAppliesTo(json: JsonValue): $.RestrictionApplie
 }
 
 export function encodeRestrictionAppliesTo(value: $.RestrictionAppliesTo): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RestrictionAppliesTo");
 }
 
 export function decodeMapData_RegionalExtension(json: JsonValue): $.MapData_RegionalExtension {

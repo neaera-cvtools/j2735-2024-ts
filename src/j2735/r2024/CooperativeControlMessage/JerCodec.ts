@@ -26,11 +26,12 @@ import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 
-const LongitudinalControlState_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "manual",
-        number: 1, extension: false }, { name: "cc", number: 2, extension: false }, { name: "acc", number: 3,
-        extension: false }, { name: "caccOne", number: 4, extension: false }, { name: "caccMultiple", number: 5,
-        extension: false }, { name: "sensorAuto", number: 6, extension: false }, { name: "fusedAuto", number: 7,
-        extension: false }, { name: "manualOver", number: 8, extension: false }] as readonly EnumItem[];
+const LongitudinalControlState_ITEMS = [{ name: "unavailable", number: 0, extension: false },
+        { name: "manual", number: 1, extension: false }, { name: "cc", number: 2, extension: false },
+        { name: "acc", number: 3, extension: false }, { name: "caccOne", number: 4, extension: false },
+        { name: "caccMultiple", number: 5, extension: false }, { name: "sensorAuto", number: 6, extension: false },
+        { name: "fusedAuto", number: 7, extension: false }, { name: "manualOver", number: 8, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeCooperativeControlMessage(json: JsonValue): $.CooperativeControlMessage {
     const members = JerRuntime.obj(json, "CooperativeControlMessage");
@@ -129,7 +130,7 @@ export function encodeLightVehicleCCMExtensions(value: $.LightVehicleCCMExtensio
     const seperationDistPresent = seperationDist !== undefined;
     const frontCutInPresent = frontCutIn !== undefined;
     const members: JsonObject = new Map();
-    members.set("longCntrlState", longCntrlState);
+    members.set("longCntrlState", JerRuntime.known(longCntrlState, "LongitudinalControlState"));
     if (targetIdPresent) {
         members.set("targetId", toHex(targetId));
     }
@@ -283,7 +284,7 @@ export function encodeHeavyTruckCCMExtensions(value: $.HeavyTruckCCMExtensions):
     const maneuverIDPresent = maneuverID !== undefined;
     const frontCutInPresent = frontCutIn !== undefined;
     const members: JsonObject = new Map();
-    members.set("longCntrlState", longCntrlState);
+    members.set("longCntrlState", JerRuntime.known(longCntrlState, "LongitudinalControlState"));
     if (targetIdPresent) {
         members.set("targetId", toHex(targetId));
     }
@@ -344,7 +345,7 @@ export function decodeLongitudinalControlState(json: JsonValue): $.LongitudinalC
 }
 
 export function encodeLongitudinalControlState(value: $.LongitudinalControlState): JsonValue {
-    return value;
+    return JerRuntime.known(value, "LongitudinalControlState");
 }
 
 export function decodeAccelTimeConstant(json: JsonValue): $.AccelTimeConstant {

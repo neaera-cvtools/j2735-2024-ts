@@ -28,11 +28,11 @@ import type * as $ITIS from "../ITIS/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 import * as $RoadSideAlert_JerCodec from "../RoadSideAlert/JerCodec.ts";
 
-const ResponseType_ITEMS =
-        [{ name: "notInUseOrNotEquipped", number: 0, extension: false }, { name: "emergency", number: 1,
-        extension: false }, { name: "nonEmergency", number: 2, extension: false }, { name: "pursuit", number: 3,
-        extension: false }, { name: "stationary", number: 4, extension: false }, { name: "slowMoving", number: 5,
-        extension: false }, { name: "stopAndGoMovement", number: 6, extension: false }] as readonly EnumItem[];
+const ResponseType_ITEMS = [{ name: "notInUseOrNotEquipped", number: 0, extension: false },
+        { name: "emergency", number: 1, extension: false }, { name: "nonEmergency", number: 2, extension: false },
+        { name: "pursuit", number: 3, extension: false }, { name: "stationary", number: 4, extension: false },
+        { name: "slowMoving", number: 5, extension: false }, { name: "stopAndGoMovement", number: 6, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const VehicleType_ITEMS = [{ name: "none", number: 0, extension: false }, { name: "unknown", number: 1,
         extension: false }, { name: "special", number: 2, extension: false }, { name: "moto", number: 3,
         extension: false }, { name: "car", number: 4, extension: false }, { name: "carOther", number: 5,
@@ -42,7 +42,8 @@ const VehicleType_ITEMS = [{ name: "none", number: 0, extension: false }, { name
         number: 11, extension: false }, { name: "axleCnt6Trailer", number: 12,
         extension: false }, { name: "axleCnt5MultiTrailer", number: 13,
         extension: false }, { name: "axleCnt6MultiTrailer", number: 14,
-        extension: false }, { name: "axleCnt7MultiTrailer", number: 15, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "axleCnt7MultiTrailer", number: 15, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extension: false }, { name: "bicycles",
         number: 9218, extension: false }, { name: "motorcycles", number: 9219, extension: false }, { name: "cars",
         number: 9220, extension: false }, { name: "light-vehicles", number: 9221,
@@ -69,7 +70,8 @@ const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extens
         extension: false }, { name: "gas-powered-vehicles", number: 9247,
         extension: false }, { name: "diesel-powered-vehicles", number: 9248, extension: false }, { name: "lPG-vehicles",
         number: 9249, extension: false }, { name: "military-convoys", number: 9250,
-        extension: false }, { name: "military-vehicles", number: 9251, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "military-vehicles", number: 9251, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", number: 9985,
         extension: false }, { name: "heavy-ground-equipment", number: 9986, extension: false }, { name: "aircraft",
         number: 9988, extension: false }, { name: "marine-equipment", number: 9989,
@@ -122,7 +124,8 @@ const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", numb
         number: 10108, extension: false }, { name: "supervisor-vehicle", number: 10109,
         extension: false }, { name: "snow-blower", number: 10110, extension: false }, { name: "rotary-snow-blower",
         number: 10111, extension: false }, { name: "road-grader", number: 10112,
-        extension: false }, { name: "steam-truck", number: 10113, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "steam-truck", number: 10113, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const ResponderGroupAffected_ITEMS =
         [{ name: "emergency-vehicle-units", number: 9729, extension: false }, { name: "federal-law-enforcement-units",
         number: 9730, extension: false }, { name: "state-police-units", number: 9731,
@@ -135,7 +138,7 @@ const ResponderGroupAffected_ITEMS =
         extension: false }, { name: "freeway-service-patrols", number: 9740,
         extension: false }, { name: "transportation-response-units", number: 9741,
         extension: false }, { name: "private-contractor-response-units", number: 9742,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeEmergencyVehicleAlert(json: JsonValue): $.EmergencyVehicleAlert {
     const members = JerRuntime.obj(json, "EmergencyVehicleAlert");
@@ -231,7 +234,7 @@ export function encodeEmergencyVehicleAlert(value: $.EmergencyVehicleAlert): Jso
     }
     members.set("rsaMsg", $RoadSideAlert_JerCodec.encodeRoadSideAlert(rsaMsg));
     if (responseTypePresent) {
-        members.set("responseType", responseType);
+        members.set("responseType", JerRuntime.known(responseType, "ResponseType"));
     }
     if (detailsPresent) {
         members.set("details", $Common_JerCodec.encodeEmergencyDetails(details));
@@ -240,16 +243,16 @@ export function encodeEmergencyVehicleAlert(value: $.EmergencyVehicleAlert): Jso
         members.set("mass", JerRuntime.number(mass));
     }
     if (basicTypePresent) {
-        members.set("basicType", basicType);
+        members.set("basicType", JerRuntime.known(basicType, "VehicleType"));
     }
     if (vehicleTypePresent) {
-        members.set("vehicleType", vehicleType);
+        members.set("vehicleType", JerRuntime.known(vehicleType, "VehicleGroupAffected"));
     }
     if (responseEquipPresent) {
-        members.set("responseEquip", responseEquip);
+        members.set("responseEquip", JerRuntime.known(responseEquip, "IncidentResponseEquipment"));
     }
     if (responderTypePresent) {
-        members.set("responderType", responderType);
+        members.set("responderType", JerRuntime.known(responderType, "ResponderGroupAffected"));
     }
     if (regionalPresent) {
         members.set("regional", encodeEmergencyVehicleAlert_SequenceOfRegional(regional));

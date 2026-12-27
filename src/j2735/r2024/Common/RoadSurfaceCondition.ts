@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type RoadSurfaceCondition = "dry" | "wet";
+export type RoadSurfaceCondition = "dry" | "wet" | "$unknown";
 export const RoadSurfaceCondition = {
     dry: "dry",
     wet: "wet",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

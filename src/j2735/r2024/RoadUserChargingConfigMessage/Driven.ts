@@ -20,11 +20,13 @@
  * the License.
  *============================================================================*/
 
-export type Driven = "perMin" | "perHour" | "perDay" | "perDistMile" | "perDistKilo";
+export type Driven = "perMin" | "perHour" | "perDay" | "perDistMile" | "perDistKilo" | "$unknown";
 export const Driven = {
     perMin: "perMin",
     perHour: "perHour",
     perDay: "perDay",
     perDistMile: "perDistMile",
     perDistKilo: "perDistKilo",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

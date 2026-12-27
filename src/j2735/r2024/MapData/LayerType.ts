@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type LayerType =
-        "none" | "mixedContent" | "generalMapData" | "intersectionData" | "curveData" | "roadwaySectionData" | "parkingAreaData" | "sharedLaneData";
+        "none" | "mixedContent" | "generalMapData" | "intersectionData" | "curveData" | "roadwaySectionData" | "parkingAreaData" | "sharedLaneData" | "$unknown";
 export const LayerType = {
     none: "none",
     mixedContent: "mixedContent",
@@ -31,4 +31,6 @@ export const LayerType = {
     roadwaySectionData: "roadwaySectionData",
     parkingAreaData: "parkingAreaData",
     sharedLaneData: "sharedLaneData",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

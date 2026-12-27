@@ -30,22 +30,22 @@ import * as $Common_UperCodec from "../Common/UperCodec.ts";
 import * as $PersonalSafetyMessage_UperCodec from "../PersonalSafetyMessage/UperCodec.ts";
 
 const EquipmentType_ROOT = ["unknown", "rsu", "obu", "vru"] as readonly $.EquipmentType[];
-const EquipmentType_ADDITIONS = [] as readonly $.EquipmentType[];
+const EquipmentType_ADDITIONS = ["$unknown"] as readonly $.EquipmentType[];
 const ElevationConfidence_ROOT = ["unavailable", "elev-500-00", "elev-200-00", "elev-100-00", "elev-050-00",
         "elev-020-00", "elev-010-00", "elev-005-00", "elev-002-00", "elev-001-00", "elev-000-50", "elev-000-20",
         "elev-000-10", "elev-000-05", "elev-000-02", "elev-000-01"] as readonly $Common.ElevationConfidence[];
 const BOUNDS = new Bounds(0, 127, false);
 const BOUNDS_2 = new Bounds(4, 4, false);
 const EquipmentType_NUMBERS = { unknown: 0, rsu: 1, obu: 2, vru: 3 } as Record<$.EquipmentType, number>;
-const EquipmentType_EXTENSIONS = { unknown: false, rsu: false, obu: false, vru: false } as Record<$.EquipmentType,
-        boolean>;
+const EquipmentType_EXTENSIONS =
+        { unknown: false, rsu: false, obu: false, vru: false, $unknown: true } as Record<$.EquipmentType, boolean>;
 const ElevationConfidence_NUMBERS = { unavailable: 0, "elev-500-00": 1, "elev-200-00": 2, "elev-100-00": 3,
         "elev-050-00": 4, "elev-020-00": 5, "elev-010-00": 6, "elev-005-00": 7, "elev-002-00": 8, "elev-001-00": 9,
         "elev-000-50": 10, "elev-000-20": 11, "elev-000-10": 12, "elev-000-05": 13, "elev-000-02": 14,
         "elev-000-01": 15 } as Record<$Common.ElevationConfidence, number>;
 const BOUNDS_3 = new Bounds(1, 256, false);
 const ObjectType_ROOT = ["unknown", "vehicle", "vru", "animal"] as readonly $.ObjectType[];
-const ObjectType_ADDITIONS = [] as readonly $.ObjectType[];
+const ObjectType_ADDITIONS = ["$unknown"] as readonly $.ObjectType[];
 const TimeConfidence_ROOT =
         ["unavailable", "time-100-000", "time-050-000", "time-020-000", "time-010-000", "time-002-000", "time-001-000",
         "time-000-500", "time-000-200", "time-000-100", "time-000-050", "time-000-020", "time-000-010", "time-000-005",
@@ -64,8 +64,8 @@ const AccelerationConfidence_ROOT = ["unavailable", "accl-100-00", "accl-010-00"
 const YawRateConfidence_ROOT = ["unavailable", "degSec-100-00", "degSec-010-00", "degSec-005-00", "degSec-001-00",
         "degSec-000-10", "degSec-000-05", "degSec-000-01"] as readonly $ProbeVehicleData.YawRateConfidence[];
 const ObjectType_NUMBERS = { unknown: 0, vehicle: 1, vru: 2, animal: 3 } as Record<$.ObjectType, number>;
-const ObjectType_EXTENSIONS = { unknown: false, vehicle: false, vru: false, animal: false } as Record<$.ObjectType,
-        boolean>;
+const ObjectType_EXTENSIONS =
+        { unknown: false, vehicle: false, vru: false, animal: false, $unknown: true } as Record<$.ObjectType, boolean>;
 const BOUNDS_4 = new Bounds(0, 101, false);
 const BOUNDS_5 = new Bounds(0, 65535, false);
 const BOUNDS_6 = new Bounds(-1500, 1500, false);
@@ -96,19 +96,20 @@ const BOUNDS_9 = new Bounds(9, 9, true);
 const BOUNDS_10 = new Bounds(0, 255, false);
 const PersonalDeviceUserType_ROOT = ["unavailable", "aPEDESTRIAN", "aPEDALCYCLIST", "aPUBLICSAFETYWORKER",
         "anANIMAL"] as readonly $PersonalSafetyMessage.PersonalDeviceUserType[];
-const PersonalDeviceUserType_ADDITIONS = [] as readonly $PersonalSafetyMessage.PersonalDeviceUserType[];
+const PersonalDeviceUserType_ADDITIONS = ["$unknown"] as readonly $PersonalSafetyMessage.PersonalDeviceUserType[];
 const Attachment_ROOT = ["unavailable", "stroller", "bicycleTrailer", "cart", "wheelchair",
         "otherWalkAssistAttachments", "pet"] as readonly $PersonalSafetyMessage.Attachment[];
-const Attachment_ADDITIONS = [] as readonly $PersonalSafetyMessage.Attachment[];
+const Attachment_ADDITIONS = ["$unknown"] as readonly $PersonalSafetyMessage.Attachment[];
 const PersonalDeviceUserType_NUMBERS = { unavailable: 0, aPEDESTRIAN: 1, aPEDALCYCLIST: 2, aPUBLICSAFETYWORKER: 3,
         anANIMAL: 4 } as Record<$PersonalSafetyMessage.PersonalDeviceUserType, number>;
-const PersonalDeviceUserType_EXTENSIONS = { unavailable: false, aPEDESTRIAN: false, aPEDALCYCLIST: false,
-        aPUBLICSAFETYWORKER: false, anANIMAL: false } as Record<$PersonalSafetyMessage.PersonalDeviceUserType, boolean>;
+const PersonalDeviceUserType_EXTENSIONS =
+        { unavailable: false, aPEDESTRIAN: false, aPEDALCYCLIST: false, aPUBLICSAFETYWORKER: false, anANIMAL: false,
+        $unknown: true } as Record<$PersonalSafetyMessage.PersonalDeviceUserType, boolean>;
 const Attachment_NUMBERS = { unavailable: 0, stroller: 1, bicycleTrailer: 2, cart: 3, wheelchair: 4,
         otherWalkAssistAttachments: 5, pet: 6 } as Record<$PersonalSafetyMessage.Attachment, number>;
 const Attachment_EXTENSIONS = { unavailable: false, stroller: false, bicycleTrailer: false, cart: false,
-        wheelchair: false, otherWalkAssistAttachments: false, pet: false } as Record<$PersonalSafetyMessage.Attachment,
-        boolean>;
+        wheelchair: false, otherWalkAssistAttachments: false, pet: false,
+        $unknown: true } as Record<$PersonalSafetyMessage.Attachment, boolean>;
 const BOUNDS_11 = new Bounds(0, 200, false);
 const BOUNDS_12 = new Bounds(-32767, 32767, false);
 const BOUNDS_13 = new Bounds(-7200, 7200, false);
@@ -166,7 +167,8 @@ export function encodeSensorDataSharingMessage(bits: BitBuffer, value: $.SensorD
     UperRuntime.appendOctets(bits, sourceID, BOUNDS_2);
     if (EquipmentType_EXTENSIONS[equipmentType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, EquipmentType_NUMBERS[equipmentType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                EquipmentType_NUMBERS[UperRuntime.known(equipmentType, "EquipmentType")]);
     } else {
         bits.append(0, 1);
         bits.append(EquipmentType_NUMBERS[equipmentType], 2);
@@ -188,7 +190,8 @@ export function decodeEquipmentType(bits: BitBuffer): $.EquipmentType {
 export function encodeEquipmentType(bits: BitBuffer, value: $.EquipmentType): void {
     if (EquipmentType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, EquipmentType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                EquipmentType_NUMBERS[UperRuntime.known(value, "EquipmentType")]);
     } else {
         bits.append(0, 1);
         bits.append(EquipmentType_NUMBERS[value], 2);
@@ -368,7 +371,7 @@ export function encodeDetectedObjectCommonData(bits: BitBuffer, value: $.Detecte
     bits.append((accCfdYawPresent ? 1 : 0), 1);
     if (ObjectType_EXTENSIONS[objType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ObjectType_NUMBERS[objType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ObjectType_NUMBERS[UperRuntime.known(objType, "ObjectType")]);
     } else {
         bits.append(0, 1);
         bits.append(ObjectType_NUMBERS[objType], 2);
@@ -562,7 +565,8 @@ export function encodeDetectedVRUData(bits: BitBuffer, value: $.DetectedVRUData)
     if (basicTypePresent) {
         if (PersonalDeviceUserType_EXTENSIONS[basicType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, PersonalDeviceUserType_NUMBERS[basicType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    PersonalDeviceUserType_NUMBERS[UperRuntime.known(basicType, "PersonalDeviceUserType")]);
         } else {
             bits.append(0, 1);
             bits.append(PersonalDeviceUserType_NUMBERS[basicType], 3);
@@ -574,7 +578,8 @@ export function encodeDetectedVRUData(bits: BitBuffer, value: $.DetectedVRUData)
     if (attachmentPresent) {
         if (Attachment_EXTENSIONS[attachment]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[attachment]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    Attachment_NUMBERS[UperRuntime.known(attachment, "Attachment")]);
         } else {
             bits.append(0, 1);
             bits.append(Attachment_NUMBERS[attachment], 3);
@@ -606,7 +611,7 @@ export function decodeObjectType(bits: BitBuffer): $.ObjectType {
 export function encodeObjectType(bits: BitBuffer, value: $.ObjectType): void {
     if (ObjectType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ObjectType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ObjectType_NUMBERS[UperRuntime.known(value, "ObjectType")]);
     } else {
         bits.append(0, 1);
         bits.append(ObjectType_NUMBERS[value], 2);

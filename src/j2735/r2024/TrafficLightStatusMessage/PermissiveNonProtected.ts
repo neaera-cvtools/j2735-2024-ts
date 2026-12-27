@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type PermissiveNonProtected = "none" | "permissive";
+export type PermissiveNonProtected = "none" | "permissive" | "$unknown";
 export const PermissiveNonProtected = {
     none: "none",
     permissive: "permissive",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type RequestedItem =
-        "reserved" | "itemA" | "itemB" | "itemC" | "itemD" | "itemE" | "itemF" | "itemG" | "itemI" | "itemJ" | "itemK" | "itemL" | "itemM" | "itemN" | "itemO" | "itemP" | "itemQ";
+        "reserved" | "itemA" | "itemB" | "itemC" | "itemD" | "itemE" | "itemF" | "itemG" | "itemI" | "itemJ" | "itemK" | "itemL" | "itemM" | "itemN" | "itemO" | "itemP" | "itemQ" | "$unknown";
 export const RequestedItem = {
     reserved: "reserved",
     itemA: "itemA",
@@ -40,4 +40,6 @@ export const RequestedItem = {
     itemO: "itemO",
     itemP: "itemP",
     itemQ: "itemQ",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

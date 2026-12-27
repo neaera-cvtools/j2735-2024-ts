@@ -46,7 +46,7 @@ const ResponderGroupAffected_ROOT = ["emergency-vehicle-units", "federal-law-enf
         "county-police-units", "local-police-units", "ambulance-units", "rescue-units", "fire-units", "hAZMAT-units",
         "light-tow-unit", "heavy-tow-unit", "freeway-service-patrols", "transportation-response-units",
         "private-contractor-response-units"] as readonly $ITIS.ResponderGroupAffected[];
-const ResponderGroupAffected_ADDITIONS = [] as readonly $ITIS.ResponderGroupAffected[];
+const ResponderGroupAffected_ADDITIONS = ["$unknown"] as readonly $ITIS.ResponderGroupAffected[];
 const BOUNDS_7 = new Bounds(1, 5, false);
 const ResponderGroupAffected_NUMBERS = { "emergency-vehicle-units": 0, "federal-law-enforcement-units": 1,
         "state-police-units": 2, "county-police-units": 3, "local-police-units": 4, "ambulance-units": 5,
@@ -58,7 +58,7 @@ const ResponderGroupAffected_EXTENSIONS =
         "county-police-units": false, "local-police-units": false, "ambulance-units": false, "rescue-units": false,
         "fire-units": false, "hAZMAT-units": false, "light-tow-unit": false, "heavy-tow-unit": false,
         "freeway-service-patrols": false, "transportation-response-units": false,
-        "private-contractor-response-units": false } as Record<$ITIS.ResponderGroupAffected, boolean>;
+        "private-contractor-response-units": false, $unknown: true } as Record<$ITIS.ResponderGroupAffected, boolean>;
 const BOUNDS_8 = new Bounds(1, 10, true);
 const BOUNDS_9 = new Bounds(0, 1000001, false);
 const BOUNDS_10 = new Bounds(0, 359, false);
@@ -81,7 +81,7 @@ const VehicleGroupAffected_ROOT = ["all-vehicles", "bicycles", "motorcycles", "c
         "vehicles-with-parking-permits", "vehicles-with-catalytic-converters", "vehicles-without-catalytic-converters",
         "gas-powered-vehicles", "diesel-powered-vehicles", "lPG-vehicles", "military-convoys",
         "military-vehicles"] as readonly $ITIS.VehicleGroupAffected[];
-const VehicleGroupAffected_ADDITIONS = [] as readonly $ITIS.VehicleGroupAffected[];
+const VehicleGroupAffected_ADDITIONS = ["$unknown"] as readonly $ITIS.VehicleGroupAffected[];
 const VehicleGroupAffected_NUMBERS = { "all-vehicles": 0, bicycles: 1, motorcycles: 2, cars: 3, "light-vehicles": 4,
         "cars-and-light-vehicles": 5, "cars-with-trailers": 6, "cars-with-recreational-trailers": 7,
         "vehicles-with-trailers": 8, "heavy-vehicles": 9, trucks: 10, buses: 11, "articulated-buses": 12,
@@ -103,8 +103,8 @@ const VehicleGroupAffected_EXTENSIONS = { "all-vehicles": false, bicycles: false
         "vehicles-with-even-numbered-license-plates": false, "vehicles-with-odd-numbered-license-plates": false,
         "vehicles-with-parking-permits": false, "vehicles-with-catalytic-converters": false,
         "vehicles-without-catalytic-converters": false, "gas-powered-vehicles": false, "diesel-powered-vehicles": false,
-        "lPG-vehicles": false, "military-convoys": false,
-        "military-vehicles": false } as Record<$ITIS.VehicleGroupAffected, boolean>;
+        "lPG-vehicles": false, "military-convoys": false, "military-vehicles": false,
+        $unknown: true } as Record<$ITIS.VehicleGroupAffected, boolean>;
 const BOUNDS_21 = new Bounds(1, 32, false);
 const BOUNDS_22 = new Bounds(0, 32767, false);
 const BOUNDS_23 = new Bounds(-16384, 16383, false);
@@ -112,10 +112,10 @@ const BOUNDS_24 = new Bounds(-4096, 4095, false);
 const BOUNDS_25 = new Bounds(0, 1000, false);
 const BOUNDS_26 = new Bounds(2, 63, true);
 const ReferencePointType_ROOT = ["startOfEvent", "arbitrary"] as readonly $.ReferencePointType[];
-const ReferencePointType_ADDITIONS = [] as readonly $.ReferencePointType[];
+const ReferencePointType_ADDITIONS = ["$unknown"] as readonly $.ReferencePointType[];
 const ReferencePointType_NUMBERS = { startOfEvent: 0, arbitrary: 1 } as Record<$.ReferencePointType, number>;
-const ReferencePointType_EXTENSIONS = { startOfEvent: false, arbitrary: false } as Record<$.ReferencePointType,
-        boolean>;
+const ReferencePointType_EXTENSIONS =
+        { startOfEvent: false, arbitrary: false, $unknown: true } as Record<$.ReferencePointType, boolean>;
 const BOUNDS_27 = new Bounds(1, 63, false);
 const BOUNDS_28 = new Bounds(0, 15, false);
 const BOUNDS_29 = new Bounds(3, 63, false);
@@ -438,7 +438,8 @@ export function encodeIncidentsContainer_SequenceOfResponderType(bits: BitBuffer
     for (const item of value) {
         if (ResponderGroupAffected_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponderGroupAffected_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponderGroupAffected_NUMBERS[UperRuntime.known(item, "ResponderGroupAffected")]);
         } else {
             bits.append(0, 1);
             bits.append(ResponderGroupAffected_NUMBERS[item], 4);
@@ -1000,7 +1001,8 @@ export function encodeEventInfo_SequenceOfAffectedVehicles(bits: BitBuffer,
     for (const item of value) {
         if (VehicleGroupAffected_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleGroupAffected_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleGroupAffected_NUMBERS[UperRuntime.known(item, "VehicleGroupAffected")]);
         } else {
             bits.append(0, 1);
             bits.append(VehicleGroupAffected_NUMBERS[item], 6);
@@ -1343,7 +1345,8 @@ export function encodeRegionInfo(bits: BitBuffer, value: $.RegionInfo): void {
     if (referencePointTypePresent) {
         if (ReferencePointType_EXTENSIONS[referencePointType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ReferencePointType_NUMBERS[referencePointType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ReferencePointType_NUMBERS[UperRuntime.known(referencePointType, "ReferencePointType")]);
         } else {
             bits.append(0, 1);
             bits.append(ReferencePointType_NUMBERS[referencePointType], 1);
@@ -1518,7 +1521,8 @@ export function decodeReferencePointType(bits: BitBuffer): $.ReferencePointType 
 export function encodeReferencePointType(bits: BitBuffer, value: $.ReferencePointType): void {
     if (ReferencePointType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ReferencePointType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                ReferencePointType_NUMBERS[UperRuntime.known(value, "ReferencePointType")]);
     } else {
         bits.append(0, 1);
         bits.append(ReferencePointType_NUMBERS[value], 1);

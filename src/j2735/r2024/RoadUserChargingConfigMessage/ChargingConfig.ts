@@ -30,12 +30,14 @@ export interface ChargingConfig {
     readonly byAreaOrSegment?: $.AreaOrSegmentChargingInfo;
 }
 
-export type ChargingConfig_EnumeratedReportSched = "hourly" | "weekly" | "monthly" | "quarterly";
+export type ChargingConfig_EnumeratedReportSched = "hourly" | "weekly" | "monthly" | "quarterly" | "$unknown";
 export const ChargingConfig_EnumeratedReportSched = {
     hourly: "hourly",
     weekly: "weekly",
     monthly: "monthly",
     quarterly: "quarterly",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;
 
 export type ChargingConfig_SequenceOfBySubRegion = readonly $.SubRegionChargingInfo[];

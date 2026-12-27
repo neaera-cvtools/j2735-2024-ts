@@ -26,9 +26,9 @@ import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 
-const RTCMRevision_ITEMS = [{ name: "unknown", number: 0, extension: false },
-        { name: "rtcmRev2", number: 1, extension: false }, { name: "rtcmRev3", number: 2, extension: false },
-        { name: "reserved", number: 3, extension: false }] as readonly EnumItem[];
+const RTCMRevision_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "rtcmRev2", number: 1,
+        extension: false }, { name: "rtcmRev3", number: 2, extension: false }, { name: "reserved", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeRTCMcorrections(json: JsonValue): $.RTCMcorrections {
     const members = JerRuntime.obj(json, "RTCMcorrections");
@@ -76,7 +76,7 @@ export function encodeRTCMcorrections(value: $.RTCMcorrections): JsonValue {
     const regionalPresent = regional !== undefined;
     const members: JsonObject = new Map();
     members.set("msgCnt", JerRuntime.number(msgCnt));
-    members.set("rev", rev);
+    members.set("rev", JerRuntime.known(rev, "RTCMRevision"));
     if (timeStampPresent) {
         members.set("timeStamp", JerRuntime.number(timeStamp));
     }
@@ -114,7 +114,7 @@ export function decodeRTCMRevision(json: JsonValue): $.RTCMRevision {
 }
 
 export function encodeRTCMRevision(value: $.RTCMRevision): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RTCMRevision");
 }
 
 export function decodeRTCMcorrections_RegionalExtension(json: JsonValue): $.RTCMcorrections_RegionalExtension {

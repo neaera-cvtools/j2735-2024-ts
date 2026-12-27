@@ -25,10 +25,11 @@ import type { EnumItem, JerType, JsonObject, JsonValue } from "../../../../../as
 import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 
-const NMEARevision_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "reserved", number: 1,
-        extension: false }, { name: "rev1", number: 2, extension: false }, { name: "rev2", number: 3,
-        extension: false }, { name: "rev3", number: 4, extension: false }, { name: "rev4", number: 5,
-        extension: false }, { name: "rev5", number: 6, extension: false }] as readonly EnumItem[];
+const NMEARevision_ITEMS = [{ name: "unknown", number: 0, extension: false },
+        { name: "reserved", number: 1, extension: false }, { name: "rev1", number: 2, extension: false },
+        { name: "rev2", number: 3, extension: false }, { name: "rev3", number: 4, extension: false },
+        { name: "rev4", number: 5, extension: false }, { name: "rev5", number: 6, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeNMEAcorrections(json: JsonValue): $.NMEAcorrections {
     const members = JerRuntime.obj(json, "NMEAcorrections");
@@ -80,7 +81,7 @@ export function encodeNMEAcorrections(value: $.NMEAcorrections): JsonValue {
         members.set("timeStamp", JerRuntime.number(timeStamp));
     }
     if (revPresent) {
-        members.set("rev", rev);
+        members.set("rev", JerRuntime.known(rev, "NMEARevision"));
     }
     if (msgPresent) {
         members.set("msg", JerRuntime.number(msg));
@@ -132,7 +133,7 @@ export function decodeNMEARevision(json: JsonValue): $.NMEARevision {
 }
 
 export function encodeNMEARevision(value: $.NMEARevision): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NMEARevision");
 }
 
 export function decodeObjectCount(json: JsonValue): $.ObjectCount {

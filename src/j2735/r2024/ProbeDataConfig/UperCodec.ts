@@ -36,9 +36,10 @@ const BOUNDS_5 = new Bounds(1, 36000, false);
 const BOUNDS_6 = new Bounds(1, 100, false);
 const BOUNDS_7 = new Bounds(1, 50, false);
 const CfgMsgDictionary_ROOT = ["sae", "etsi", "iso"] as readonly $.CfgMsgDictionary[];
-const CfgMsgDictionary_ADDITIONS = [] as readonly $.CfgMsgDictionary[];
+const CfgMsgDictionary_ADDITIONS = ["$unknown"] as readonly $.CfgMsgDictionary[];
 const CfgMsgDictionary_NUMBERS = { sae: 0, etsi: 1, iso: 2 } as Record<$.CfgMsgDictionary, number>;
-const CfgMsgDictionary_EXTENSIONS = { sae: false, etsi: false, iso: false } as Record<$.CfgMsgDictionary, boolean>;
+const CfgMsgDictionary_EXTENSIONS =
+        { sae: false, etsi: false, iso: false, $unknown: true } as Record<$.CfgMsgDictionary, boolean>;
 const BOUNDS_8 = new Bounds(1, 8, true);
 const BOUNDS_9 = new Bounds(0, 32767, false);
 const BOUNDS_10 = new Bounds(1, 3600, false);
@@ -979,7 +980,8 @@ export function encodeCfgMsgRecepIndicators(bits: BitBuffer, value: $.CfgMsgRece
     if (msgDictionaryPresent) {
         if (CfgMsgDictionary_EXTENSIONS[msgDictionary]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, CfgMsgDictionary_NUMBERS[msgDictionary]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    CfgMsgDictionary_NUMBERS[UperRuntime.known(msgDictionary, "CfgMsgDictionary")]);
         } else {
             bits.append(0, 1);
             bits.append(CfgMsgDictionary_NUMBERS[msgDictionary], 2);
@@ -1022,7 +1024,8 @@ export function decodeCfgMsgDictionary(bits: BitBuffer): $.CfgMsgDictionary {
 export function encodeCfgMsgDictionary(bits: BitBuffer, value: $.CfgMsgDictionary): void {
     if (CfgMsgDictionary_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, CfgMsgDictionary_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                CfgMsgDictionary_NUMBERS[UperRuntime.known(value, "CfgMsgDictionary")]);
     } else {
         bits.append(0, 1);
         bits.append(CfgMsgDictionary_NUMBERS[value], 2);

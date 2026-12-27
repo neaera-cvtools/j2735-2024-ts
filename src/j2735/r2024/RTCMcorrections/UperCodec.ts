@@ -27,11 +27,11 @@ import type * as $Common from "../Common/index.ts";
 import * as $Common_UperCodec from "../Common/UperCodec.ts";
 
 const RTCMRevision_ROOT = ["unknown", "rtcmRev2", "rtcmRev3", "reserved"] as readonly $.RTCMRevision[];
-const RTCMRevision_ADDITIONS = [] as readonly $.RTCMRevision[];
+const RTCMRevision_ADDITIONS = ["$unknown"] as readonly $.RTCMRevision[];
 const BOUNDS = new Bounds(0, 127, false);
 const RTCMRevision_NUMBERS = { unknown: 0, rtcmRev2: 1, rtcmRev3: 2, reserved: 3 } as Record<$.RTCMRevision, number>;
-const RTCMRevision_EXTENSIONS =
-        { unknown: false, rtcmRev2: false, rtcmRev3: false, reserved: false } as Record<$.RTCMRevision, boolean>;
+const RTCMRevision_EXTENSIONS = { unknown: false, rtcmRev2: false, rtcmRev3: false, reserved: false,
+        $unknown: true } as Record<$.RTCMRevision, boolean>;
 const BOUNDS_2 = new Bounds(0, 527040, false);
 const BOUNDS_3 = new Bounds(1, 4, false);
 const BOUNDS_4 = new Bounds(0, 255, false);
@@ -87,7 +87,7 @@ export function encodeRTCMcorrections(bits: BitBuffer, value: $.RTCMcorrections)
     UperRuntime.appendInteger(bits, msgCnt, BOUNDS, "MsgCount");
     if (RTCMRevision_EXTENSIONS[rev]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RTCMRevision_NUMBERS[rev]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, RTCMRevision_NUMBERS[UperRuntime.known(rev, "RTCMRevision")]);
     } else {
         bits.append(0, 1);
         bits.append(RTCMRevision_NUMBERS[rev], 2);
@@ -132,7 +132,8 @@ export function decodeRTCMRevision(bits: BitBuffer): $.RTCMRevision {
 export function encodeRTCMRevision(bits: BitBuffer, value: $.RTCMRevision): void {
     if (RTCMRevision_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RTCMRevision_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                RTCMRevision_NUMBERS[UperRuntime.known(value, "RTCMRevision")]);
     } else {
         bits.append(0, 1);
         bits.append(RTCMRevision_NUMBERS[value], 2);

@@ -28,8 +28,9 @@ import type * as $MessageFrame from "../MessageFrame/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 import * as $TravelerInformation_JerCodec from "../TravelerInformation/JerCodec.ts";
 
-const CfgMsgDictionary_ITEMS = [{ name: "sae", number: 1, extension: false }, { name: "etsi", number: 2,
-        extension: false }, { name: "iso", number: 3, extension: false }] as readonly EnumItem[];
+const CfgMsgDictionary_ITEMS = [{ name: "sae", number: 1, extension: false },
+        { name: "etsi", number: 2, extension: false }, { name: "iso", number: 3, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeProbeDataConfigMessage(json: JsonValue): $.ProbeDataConfigMessage {
     const list: $.ProbeDataConfig[] = [];
@@ -884,7 +885,7 @@ export function encodeCfgMsgRecepIndicators(value: $.CfgMsgRecepIndicators): Jso
     const messagesPresent = messages !== undefined;
     const members: JsonObject = new Map();
     if (msgDictionaryPresent) {
-        members.set("msgDictionary", msgDictionary);
+        members.set("msgDictionary", JerRuntime.known(msgDictionary, "CfgMsgDictionary"));
     }
     if (messagesPresent) {
         members.set("messages", encodeCfgMsgRecepIndicators_SequenceOfMessages(messages));
@@ -915,7 +916,7 @@ export function decodeCfgMsgDictionary(json: JsonValue): $.CfgMsgDictionary {
 }
 
 export function encodeCfgMsgDictionary(value: $.CfgMsgDictionary): JsonValue {
-    return value;
+    return JerRuntime.known(value, "CfgMsgDictionary");
 }
 
 export function decodeCfgRoadwayEvents(json: JsonValue): $.CfgRoadwayEvents {

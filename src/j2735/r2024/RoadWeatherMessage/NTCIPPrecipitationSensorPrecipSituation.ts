@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type NTCIPPrecipitationSensorPrecipSituation =
-        "other" | "unknown" | "noPrecipitation" | "unidentifiedSlight" | "unidentifiedModerate" | "unidentifiedHeavy" | "snowSlight" | "snowModerate" | "snowHeavy" | "rainSlight" | "rainModerate" | "rainHeavy" | "frozenPrecipitationSlight" | "frozenPrecipitationModerate" | "frozenPrecipitationHeavy";
+        "other" | "unknown" | "noPrecipitation" | "unidentifiedSlight" | "unidentifiedModerate" | "unidentifiedHeavy" | "snowSlight" | "snowModerate" | "snowHeavy" | "rainSlight" | "rainModerate" | "rainHeavy" | "frozenPrecipitationSlight" | "frozenPrecipitationModerate" | "frozenPrecipitationHeavy" | "$unknown";
 export const NTCIPPrecipitationSensorPrecipSituation = {
     other: "other",
     unknown: "unknown",
@@ -38,4 +38,6 @@ export const NTCIPPrecipitationSensorPrecipSituation = {
     frozenPrecipitationSlight: "frozenPrecipitationSlight",
     frozenPrecipitationModerate: "frozenPrecipitationModerate",
     frozenPrecipitationHeavy: "frozenPrecipitationHeavy",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

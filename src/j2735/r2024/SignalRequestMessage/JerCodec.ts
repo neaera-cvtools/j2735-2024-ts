@@ -32,10 +32,10 @@ const TransitVehicleOccupancy_ITEMS =
         number: 3, extension: false }, { name: "occupancyMed", number: 4, extension: false }, { name: "occupancyHigh",
         number: 5, extension: false }, { name: "occupancyNearlyFull", number: 6,
         extension: false }, { name: "occupancyFull", number: 7, extension: false }] as readonly EnumItem[];
-const PriorityRequestType_ITEMS =
-        [{ name: "priorityRequestTypeReserved", number: 0, extension: false }, { name: "priorityRequest", number: 1,
-        extension: false }, { name: "priorityRequestUpdate", number: 2,
-        extension: false }, { name: "priorityCancellation", number: 3, extension: false }] as readonly EnumItem[];
+const PriorityRequestType_ITEMS = [{ name: "priorityRequestTypeReserved", number: 0,
+        extension: false }, { name: "priorityRequest", number: 1, extension: false }, { name: "priorityRequestUpdate",
+        number: 2, extension: false }, { name: "priorityCancellation", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeSignalRequestMessage(json: JsonValue): $.SignalRequestMessage {
     const members = JerRuntime.obj(json, "SignalRequestMessage");
@@ -388,7 +388,7 @@ export function encodeSignalRequest(value: $.SignalRequest): JsonValue {
     const members: JsonObject = new Map();
     members.set("id", $Common_JerCodec.encodeIntersectionReferenceID(id));
     members.set("requestID", JerRuntime.number(requestID));
-    members.set("requestType", requestType);
+    members.set("requestType", JerRuntime.known(requestType, "PriorityRequestType"));
     members.set("inBoundLane", $Common_JerCodec.encodeIntersectionAccessPoint(inBoundLane));
     if (outBoundLanePresent) {
         members.set("outBoundLane", $Common_JerCodec.encodeIntersectionAccessPoint(outBoundLane));
@@ -428,7 +428,7 @@ export function decodePriorityRequestType(json: JsonValue): $.PriorityRequestTyp
 }
 
 export function encodePriorityRequestType(value: $.PriorityRequestType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PriorityRequestType");
 }
 
 export function decodeTransitVehicleOccupancy(json: JsonValue): $.TransitVehicleOccupancy {

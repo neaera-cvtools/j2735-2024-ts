@@ -20,7 +20,9 @@
  * the License.
  *============================================================================*/
 
-export type IceType = "smooth";
+export type IceType = "smooth" | "$unknown";
 export const IceType = {
     smooth: "smooth",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

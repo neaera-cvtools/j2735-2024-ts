@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type NumberOfParticipantsInCluster = "unavailable" | "small" | "medium" | "large";
+export type NumberOfParticipantsInCluster = "unavailable" | "small" | "medium" | "large" | "$unknown";
 export const NumberOfParticipantsInCluster = {
     unavailable: "unavailable",
     small: "small",
     medium: "medium",
     large: "large",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -30,9 +30,12 @@ export interface ConfigInfo {
     readonly configurationFeeType: ConfigInfo_EnumeratedConfigurationFeeType;
 }
 
-export type ConfigInfo_EnumeratedConfigurationFeeType = "excluded" | "replacesOtherCharges" | "addedToOtherCharges";
+export type ConfigInfo_EnumeratedConfigurationFeeType =
+        "excluded" | "replacesOtherCharges" | "addedToOtherCharges" | "$unknown";
 export const ConfigInfo_EnumeratedConfigurationFeeType = {
     excluded: "excluded",
     replacesOtherCharges: "replacesOtherCharges",
     addedToOtherCharges: "addedToOtherCharges",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

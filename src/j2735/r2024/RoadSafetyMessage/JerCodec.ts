@@ -45,7 +45,7 @@ const ResponderGroupAffected_ITEMS =
         extension: false }, { name: "freeway-service-patrols", number: 9740,
         extension: false }, { name: "transportation-response-units", number: 9741,
         extension: false }, { name: "private-contractor-response-units", number: 9742,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extension: false }, { name: "bicycles",
         number: 9218, extension: false }, { name: "motorcycles", number: 9219, extension: false }, { name: "cars",
         number: 9220, extension: false }, { name: "light-vehicles", number: 9221,
@@ -72,9 +72,10 @@ const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extens
         extension: false }, { name: "gas-powered-vehicles", number: 9247,
         extension: false }, { name: "diesel-powered-vehicles", number: 9248, extension: false }, { name: "lPG-vehicles",
         number: 9249, extension: false }, { name: "military-convoys", number: 9250,
-        extension: false }, { name: "military-vehicles", number: 9251, extension: false }] as readonly EnumItem[];
-const ReferencePointType_ITEMS = [{ name: "startOfEvent", number: 0, extension: false },
-        { name: "arbitrary", number: 1, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "military-vehicles", number: 9251, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
+const ReferencePointType_ITEMS = [{ name: "startOfEvent", number: 0, extension: false }, { name: "arbitrary", number: 1,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeRoadSafetyMessage(json: JsonValue): $.RoadSafetyMessage {
     const members = JerRuntime.obj(json, "RoadSafetyMessage");
@@ -354,7 +355,7 @@ export function encodeIncidentsContainer_SequenceOfResponderType(
         value: $.IncidentsContainer_SequenceOfResponderType): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "ResponderGroupAffected"));
     }
     return array;
 }
@@ -839,7 +840,7 @@ export function decodeEventInfo_SequenceOfAffectedVehicles(json: JsonValue): $.E
 export function encodeEventInfo_SequenceOfAffectedVehicles(value: $.EventInfo_SequenceOfAffectedVehicles): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "VehicleGroupAffected"));
     }
     return array;
 }
@@ -1148,7 +1149,7 @@ export function encodeRegionInfo(value: $.RegionInfo): JsonValue {
         members.set("locationUncertainty", encodeRegionUncertainty(locationUncertainty));
     }
     if (referencePointTypePresent) {
-        members.set("referencePointType", referencePointType);
+        members.set("referencePointType", JerRuntime.known(referencePointType, "ReferencePointType"));
     }
     if (descriptiveNamePresent) {
         members.set("descriptiveName", descriptiveName);
@@ -1298,7 +1299,7 @@ export function decodeReferencePointType(json: JsonValue): $.ReferencePointType 
 }
 
 export function encodeReferencePointType(value: $.ReferencePointType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ReferencePointType");
 }
 
 export function decodeRSMLanePosition(json: JsonValue): $.RSMLanePosition {

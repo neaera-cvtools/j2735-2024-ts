@@ -28,9 +28,9 @@ import * as $AddGrpB_JerCodec from "../AddGrpB/JerCodec.ts";
 import * as $AddGrpC_JerCodec from "../AddGrpC/JerCodec.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 
-const AdvisorySpeedType_ITEMS = [{ name: "none", number: 0, extension: false },
-        { name: "greenwave", number: 1, extension: false }, { name: "ecoDrive", number: 2, extension: false },
-        { name: "transit", number: 3, extension: false }] as readonly EnumItem[];
+const AdvisorySpeedType_ITEMS = [{ name: "none", number: 0, extension: false }, { name: "greenwave", number: 1,
+        extension: false }, { name: "ecoDrive", number: 2, extension: false }, { name: "transit", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const SpeedConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "prec100ms", number: 1, extension: false }, { name: "prec10ms", number: 2, extension: false },
         { name: "prec5ms", number: 3, extension: false }, { name: "prec1ms", number: 4, extension: false },
@@ -152,7 +152,7 @@ export function encodeAdvisorySpeed(value: $.AdvisorySpeed): JsonValue {
     const class_Present = class_ !== undefined;
     const regionalPresent = regional !== undefined;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "AdvisorySpeedType"));
     if (speedPresent) {
         members.set("speed", JerRuntime.number(speed));
     }
@@ -677,7 +677,7 @@ export function decodeAdvisorySpeedType(json: JsonValue): $.AdvisorySpeedType {
 }
 
 export function encodeAdvisorySpeedType(value: $.AdvisorySpeedType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "AdvisorySpeedType");
 }
 
 export function decodeIntersectionStatusObject(json: JsonValue): $.IntersectionStatusObject {

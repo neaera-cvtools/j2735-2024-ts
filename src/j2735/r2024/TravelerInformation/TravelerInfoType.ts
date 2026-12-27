@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type TravelerInfoType = "unknown" | "advisory" | "roadSignage" | "commercialSignage";
+export type TravelerInfoType = "unknown" | "advisory" | "roadSignage" | "commercialSignage" | "$unknown";
 export const TravelerInfoType = {
     unknown: "unknown",
     advisory: "advisory",
     roadSignage: "roadSignage",
     commercialSignage: "commercialSignage",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

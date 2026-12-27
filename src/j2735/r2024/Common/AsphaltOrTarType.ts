@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type AsphaltOrTarType = "newSharp" | "traveled" | "trafficPolished" | "excessTar";
+export type AsphaltOrTarType = "newSharp" | "traveled" | "trafficPolished" | "excessTar" | "$unknown";
 export const AsphaltOrTarType = {
     newSharp: "newSharp",
     traveled: "traveled",
     trafficPolished: "trafficPolished",
     excessTar: "excessTar",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

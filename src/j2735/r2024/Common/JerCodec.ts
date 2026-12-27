@@ -53,11 +53,11 @@ const LightbarInUse_ITEMS = [{ name: "unavailable", number: 0, extension: false 
 const MultiVehicleResponse_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "singleVehicle", number: 1, extension: false }, { name: "multiVehicle", number: 2, extension: false },
         { name: "reserved", number: 3, extension: false }] as readonly EnumItem[];
-const ResponseType_ITEMS =
-        [{ name: "notInUseOrNotEquipped", number: 0, extension: false }, { name: "emergency", number: 1,
-        extension: false }, { name: "nonEmergency", number: 2, extension: false }, { name: "pursuit", number: 3,
-        extension: false }, { name: "stationary", number: 4, extension: false }, { name: "slowMoving", number: 5,
-        extension: false }, { name: "stopAndGoMovement", number: 6, extension: false }] as readonly EnumItem[];
+const ResponseType_ITEMS = [{ name: "notInUseOrNotEquipped", number: 0, extension: false },
+        { name: "emergency", number: 1, extension: false }, { name: "nonEmergency", number: 2, extension: false },
+        { name: "pursuit", number: 3, extension: false }, { name: "stationary", number: 4, extension: false },
+        { name: "slowMoving", number: 5, extension: false }, { name: "stopAndGoMovement", number: 6, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const TimeConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "time-100-000", number: 1,
         extension: false }, { name: "time-050-000", number: 2, extension: false }, { name: "time-020-000", number: 3,
         extension: false }, { name: "time-010-000", number: 4, extension: false }, { name: "time-002-000", number: 5,
@@ -93,7 +93,8 @@ const NodeAttributeXY_ITEMS = [{ name: "reserved", number: 0, extension: false }
         extension: false }, { name: "downstreamStartNode", number: 7, extension: false }, { name: "closedToTraffic",
         number: 8, extension: false }, { name: "safeIsland", number: 9,
         extension: false }, { name: "curbPresentAtStepOff", number: 10, extension: false }, { name: "hydrantPresent",
-        number: 11, extension: false }] as readonly EnumItem[];
+        number: 11, extension: false }, { name: "$unknown", number: -2147483648,
+        extension: true }] as readonly EnumItem[];
 const PositionConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "a500m", number: 1, extension: false }, { name: "a200m", number: 2, extension: false },
         { name: "a100m", number: 3, extension: false }, { name: "a50m", number: 4, extension: false },
@@ -122,20 +123,20 @@ const SpeedLimitType_ITEMS = [{ name: "unknown", number: 0, extension: false }, 
         extension: false }, { name: "vehiclesWithTrailersMinSpeed", number: 10,
         extension: false }, { name: "vehiclesWithTrailersMaxSpeed", number: 11,
         extension: false }, { name: "vehiclesWithTrailersNightMaxSpeed", number: 12,
-        extension: false }] as readonly EnumItem[];
-const BasicVehicleRole_ITEMS =
-        [{ name: "basicVehicle", number: 0, extension: false }, { name: "publicTransport", number: 1,
-        extension: false }, { name: "specialTransport", number: 2, extension: false }, { name: "dangerousGoods",
-        number: 3, extension: false }, { name: "roadWork", number: 4, extension: false }, { name: "roadRescue",
-        number: 5, extension: false }, { name: "emergency", number: 6, extension: false }, { name: "safetyCar",
-        number: 7, extension: false }, { name: "none-unknown", number: 8, extension: false }, { name: "truck",
-        number: 9, extension: false }, { name: "motorcycle", number: 10, extension: false }, { name: "roadSideSource",
-        number: 11, extension: false }, { name: "police", number: 12, extension: false }, { name: "fire", number: 13,
-        extension: false }, { name: "ambulance", number: 14, extension: false }, { name: "dot", number: 15,
-        extension: false }, { name: "transit", number: 16, extension: false }, { name: "slowMoving", number: 17,
-        extension: false }, { name: "stopNgo", number: 18, extension: false }, { name: "cyclist", number: 19,
-        extension: false }, { name: "pedestrian", number: 20, extension: false }, { name: "nonMotorized", number: 21,
-        extension: false }, { name: "military", number: 22, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const BasicVehicleRole_ITEMS = [{ name: "basicVehicle", number: 0, extension: false }, { name: "publicTransport",
+        number: 1, extension: false }, { name: "specialTransport", number: 2,
+        extension: false }, { name: "dangerousGoods", number: 3, extension: false }, { name: "roadWork", number: 4,
+        extension: false }, { name: "roadRescue", number: 5, extension: false }, { name: "emergency", number: 6,
+        extension: false }, { name: "safetyCar", number: 7, extension: false }, { name: "none-unknown", number: 8,
+        extension: false }, { name: "truck", number: 9, extension: false }, { name: "motorcycle", number: 10,
+        extension: false }, { name: "roadSideSource", number: 11, extension: false }, { name: "police", number: 12,
+        extension: false }, { name: "fire", number: 13, extension: false }, { name: "ambulance", number: 14,
+        extension: false }, { name: "dot", number: 15, extension: false }, { name: "transit", number: 16,
+        extension: false }, { name: "slowMoving", number: 17, extension: false }, { name: "stopNgo", number: 18,
+        extension: false }, { name: "cyclist", number: 19, extension: false }, { name: "pedestrian", number: 20,
+        extension: false }, { name: "nonMotorized", number: 21, extension: false }, { name: "military", number: 22,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const RequestSubRole_ITEMS = [{ name: "requestSubRoleUnKnown", number: 0, extension: false }, { name: "requestSubRole1",
         number: 1, extension: false }, { name: "requestSubRole2", number: 2,
         extension: false }, { name: "requestSubRole3", number: 3, extension: false }, { name: "requestSubRole4",
@@ -172,7 +173,8 @@ const VehicleType_ITEMS = [{ name: "none", number: 0, extension: false }, { name
         number: 11, extension: false }, { name: "axleCnt6Trailer", number: 12,
         extension: false }, { name: "axleCnt5MultiTrailer", number: 13,
         extension: false }, { name: "axleCnt6MultiTrailer", number: 14,
-        extension: false }, { name: "axleCnt7MultiTrailer", number: 15, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "axleCnt7MultiTrailer", number: 15, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const SegmentAttributeXY_ITEMS = [{ name: "reserved", number: 0, extension: false }, { name: "doNotBlock", number: 1,
         extension: false }, { name: "whiteLine", number: 2, extension: false }, { name: "mergingLaneLeft", number: 3,
         extension: false }, { name: "mergingLaneRight", number: 4, extension: false }, { name: "curbOnLeft", number: 5,
@@ -199,7 +201,7 @@ const SegmentAttributeXY_ITEMS = [{ name: "reserved", number: 0, extension: fals
         number: 33, extension: false }, { name: "timeRestrictionsOnParking", number: 34,
         extension: false }, { name: "costToPark", number: 35, extension: false }, { name: "midBlockCurbPresent",
         number: 36, extension: false }, { name: "unEvenPavementPresent", number: 37,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const HeadingConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "prec10deg", number: 1, extension: false }, { name: "prec05deg", number: 2, extension: false },
         { name: "prec01deg", number: 3, extension: false }, { name: "prec0-1deg", number: 4, extension: false },
@@ -239,7 +241,8 @@ const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extens
         extension: false }, { name: "gas-powered-vehicles", number: 9247,
         extension: false }, { name: "diesel-powered-vehicles", number: 9248, extension: false }, { name: "lPG-vehicles",
         number: 9249, extension: false }, { name: "military-convoys", number: 9250,
-        extension: false }, { name: "military-vehicles", number: 9251, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "military-vehicles", number: 9251, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", number: 9985,
         extension: false }, { name: "heavy-ground-equipment", number: 9986, extension: false }, { name: "aircraft",
         number: 9988, extension: false }, { name: "marine-equipment", number: 9989,
@@ -292,7 +295,8 @@ const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", numb
         number: 10108, extension: false }, { name: "supervisor-vehicle", number: 10109,
         extension: false }, { name: "snow-blower", number: 10110, extension: false }, { name: "rotary-snow-blower",
         number: 10111, extension: false }, { name: "road-grader", number: 10112,
-        extension: false }, { name: "steam-truck", number: 10113, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "steam-truck", number: 10113, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const ResponderGroupAffected_ITEMS =
         [{ name: "emergency-vehicle-units", number: 9729, extension: false }, { name: "federal-law-enforcement-units",
         number: 9730, extension: false }, { name: "state-police-units", number: 9731,
@@ -305,11 +309,12 @@ const ResponderGroupAffected_ITEMS =
         extension: false }, { name: "freeway-service-patrols", number: 9740,
         extension: false }, { name: "transportation-response-units", number: 9741,
         extension: false }, { name: "private-contractor-response-units", number: 9742,
-        extension: false }] as readonly EnumItem[];
-const WiperStatus_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "off", number: 1,
-        extension: false }, { name: "intermittent", number: 2, extension: false }, { name: "low", number: 3,
-        extension: false }, { name: "high", number: 4, extension: false }, { name: "washerInUse", number: 5,
-        extension: false }, { name: "automaticPresent", number: 6, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const WiperStatus_ITEMS = [{ name: "unavailable", number: 0, extension: false },
+        { name: "off", number: 1, extension: false }, { name: "intermittent", number: 2, extension: false },
+        { name: "low", number: 3, extension: false }, { name: "high", number: 4, extension: false },
+        { name: "washerInUse", number: 5, extension: false }, { name: "automaticPresent", number: 6, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const Extent_ITEMS = [{ name: "useInstantlyOnly", number: 0, extension: false }, { name: "useFor3meters", number: 1,
         extension: false }, { name: "useFor10meters", number: 2, extension: false }, { name: "useFor50meters",
         number: 3, extension: false }, { name: "useFor100meters", number: 4,
@@ -321,38 +326,44 @@ const Extent_ITEMS = [{ name: "useInstantlyOnly", number: 0, extension: false },
         number: 12, extension: false }, { name: "useFor5000000meters", number: 13,
         extension: false }, { name: "useFor10000000meters", number: 14, extension: false }, { name: "forever",
         number: 15, extension: false }] as readonly EnumItem[];
-const RoadSurfaceCondition_ITEMS = [{ name: "dry", number: 0, extension: false },
-        { name: "wet", number: 1, extension: false }] as readonly EnumItem[];
-const PortlandCementType_ITEMS = [{ name: "newSharp", number: 0, extension: false }, { name: "traveled", number: 1,
-        extension: false }, { name: "trafficPolished", number: 2, extension: false }] as readonly EnumItem[];
-const AsphaltOrTarType_ITEMS = [{ name: "newSharp", number: 0, extension: false },
+const RoadSurfaceCondition_ITEMS = [{ name: "dry", number: 0, extension: false }, { name: "wet", number: 1,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const PortlandCementType_ITEMS = [{ name: "newSharp", number: 0, extension: false },
         { name: "traveled", number: 1, extension: false }, { name: "trafficPolished", number: 2, extension: false },
-        { name: "excessTar", number: 3, extension: false }] as readonly EnumItem[];
-const GravelType_ITEMS = [{ name: "packedOiled", number: 0, extension: false },
-        { name: "loose", number: 1, extension: false }] as readonly EnumItem[];
-const GrassType_ITEMS = [{ name: "lessThan30Mph", number: 0, extension: false }] as readonly EnumItem[];
-const CindersType_ITEMS = [{ name: "packed", number: 0, extension: false }] as readonly EnumItem[];
-const RockType_ITEMS = [{ name: "crushed", number: 0, extension: false }] as readonly EnumItem[];
-const IceType_ITEMS = [{ name: "smooth", number: 0, extension: false }] as readonly EnumItem[];
-const SnowType_ITEMS = [{ name: "packed", number: 0, extension: false },
-        { name: "loose", number: 1, extension: false }] as readonly EnumItem[];
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const AsphaltOrTarType_ITEMS = [{ name: "newSharp", number: 0, extension: false }, { name: "traveled", number: 1,
+        extension: false }, { name: "trafficPolished", number: 2, extension: false }, { name: "excessTar", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const GravelType_ITEMS = [{ name: "packedOiled", number: 0, extension: false }, { name: "loose", number: 1,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const GrassType_ITEMS = [{ name: "lessThan30Mph", number: 0, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const CindersType_ITEMS = [{ name: "packed", number: 0, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const RockType_ITEMS = [{ name: "crushed", number: 0, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const IceType_ITEMS = [{ name: "smooth", number: 0, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const SnowType_ITEMS = [{ name: "packed", number: 0, extension: false }, { name: "loose", number: 1, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const LocationQuality_ITEMS = [{ name: "loc-qual-bt1m", number: 0, extension: false }, { name: "loc-qual-bt5m",
         number: 1, extension: false }, { name: "loc-qual-bt12m", number: 2,
         extension: false }, { name: "loc-qual-bt50m", number: 3, extension: false }, { name: "loc-qual-bt125m",
         number: 4, extension: false }, { name: "loc-qual-bt500m", number: 5,
         extension: false }, { name: "loc-qual-bt1250m", number: 6, extension: false }, { name: "loc-qual-unknown",
         number: 7, extension: false }] as readonly EnumItem[];
-const LocationTech_ITEMS = [{ name: "loc-tech-unknown", number: 0, extension: false }, { name: "loc-tech-GNSS",
-        number: 1, extension: false }, { name: "loc-tech-DGPS", number: 2, extension: false }, { name: "loc-tech-RTK",
-        number: 3, extension: false }, { name: "loc-tech-PPP", number: 4, extension: false }, { name: "loc-tech-drGPS",
-        number: 5, extension: false }, { name: "loc-tech-drDGPS", number: 6, extension: false }, { name: "loc-tech-dr",
-        number: 7, extension: false }, { name: "loc-tech-nav", number: 8, extension: false }, { name: "loc-tech-fault",
-        number: 9, extension: false }] as readonly EnumItem[];
-const PrioritizationResponseStatus_ITEMS = [{ name: "unknown", number: 0, extension: false },
-        { name: "requested", number: 1, extension: false }, { name: "processing", number: 2, extension: false },
-        { name: "watchOtherTraffic", number: 3, extension: false }, { name: "granted", number: 4, extension: false },
-        { name: "rejected", number: 5, extension: false }, { name: "maxPresence", number: 6, extension: false },
-        { name: "reserviceLocked", number: 7, extension: false }] as readonly EnumItem[];
+const LocationTech_ITEMS =
+        [{ name: "loc-tech-unknown", number: 0, extension: false }, { name: "loc-tech-GNSS", number: 1,
+        extension: false }, { name: "loc-tech-DGPS", number: 2, extension: false }, { name: "loc-tech-RTK", number: 3,
+        extension: false }, { name: "loc-tech-PPP", number: 4, extension: false }, { name: "loc-tech-drGPS", number: 5,
+        extension: false }, { name: "loc-tech-drDGPS", number: 6, extension: false }, { name: "loc-tech-dr", number: 7,
+        extension: false }, { name: "loc-tech-nav", number: 8, extension: false }, { name: "loc-tech-fault", number: 9,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const PrioritizationResponseStatus_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "requested",
+        number: 1, extension: false }, { name: "processing", number: 2, extension: false }, { name: "watchOtherTraffic",
+        number: 3, extension: false }, { name: "granted", number: 4, extension: false }, { name: "rejected", number: 5,
+        extension: false }, { name: "maxPresence", number: 6, extension: false }, { name: "reserviceLocked", number: 7,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeAccelerationSet4Way(json: JsonValue): $.AccelerationSet4Way {
     const members = JerRuntime.obj(json, "AccelerationSet4Way");
@@ -913,7 +924,7 @@ export function encodeEmergencyDetails(value: $.EmergencyDetails): JsonValue {
         members.set("events", encodePrivilegedEvents(events));
     }
     if (responseTypePresent) {
-        members.set("responseType", responseType);
+        members.set("responseType", JerRuntime.known(responseType, "ResponseType"));
     }
     return members;
 }
@@ -1457,7 +1468,7 @@ export function decodeNodeAttributeXYList(json: JsonValue): $.NodeAttributeXYLis
 export function encodeNodeAttributeXYList(value: $.NodeAttributeXYList): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "NodeAttributeXY"));
     }
     return array;
 }
@@ -1851,7 +1862,7 @@ export function encodeRegulatorySpeedLimit(value: $.RegulatorySpeedLimit): JsonV
     const type_ = value.type;
     const speed = value.speed;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "SpeedLimitType"));
     members.set("speed", JerRuntime.number(speed));
     return members;
 }
@@ -1903,7 +1914,7 @@ export function encodeRequestorType(value: $.RequestorType): JsonValue {
     const hpmsTypePresent = hpmsType !== undefined;
     const regionalPresent = regional !== undefined;
     const members: JsonObject = new Map();
-    members.set("role", role);
+    members.set("role", JerRuntime.known(role, "BasicVehicleRole"));
     if (subrolePresent) {
         members.set("subrole", subrole);
     }
@@ -1914,7 +1925,7 @@ export function encodeRequestorType(value: $.RequestorType): JsonValue {
         members.set("iso3883", JerRuntime.number(iso3883));
     }
     if (hpmsTypePresent) {
-        members.set("hpmsType", hpmsType);
+        members.set("hpmsType", JerRuntime.known(hpmsType, "VehicleType"));
     }
     if (regionalPresent) {
         members.set("regional", encodeRequestorType_RegionalExtension(regional));
@@ -1991,7 +2002,7 @@ export function decodeSegmentAttributeXYList(json: JsonValue): $.SegmentAttribut
 export function encodeSegmentAttributeXYList(value: $.SegmentAttributeXYList): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "SegmentAttributeXY"));
     }
     return array;
 }
@@ -2377,22 +2388,22 @@ export function encodeVehicleClassification(value: $.VehicleClassification): Jso
         members.set("keyType", JerRuntime.number(keyType));
     }
     if (rolePresent) {
-        members.set("role", role);
+        members.set("role", JerRuntime.known(role, "BasicVehicleRole"));
     }
     if (iso3883Present) {
         members.set("iso3883", JerRuntime.number(iso3883));
     }
     if (hpmsTypePresent) {
-        members.set("hpmsType", hpmsType);
+        members.set("hpmsType", JerRuntime.known(hpmsType, "VehicleType"));
     }
     if (vehicleTypePresent) {
-        members.set("vehicleType", vehicleType);
+        members.set("vehicleType", JerRuntime.known(vehicleType, "VehicleGroupAffected"));
     }
     if (responseEquipPresent) {
-        members.set("responseEquip", responseEquip);
+        members.set("responseEquip", JerRuntime.known(responseEquip, "IncidentResponseEquipment"));
     }
     if (responderTypePresent) {
-        members.set("responderType", responderType);
+        members.set("responderType", JerRuntime.known(responderType, "ResponderGroupAffected"));
     }
     if (fuelTypePresent) {
         members.set("fuelType", JerRuntime.number(fuelType));
@@ -2614,10 +2625,10 @@ export function encodeWiperSet(value: $.WiperSet): JsonValue {
     const statusRearPresent = statusRear !== undefined;
     const rateRearPresent = rateRear !== undefined;
     const members: JsonObject = new Map();
-    members.set("statusFront", statusFront);
+    members.set("statusFront", JerRuntime.known(statusFront, "WiperStatus"));
     members.set("rateFront", JerRuntime.number(rateFront));
     if (statusRearPresent) {
-        members.set("statusRear", statusRear);
+        members.set("statusRear", JerRuntime.known(statusRear, "WiperStatus"));
     }
     if (rateRearPresent) {
         members.set("rateRear", JerRuntime.number(rateRear));
@@ -2694,7 +2705,7 @@ export function decodeBasicVehicleRole(json: JsonValue): $.BasicVehicleRole {
 }
 
 export function encodeBasicVehicleRole(value: $.BasicVehicleRole): JsonValue {
-    return value;
+    return JerRuntime.known(value, "BasicVehicleRole");
 }
 
 export function decodeBrakeAppliedStatus(json: JsonValue): $.BrakeAppliedStatus {
@@ -2917,7 +2928,7 @@ export function encodeFrictionInformation(value: $.FrictionInformation): JsonVal
     const members: JsonObject = new Map();
     members.set("roadSurfaceDescription", encodeDescriptionOfRoadSurface(roadSurfaceDescription));
     if (dryOrWetPresent) {
-        members.set("dryOrWet", dryOrWet);
+        members.set("dryOrWet", JerRuntime.known(dryOrWet, "RoadSurfaceCondition"));
     }
     if (roadRoughnessPresent) {
         members.set("roadRoughness", encodeRoadRoughness(roadRoughness));
@@ -3002,7 +3013,7 @@ export function decodePortlandCement(json: JsonValue): $.PortlandCement {
 export function encodePortlandCement(value: $.PortlandCement): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "PortlandCementType"));
     return members;
 }
 
@@ -3011,7 +3022,7 @@ export function decodePortlandCementType(json: JsonValue): $.PortlandCementType 
 }
 
 export function encodePortlandCementType(value: $.PortlandCementType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PortlandCementType");
 }
 
 export function decodeAsphaltOrTar(json: JsonValue): $.AsphaltOrTar {
@@ -3024,7 +3035,7 @@ export function decodeAsphaltOrTar(json: JsonValue): $.AsphaltOrTar {
 export function encodeAsphaltOrTar(value: $.AsphaltOrTar): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "AsphaltOrTarType"));
     return members;
 }
 
@@ -3033,7 +3044,7 @@ export function decodeAsphaltOrTarType(json: JsonValue): $.AsphaltOrTarType {
 }
 
 export function encodeAsphaltOrTarType(value: $.AsphaltOrTarType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "AsphaltOrTarType");
 }
 
 export function decodeGravel(json: JsonValue): $.Gravel {
@@ -3046,7 +3057,7 @@ export function decodeGravel(json: JsonValue): $.Gravel {
 export function encodeGravel(value: $.Gravel): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "GravelType"));
     return members;
 }
 
@@ -3055,7 +3066,7 @@ export function decodeGravelType(json: JsonValue): $.GravelType {
 }
 
 export function encodeGravelType(value: $.GravelType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "GravelType");
 }
 
 export function decodeGrass(json: JsonValue): $.Grass {
@@ -3068,7 +3079,7 @@ export function decodeGrass(json: JsonValue): $.Grass {
 export function encodeGrass(value: $.Grass): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "GrassType"));
     return members;
 }
 
@@ -3077,7 +3088,7 @@ export function decodeGrassType(json: JsonValue): $.GrassType {
 }
 
 export function encodeGrassType(value: $.GrassType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "GrassType");
 }
 
 export function decodeCinders(json: JsonValue): $.Cinders {
@@ -3090,7 +3101,7 @@ export function decodeCinders(json: JsonValue): $.Cinders {
 export function encodeCinders(value: $.Cinders): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "CindersType"));
     return members;
 }
 
@@ -3099,7 +3110,7 @@ export function decodeCindersType(json: JsonValue): $.CindersType {
 }
 
 export function encodeCindersType(value: $.CindersType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "CindersType");
 }
 
 export function decodeRock(json: JsonValue): $.Rock {
@@ -3112,7 +3123,7 @@ export function decodeRock(json: JsonValue): $.Rock {
 export function encodeRock(value: $.Rock): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "RockType"));
     return members;
 }
 
@@ -3121,7 +3132,7 @@ export function decodeRockType(json: JsonValue): $.RockType {
 }
 
 export function encodeRockType(value: $.RockType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RockType");
 }
 
 export function decodeIce(json: JsonValue): $.Ice {
@@ -3134,7 +3145,7 @@ export function decodeIce(json: JsonValue): $.Ice {
 export function encodeIce(value: $.Ice): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "IceType"));
     return members;
 }
 
@@ -3143,7 +3154,7 @@ export function decodeIceType(json: JsonValue): $.IceType {
 }
 
 export function encodeIceType(value: $.IceType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "IceType");
 }
 
 export function decodeSnow(json: JsonValue): $.Snow {
@@ -3156,7 +3167,7 @@ export function decodeSnow(json: JsonValue): $.Snow {
 export function encodeSnow(value: $.Snow): JsonValue {
     const type_ = value.type;
     const members: JsonObject = new Map();
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "SnowType"));
     return members;
 }
 
@@ -3165,7 +3176,7 @@ export function decodeSnowType(json: JsonValue): $.SnowType {
 }
 
 export function encodeSnowType(value: $.SnowType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "SnowType");
 }
 
 export function decodeRoadSurfaceCondition(json: JsonValue): $.RoadSurfaceCondition {
@@ -3173,7 +3184,7 @@ export function decodeRoadSurfaceCondition(json: JsonValue): $.RoadSurfaceCondit
 }
 
 export function encodeRoadSurfaceCondition(value: $.RoadSurfaceCondition): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RoadSurfaceCondition");
 }
 
 export function decodeRoadRoughness(json: JsonValue): $.RoadRoughness {
@@ -3378,7 +3389,7 @@ export function decodeLocationTech(json: JsonValue): $.LocationTech {
 }
 
 export function encodeLocationTech(value: $.LocationTech): JsonValue {
-    return value;
+    return JerRuntime.known(value, "LocationTech");
 }
 
 export function decodeMergeDivergeNodeAngle(json: JsonValue): $.MergeDivergeNodeAngle {
@@ -3426,7 +3437,7 @@ export function decodeNodeAttributeXY(json: JsonValue): $.NodeAttributeXY {
 }
 
 export function encodeNodeAttributeXY(value: $.NodeAttributeXY): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NodeAttributeXY");
 }
 
 export function decodeObstacleDistance(json: JsonValue): $.ObstacleDistance {
@@ -3523,7 +3534,7 @@ export function decodePrioritizationResponseStatus(json: JsonValue): $.Prioritiz
 }
 
 export function encodePrioritizationResponseStatus(value: $.PrioritizationResponseStatus): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PrioritizationResponseStatus");
 }
 
 export function decodePriority(json: JsonValue): $.Priority {
@@ -3588,7 +3599,7 @@ export function decodeResponseType(json: JsonValue): $.ResponseType {
 }
 
 export function encodeResponseType(value: $.ResponseType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ResponseType");
 }
 
 export function decodeRestrictionClassID(json: JsonValue): $.RestrictionClassID {
@@ -3691,7 +3702,7 @@ export function decodeSegmentAttributeXY(json: JsonValue): $.SegmentAttributeXY 
 }
 
 export function encodeSegmentAttributeXY(value: $.SegmentAttributeXY): JsonValue {
-    return value;
+    return JerRuntime.known(value, "SegmentAttributeXY");
 }
 
 export function decodeSemiMajorAxisAccuracy(json: JsonValue): $.SemiMajorAxisAccuracy {
@@ -3755,7 +3766,7 @@ export function decodeSpeedLimitType(json: JsonValue): $.SpeedLimitType {
 }
 
 export function encodeSpeedLimitType(value: $.SpeedLimitType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "SpeedLimitType");
 }
 
 export function decodeSpeed(json: JsonValue): $.Speed {
@@ -3899,7 +3910,7 @@ export function decodeVehicleType(json: JsonValue): $.VehicleType {
 }
 
 export function encodeVehicleType(value: $.VehicleType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "VehicleType");
 }
 
 export function decodeVehicleWidth(json: JsonValue): $.VehicleWidth {
@@ -3987,7 +3998,7 @@ export function decodeWiperStatus(json: JsonValue): $.WiperStatus {
 }
 
 export function encodeWiperStatus(value: $.WiperStatus): JsonValue {
-    return value;
+    return JerRuntime.known(value, "WiperStatus");
 }
 
 export function decodeYawRate(json: JsonValue): $.YawRate {

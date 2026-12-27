@@ -20,7 +20,9 @@
  * the License.
  *============================================================================*/
 
-export type RockType = "crushed";
+export type RockType = "crushed" | "$unknown";
 export const RockType = {
     crushed: "crushed",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

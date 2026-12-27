@@ -30,33 +30,35 @@ import * as $Common_JerCodec from "../Common/JerCodec.ts";
 import * as $ProbeVehicleData_JerCodec from "../ProbeVehicleData/JerCodec.ts";
 import * as $TravelerInformation_JerCodec from "../TravelerInformation/JerCodec.ts";
 
-const NTCIPEssPaveTreatProductType_ITEMS =
-        [{ name: "other", number: 1, extension: false }, { name: "sand", number: 2, extension: false }, { name: "dirt",
-        number: 3, extension: false }, { name: "gravel", number: 4, extension: false }, { name: "cinders", number: 5,
-        extension: false }, { name: "water", number: 6, extension: false }, { name: "enhancedSalts", number: 7,
-        extension: false }, { name: "naCl", number: 8, extension: false }, { name: "caCl", number: 9,
-        extension: false }, { name: "mgCl", number: 10, extension: false }, { name: "cMA", number: 11,
-        extension: false }, { name: "kAC", number: 12, extension: false }, { name: "naFormate", number: 13,
-        extension: false }, { name: "naA", number: 14, extension: false }] as readonly EnumItem[];
-const NTCIPEssPaveTreatProductForm_ITEMS =
-        [{ name: "other", number: 1, extension: false }, { name: "dry", number: 2, extension: false }, { name: "prewet",
-        number: 3, extension: false }, { name: "liquid", number: 4, extension: false }] as readonly EnumItem[];
-const DataSourceInfo_ITEMS = [{ name: "measured", number: 0, extension: false },
-        { name: "derived", number: 1, extension: false }] as readonly EnumItem[];
-const NTCIPPavementSensorSurfaceCondition_ITEMS = [{ name: "other", number: 1, extension: false }, { name: "error",
-        number: 2, extension: false }, { name: "dry", number: 3, extension: false }, { name: "moist", number: 4,
-        extension: false }, { name: "chemicallyMoist", number: 5, extension: false }, { name: "wet", number: 6,
-        extension: false }, { name: "chemicallyWet", number: 7, extension: false }, { name: "standingWater", number: 8,
-        extension: false }, { name: "frost", number: 9, extension: false }, { name: "slush", number: 10,
-        extension: false }, { name: "snow", number: 11, extension: false }, { name: "ice", number: 12,
-        extension: false }, { name: "noReport", number: 13, extension: false }] as readonly EnumItem[];
+const NTCIPEssPaveTreatProductType_ITEMS = [{ name: "other", number: 1, extension: false }, { name: "sand", number: 2,
+        extension: false }, { name: "dirt", number: 3, extension: false }, { name: "gravel", number: 4,
+        extension: false }, { name: "cinders", number: 5, extension: false }, { name: "water", number: 6,
+        extension: false }, { name: "enhancedSalts", number: 7, extension: false }, { name: "naCl", number: 8,
+        extension: false }, { name: "caCl", number: 9, extension: false }, { name: "mgCl", number: 10,
+        extension: false }, { name: "cMA", number: 11, extension: false }, { name: "kAC", number: 12,
+        extension: false }, { name: "naFormate", number: 13, extension: false }, { name: "naA", number: 14,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const NTCIPEssPaveTreatProductForm_ITEMS = [{ name: "other", number: 1, extension: false }, { name: "dry", number: 2,
+        extension: false }, { name: "prewet", number: 3, extension: false }, { name: "liquid", number: 4,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const DataSourceInfo_ITEMS = [{ name: "measured", number: 0, extension: false }, { name: "derived", number: 1,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const NTCIPPavementSensorSurfaceCondition_ITEMS =
+        [{ name: "other", number: 1, extension: false }, { name: "error", number: 2, extension: false }, { name: "dry",
+        number: 3, extension: false }, { name: "moist", number: 4, extension: false }, { name: "chemicallyMoist",
+        number: 5, extension: false }, { name: "wet", number: 6, extension: false }, { name: "chemicallyWet", number: 7,
+        extension: false }, { name: "standingWater", number: 8, extension: false }, { name: "frost", number: 9,
+        extension: false }, { name: "slush", number: 10, extension: false }, { name: "snow", number: 11,
+        extension: false }, { name: "ice", number: 12, extension: false }, { name: "noReport", number: 13,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const NTCIPEssVisibilitySituation_ITEMS = [{ name: "other", number: 1, extension: false },
         { name: "unknown", number: 2, extension: false }, { name: "clear", number: 3, extension: false },
         { name: "fogNotPatchy", number: 4, extension: false }, { name: "patchyFog", number: 5, extension: false },
         { name: "blowingSnow", number: 6, extension: false }, { name: "smoke", number: 7, extension: false },
         { name: "seaSpray", number: 8, extension: false }, { name: "vehicleSpray", number: 9, extension: false },
         { name: "blowingDustOrSand", number: 10, extension: false }, { name: "sunGlare", number: 11, extension: false },
-        { name: "swarmsOfInsects", number: 12, extension: false }] as readonly EnumItem[];
+        { name: "swarmsOfInsects", number: 12, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const NTCIPPrecipitationSensorPrecipSituation_ITEMS =
         [{ name: "other", number: 1, extension: false }, { name: "unknown", number: 2,
         extension: false }, { name: "noPrecipitation", number: 3, extension: false }, { name: "unidentifiedSlight",
@@ -66,7 +68,8 @@ const NTCIPPrecipitationSensorPrecipSituation_ITEMS =
         extension: false }, { name: "rainSlight", number: 10, extension: false }, { name: "rainModerate", number: 11,
         extension: false }, { name: "rainHeavy", number: 12, extension: false }, { name: "frozenPrecipitationSlight",
         number: 13, extension: false }, { name: "frozenPrecipitationModerate", number: 14,
-        extension: false }, { name: "frozenPrecipitationHeavy", number: 15, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "frozenPrecipitationHeavy", number: 15, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeRoadWeatherMessage(json: JsonValue): $.RoadWeatherMessage {
     let value: $.RoadWeatherMessage;
@@ -284,10 +287,10 @@ export function encodeNtcipPavementTreatment(value: $.NtcipPavementTreatment): J
     members.set("longitude", JerRuntime.number(longitude));
     members.set("location", location);
     if (productTypePresent) {
-        members.set("productType", productType);
+        members.set("productType", JerRuntime.known(productType, "NTCIPEssPaveTreatProductType"));
     }
     if (formPresent) {
-        members.set("form", form);
+        members.set("form", JerRuntime.known(form, "NTCIPEssPaveTreatProductForm"));
     }
     if (percentagePresent) {
         members.set("percentage", JerRuntime.number(percentage));
@@ -331,7 +334,7 @@ export function decodeNTCIPEssPaveTreatProductType(json: JsonValue): $.NTCIPEssP
 }
 
 export function encodeNTCIPEssPaveTreatProductType(value: $.NTCIPEssPaveTreatProductType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NTCIPEssPaveTreatProductType");
 }
 
 export function decodeNTCIPEssPaveTreatProductForm(json: JsonValue): $.NTCIPEssPaveTreatProductForm {
@@ -340,7 +343,7 @@ export function decodeNTCIPEssPaveTreatProductForm(json: JsonValue): $.NTCIPEssP
 }
 
 export function encodeNTCIPEssPaveTreatProductForm(value: $.NTCIPEssPaveTreatProductForm): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NTCIPEssPaveTreatProductForm");
 }
 
 export function decodeNTCIPEssPercentProductMix(json: JsonValue): $.NTCIPEssPercentProductMix {
@@ -756,7 +759,7 @@ export function encodeNtcipRelativeHumidity(value: $.NtcipRelativeHumidity): Jso
     const members: JsonObject = new Map();
     members.set("relHumidity", JerRuntime.number(relHumidity));
     if (sourcePresent) {
-        members.set("source", source);
+        members.set("source", JerRuntime.known(source, "DataSourceInfo"));
     }
     return members;
 }
@@ -795,7 +798,7 @@ export function encodeNtcipDewPoint(value: $.NtcipDewPoint): JsonValue {
     const members: JsonObject = new Map();
     members.set("dewTemp", JerRuntime.number(dewTemp));
     if (sourcePresent) {
-        members.set("source", source);
+        members.set("source", JerRuntime.known(source, "DataSourceInfo"));
     }
     if (measurementStdDevPresent) {
         members.set("measurementStdDev", JerRuntime.number(measurementStdDev));
@@ -862,7 +865,7 @@ export function encodeNtcipPavement(value: $.NtcipPavement): JsonValue {
         members.set("tempStdDev", JerRuntime.number(tempStdDev));
     }
     if (conditionPresent) {
-        members.set("condition", condition);
+        members.set("condition", JerRuntime.known(condition, "NTCIPPavementSensorSurfaceCondition"));
     }
     if (moistureDepthPresent) {
         members.set("moistureDepth", JerRuntime.number(moistureDepth));
@@ -887,7 +890,7 @@ export function decodeNTCIPPavementSensorSurfaceCondition(json: JsonValue): $.NT
 }
 
 export function encodeNTCIPPavementSensorSurfaceCondition(value: $.NTCIPPavementSensorSurfaceCondition): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NTCIPPavementSensorSurfaceCondition");
 }
 
 export function decodeNTCIPEssSurfaceIceOrWaterDepth(json: JsonValue): $.NTCIPEssSurfaceIceOrWaterDepth {
@@ -931,7 +934,7 @@ export function decodeNtcipVisibilitySituation(json: JsonValue): $.NtcipVisibili
 export function encodeNtcipVisibilitySituation(value: $.NtcipVisibilitySituation): JsonValue {
     const situation = value.situation;
     const members: JsonObject = new Map();
-    members.set("situation", situation);
+    members.set("situation", JerRuntime.known(situation, "NTCIPEssVisibilitySituation"));
     return members;
 }
 
@@ -941,7 +944,7 @@ export function decodeNTCIPEssVisibilitySituation(json: JsonValue): $.NTCIPEssVi
 }
 
 export function encodeNTCIPEssVisibilitySituation(value: $.NTCIPEssVisibilitySituation): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NTCIPEssVisibilitySituation");
 }
 
 export function decodeNtcipCloudSituation(json: JsonValue): $.NtcipCloudSituation {
@@ -977,7 +980,7 @@ export function decodeNtcipPrecipitation(json: JsonValue): $.NtcipPrecipitation 
 export function encodeNtcipPrecipitation(value: $.NtcipPrecipitation): JsonValue {
     const precipitation = value.precipitation;
     const members: JsonObject = new Map();
-    members.set("precipitation", precipitation);
+    members.set("precipitation", JerRuntime.known(precipitation, "NTCIPPrecipitationSensorPrecipSituation"));
     return members;
 }
 
@@ -989,7 +992,7 @@ export function decodeNTCIPPrecipitationSensorPrecipSituation(
 
 export function encodeNTCIPPrecipitationSensorPrecipSituation(
         value: $.NTCIPPrecipitationSensorPrecipSituation): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NTCIPPrecipitationSensorPrecipSituation");
 }
 
 export function decodeNtcipSolarRadiation(json: JsonValue): $.NtcipSolarRadiation {
@@ -1063,7 +1066,7 @@ export function decodeDataSourceInfo(json: JsonValue): $.DataSourceInfo {
 }
 
 export function encodeDataSourceInfo(value: $.DataSourceInfo): JsonValue {
-    return value;
+    return JerRuntime.known(value, "DataSourceInfo");
 }
 
 export const RoadWeatherMessage: JerType<$.RoadWeatherMessage> =

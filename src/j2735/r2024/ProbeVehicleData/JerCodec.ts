@@ -97,7 +97,8 @@ const VehicleType_ITEMS = [{ name: "none", number: 0, extension: false }, { name
         number: 11, extension: false }, { name: "axleCnt6Trailer", number: 12,
         extension: false }, { name: "axleCnt5MultiTrailer", number: 13,
         extension: false }, { name: "axleCnt6MultiTrailer", number: 14,
-        extension: false }, { name: "axleCnt7MultiTrailer", number: 15, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "axleCnt7MultiTrailer", number: 15, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extension: false }, { name: "bicycles",
         number: 9218, extension: false }, { name: "motorcycles", number: 9219, extension: false }, { name: "cars",
         number: 9220, extension: false }, { name: "light-vehicles", number: 9221,
@@ -124,7 +125,8 @@ const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extens
         extension: false }, { name: "gas-powered-vehicles", number: 9247,
         extension: false }, { name: "diesel-powered-vehicles", number: 9248, extension: false }, { name: "lPG-vehicles",
         number: 9249, extension: false }, { name: "military-convoys", number: 9250,
-        extension: false }, { name: "military-vehicles", number: 9251, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "military-vehicles", number: 9251, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const ResponderGroupAffected_ITEMS =
         [{ name: "emergency-vehicle-units", number: 9729, extension: false }, { name: "federal-law-enforcement-units",
         number: 9730, extension: false }, { name: "state-police-units", number: 9731,
@@ -137,7 +139,7 @@ const ResponderGroupAffected_ITEMS =
         extension: false }, { name: "freeway-service-patrols", number: 9740,
         extension: false }, { name: "transportation-response-units", number: 9741,
         extension: false }, { name: "private-contractor-response-units", number: 9742,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", number: 9985,
         extension: false }, { name: "heavy-ground-equipment", number: 9986, extension: false }, { name: "aircraft",
         number: 9988, extension: false }, { name: "marine-equipment", number: 9989,
@@ -190,7 +192,8 @@ const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", numb
         number: 10108, extension: false }, { name: "supervisor-vehicle", number: 10109,
         extension: false }, { name: "snow-blower", number: 10110, extension: false }, { name: "rotary-snow-blower",
         number: 10111, extension: false }, { name: "road-grader", number: 10112,
-        extension: false }, { name: "steam-truck", number: 10113, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "steam-truck", number: 10113, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const LightbarInUse_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "notInUse", number: 1,
         extension: false }, { name: "inUse", number: 2, extension: false }, { name: "yellowCautionLights", number: 3,
         extension: false }, { name: "schooldBusLights", number: 4, extension: false }, { name: "arrowSignsActive",
@@ -789,7 +792,7 @@ export function encodeVehicleIdent(value: $.VehicleIdent): JsonValue {
         members.set("id", $Common_JerCodec.encodeVehicleID(id));
     }
     if (vehicleTypePresent) {
-        members.set("vehicleType", vehicleType);
+        members.set("vehicleType", JerRuntime.known(vehicleType, "VehicleType"));
     }
     if (vehicleClassPresent) {
         members.set("vehicleClass", encodeVehicleIdent_ChoiceVehicleClass(vehicleClass));
@@ -819,15 +822,15 @@ export function encodeVehicleIdent_ChoiceVehicleClass(value: $.VehicleIdent_Choi
     let json2: JsonValue;
     switch (value.kind) {
         case "vGroup": {
-            json2 = jsonObject(["vGroup", value.value]);
+            json2 = jsonObject(["vGroup", JerRuntime.known(value.value, "VehicleGroupAffected")]);
             break;
         }
         case "rGroup": {
-            json2 = jsonObject(["rGroup", value.value]);
+            json2 = jsonObject(["rGroup", JerRuntime.known(value.value, "ResponderGroupAffected")]);
             break;
         }
         case "rEquip": {
-            json2 = jsonObject(["rEquip", value.value]);
+            json2 = jsonObject(["rEquip", JerRuntime.known(value.value, "IncidentResponseEquipment")]);
             break;
         }
         default: {
@@ -1229,7 +1232,7 @@ export function encodeVehicleStatus_SequenceVehicleData(value: $.VehicleStatus_S
     members.set("bumpers", $Common_JerCodec.encodeBumperHeights(bumpers));
     members.set("mass", JerRuntime.number(mass));
     members.set("trailerWeight", JerRuntime.number(trailerWeight));
-    members.set("type", type_);
+    members.set("type", JerRuntime.known(type_, "VehicleType"));
     return members;
 }
 

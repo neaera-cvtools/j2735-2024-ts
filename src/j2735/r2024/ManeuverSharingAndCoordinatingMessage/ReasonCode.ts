@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type ReasonCode =
-        "unknown" | "unableToConform" | "unwanted" | "unableToUnderstand" | "erroneousBehaviorDetected" | "misbehaviorAttackDetected" | "rVManeuverCancellationRequestIssued" | "sessionIDConflicted";
+        "unknown" | "unableToConform" | "unwanted" | "unableToUnderstand" | "erroneousBehaviorDetected" | "misbehaviorAttackDetected" | "rVManeuverCancellationRequestIssued" | "sessionIDConflicted" | "$unknown";
 export const ReasonCode = {
     unknown: "unknown",
     unableToConform: "unableToConform",
@@ -31,4 +31,6 @@ export const ReasonCode = {
     misbehaviorAttackDetected: "misbehaviorAttackDetected",
     rVManeuverCancellationRequestIssued: "rVManeuverCancellationRequestIssued",
     sessionIDConflicted: "sessionIDConflicted",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

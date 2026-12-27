@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type BasicVehicleRole =
-        "basicVehicle" | "publicTransport" | "specialTransport" | "dangerousGoods" | "roadWork" | "roadRescue" | "emergency" | "safetyCar" | "none-unknown" | "truck" | "motorcycle" | "roadSideSource" | "police" | "fire" | "ambulance" | "dot" | "transit" | "slowMoving" | "stopNgo" | "cyclist" | "pedestrian" | "nonMotorized" | "military";
+        "basicVehicle" | "publicTransport" | "specialTransport" | "dangerousGoods" | "roadWork" | "roadRescue" | "emergency" | "safetyCar" | "none-unknown" | "truck" | "motorcycle" | "roadSideSource" | "police" | "fire" | "ambulance" | "dot" | "transit" | "slowMoving" | "stopNgo" | "cyclist" | "pedestrian" | "nonMotorized" | "military" | "$unknown";
 export const BasicVehicleRole = {
     basicVehicle: "basicVehicle",
     publicTransport: "publicTransport",
@@ -46,4 +46,6 @@ export const BasicVehicleRole = {
     pedestrian: "pedestrian",
     nonMotorized: "nonMotorized",
     military: "military",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -45,12 +45,13 @@ const BOUNDS_8 = new Bounds(0, 28800, false);
 const BOUNDS_9 = new Bounds(1, 32, false);
 const PriorityRequestType_ROOT = ["priorityRequestTypeReserved", "priorityRequest", "priorityRequestUpdate",
         "priorityCancellation"] as readonly $.PriorityRequestType[];
-const PriorityRequestType_ADDITIONS = [] as readonly $.PriorityRequestType[];
+const PriorityRequestType_ADDITIONS = ["$unknown"] as readonly $.PriorityRequestType[];
 const BOUNDS_10 = new Bounds(0, 255, false);
 const PriorityRequestType_NUMBERS = { priorityRequestTypeReserved: 0, priorityRequest: 1, priorityRequestUpdate: 2,
         priorityCancellation: 3 } as Record<$.PriorityRequestType, number>;
 const PriorityRequestType_EXTENSIONS = { priorityRequestTypeReserved: false, priorityRequest: false,
-        priorityRequestUpdate: false, priorityCancellation: false } as Record<$.PriorityRequestType, boolean>;
+        priorityRequestUpdate: false, priorityCancellation: false, $unknown: true } as Record<$.PriorityRequestType,
+        boolean>;
 
 export function decodeSignalRequestMessage(bits: BitBuffer): $.SignalRequestMessage {
     const extensions = bits.consumeBit();
@@ -413,7 +414,8 @@ export function encodeSignalRequest(bits: BitBuffer, value: $.SignalRequest): vo
     UperRuntime.appendInteger(bits, requestID, BOUNDS_10, "RequestID");
     if (PriorityRequestType_EXTENSIONS[requestType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PriorityRequestType_NUMBERS[requestType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PriorityRequestType_NUMBERS[UperRuntime.known(requestType, "PriorityRequestType")]);
     } else {
         bits.append(0, 1);
         bits.append(PriorityRequestType_NUMBERS[requestType], 2);
@@ -461,7 +463,8 @@ export function decodePriorityRequestType(bits: BitBuffer): $.PriorityRequestTyp
 export function encodePriorityRequestType(bits: BitBuffer, value: $.PriorityRequestType): void {
     if (PriorityRequestType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PriorityRequestType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PriorityRequestType_NUMBERS[UperRuntime.known(value, "PriorityRequestType")]);
     } else {
         bits.append(0, 1);
         bits.append(PriorityRequestType_NUMBERS[value], 2);

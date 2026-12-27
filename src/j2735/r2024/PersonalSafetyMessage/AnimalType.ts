@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type AnimalType = "unavailable" | "serviceUse" | "pet" | "farm";
+export type AnimalType = "unavailable" | "serviceUse" | "pet" | "farm" | "$unknown";
 export const AnimalType = {
     unavailable: "unavailable",
     serviceUse: "serviceUse",
     pet: "pet",
     farm: "farm",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

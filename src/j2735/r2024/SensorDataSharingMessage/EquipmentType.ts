@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type EquipmentType = "unknown" | "rsu" | "obu" | "vru";
+export type EquipmentType = "unknown" | "rsu" | "obu" | "vru" | "$unknown";
 export const EquipmentType = {
     unknown: "unknown",
     rsu: "rsu",
     obu: "obu",
     vru: "vru",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

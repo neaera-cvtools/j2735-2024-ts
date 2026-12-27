@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type VehicleGroupAffected =
-        "all-vehicles" | "bicycles" | "motorcycles" | "cars" | "light-vehicles" | "cars-and-light-vehicles" | "cars-with-trailers" | "cars-with-recreational-trailers" | "vehicles-with-trailers" | "heavy-vehicles" | "trucks" | "buses" | "articulated-buses" | "school-buses" | "vehicles-with-semi-trailers" | "vehicles-with-double-trailers" | "high-profile-vehicles" | "wide-vehicles" | "long-vehicles" | "hazardous-loads" | "exceptional-loads" | "abnormal-loads" | "convoys" | "maintenance-vehicles" | "delivery-vehicles" | "vehicles-with-even-numbered-license-plates" | "vehicles-with-odd-numbered-license-plates" | "vehicles-with-parking-permits" | "vehicles-with-catalytic-converters" | "vehicles-without-catalytic-converters" | "gas-powered-vehicles" | "diesel-powered-vehicles" | "lPG-vehicles" | "military-convoys" | "military-vehicles";
+        "all-vehicles" | "bicycles" | "motorcycles" | "cars" | "light-vehicles" | "cars-and-light-vehicles" | "cars-with-trailers" | "cars-with-recreational-trailers" | "vehicles-with-trailers" | "heavy-vehicles" | "trucks" | "buses" | "articulated-buses" | "school-buses" | "vehicles-with-semi-trailers" | "vehicles-with-double-trailers" | "high-profile-vehicles" | "wide-vehicles" | "long-vehicles" | "hazardous-loads" | "exceptional-loads" | "abnormal-loads" | "convoys" | "maintenance-vehicles" | "delivery-vehicles" | "vehicles-with-even-numbered-license-plates" | "vehicles-with-odd-numbered-license-plates" | "vehicles-with-parking-permits" | "vehicles-with-catalytic-converters" | "vehicles-without-catalytic-converters" | "gas-powered-vehicles" | "diesel-powered-vehicles" | "lPG-vehicles" | "military-convoys" | "military-vehicles" | "$unknown";
 export const VehicleGroupAffected = {
     "all-vehicles": "all-vehicles",
     bicycles: "bicycles",
@@ -58,4 +58,6 @@ export const VehicleGroupAffected = {
     "lPG-vehicles": "lPG-vehicles",
     "military-convoys": "military-convoys",
     "military-vehicles": "military-vehicles",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type NTCIPEssPaveTreatProductForm = "other" | "dry" | "prewet" | "liquid";
+export type NTCIPEssPaveTreatProductForm = "other" | "dry" | "prewet" | "liquid" | "$unknown";
 export const NTCIPEssPaveTreatProductForm = {
     other: "other",
     dry: "dry",
     prewet: "prewet",
     liquid: "liquid",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

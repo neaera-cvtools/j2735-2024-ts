@@ -34,13 +34,13 @@ const ALPHABET =
         "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\u0008\u0009\u000a\u000b\u000c\u000d\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f";
 const BOUNDS_3 = new Bounds(1, 4, false);
 const AdvisorySpeedType_ROOT = ["none", "greenwave", "ecoDrive", "transit"] as readonly $.AdvisorySpeedType[];
-const AdvisorySpeedType_ADDITIONS = [] as readonly $.AdvisorySpeedType[];
+const AdvisorySpeedType_ADDITIONS = ["$unknown"] as readonly $.AdvisorySpeedType[];
 const SpeedConfidence_ROOT = ["unavailable", "prec100ms", "prec10ms", "prec5ms", "prec1ms", "prec0-1ms", "prec0-05ms",
         "prec0-01ms"] as readonly $Common.SpeedConfidence[];
 const AdvisorySpeedType_NUMBERS = { none: 0, greenwave: 1, ecoDrive: 2, transit: 3 } as Record<$.AdvisorySpeedType,
         number>;
-const AdvisorySpeedType_EXTENSIONS =
-        { none: false, greenwave: false, ecoDrive: false, transit: false } as Record<$.AdvisorySpeedType, boolean>;
+const AdvisorySpeedType_EXTENSIONS = { none: false, greenwave: false, ecoDrive: false, transit: false,
+        $unknown: true } as Record<$.AdvisorySpeedType, boolean>;
 const BOUNDS_4 = new Bounds(0, 500, false);
 const SpeedConfidence_NUMBERS = { unavailable: 0, prec100ms: 1, prec10ms: 2, prec5ms: 3, prec1ms: 4, "prec0-1ms": 5,
         "prec0-05ms": 6, "prec0-01ms": 7 } as Record<$Common.SpeedConfidence, number>;
@@ -176,7 +176,8 @@ export function encodeAdvisorySpeed(bits: BitBuffer, value: $.AdvisorySpeed): vo
     bits.append((regionalPresent ? 1 : 0), 1);
     if (AdvisorySpeedType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, AdvisorySpeedType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                AdvisorySpeedType_NUMBERS[UperRuntime.known(type_, "AdvisorySpeedType")]);
     } else {
         bits.append(0, 1);
         bits.append(AdvisorySpeedType_NUMBERS[type_], 2);
@@ -720,7 +721,8 @@ export function decodeAdvisorySpeedType(bits: BitBuffer): $.AdvisorySpeedType {
 export function encodeAdvisorySpeedType(bits: BitBuffer, value: $.AdvisorySpeedType): void {
     if (AdvisorySpeedType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, AdvisorySpeedType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                AdvisorySpeedType_NUMBERS[UperRuntime.known(value, "AdvisorySpeedType")]);
     } else {
         bits.append(0, 1);
         bits.append(AdvisorySpeedType_NUMBERS[value], 2);

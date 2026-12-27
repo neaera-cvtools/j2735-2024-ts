@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type NTCIPPavementSensorSurfaceCondition =
-        "other" | "error" | "dry" | "moist" | "chemicallyMoist" | "wet" | "chemicallyWet" | "standingWater" | "frost" | "slush" | "snow" | "ice" | "noReport";
+        "other" | "error" | "dry" | "moist" | "chemicallyMoist" | "wet" | "chemicallyWet" | "standingWater" | "frost" | "slush" | "snow" | "ice" | "noReport" | "$unknown";
 export const NTCIPPavementSensorSurfaceCondition = {
     other: "other",
     error: "error",
@@ -36,4 +36,6 @@ export const NTCIPPavementSensorSurfaceCondition = {
     snow: "snow",
     ice: "ice",
     noReport: "noReport",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

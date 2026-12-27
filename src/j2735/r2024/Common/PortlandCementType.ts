@@ -20,9 +20,11 @@
  * the License.
  *============================================================================*/
 
-export type PortlandCementType = "newSharp" | "traveled" | "trafficPolished";
+export type PortlandCementType = "newSharp" | "traveled" | "trafficPolished" | "$unknown";
 export const PortlandCementType = {
     newSharp: "newSharp",
     traveled: "traveled",
     trafficPolished: "trafficPolished",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

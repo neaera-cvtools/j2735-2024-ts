@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type NodeAttributeLL =
-        "reserved" | "stopLine" | "roundedCapStyleA" | "roundedCapStyleB" | "mergePoint" | "divergePoint" | "downstreamStopLine" | "downstreamStartNode" | "closedToTraffic" | "safeIsland" | "curbPresentAtStepOff" | "hydrantPresent";
+        "reserved" | "stopLine" | "roundedCapStyleA" | "roundedCapStyleB" | "mergePoint" | "divergePoint" | "downstreamStopLine" | "downstreamStartNode" | "closedToTraffic" | "safeIsland" | "curbPresentAtStepOff" | "hydrantPresent" | "$unknown";
 export const NodeAttributeLL = {
     reserved: "reserved",
     stopLine: "stopLine",
@@ -35,4 +35,6 @@ export const NodeAttributeLL = {
     safeIsland: "safeIsland",
     curbPresentAtStepOff: "curbPresentAtStepOff",
     hydrantPresent: "hydrantPresent",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

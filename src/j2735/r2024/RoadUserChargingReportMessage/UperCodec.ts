@@ -36,7 +36,7 @@ const VehicleTypes_ROOT = ["motorcycles", "passengerCars", "fourTireSingleUnit",
         "threeAxleSingleUnit", "fourOrMoreAxleSingleUnit", "fourOrLessAxleSingleTrailer", "fiveAxleTractorSemitrailer",
         "sixOrMoreAxleSingleTrailer", "fiveOrLessAxleMultiTrailer", "sixAxleMultiTrailer",
         "sevenOrMoreAxleMultiTrailer"] as readonly $TollAdvertisementMessage.VehicleTypes[];
-const VehicleTypes_ADDITIONS = [] as readonly $TollAdvertisementMessage.VehicleTypes[];
+const VehicleTypes_ADDITIONS = ["$unknown"] as readonly $TollAdvertisementMessage.VehicleTypes[];
 const VehicleTypes_NUMBERS = { motorcycles: 0, passengerCars: 1, fourTireSingleUnit: 2, buses: 3,
         twoAxleSixTireSingleUnit: 4, threeAxleSingleUnit: 5, fourOrMoreAxleSingleUnit: 6,
         fourOrLessAxleSingleTrailer: 7, fiveAxleTractorSemitrailer: 8, sixOrMoreAxleSingleTrailer: 9,
@@ -45,8 +45,8 @@ const VehicleTypes_NUMBERS = { motorcycles: 0, passengerCars: 1, fourTireSingleU
 const VehicleTypes_EXTENSIONS = { motorcycles: false, passengerCars: false, fourTireSingleUnit: false, buses: false,
         twoAxleSixTireSingleUnit: false, threeAxleSingleUnit: false, fourOrMoreAxleSingleUnit: false,
         fourOrLessAxleSingleTrailer: false, fiveAxleTractorSemitrailer: false, sixOrMoreAxleSingleTrailer: false,
-        fiveOrLessAxleMultiTrailer: false, sixAxleMultiTrailer: false,
-        sevenOrMoreAxleMultiTrailer: false } as Record<$TollAdvertisementMessage.VehicleTypes, boolean>;
+        fiveOrLessAxleMultiTrailer: false, sixAxleMultiTrailer: false, sevenOrMoreAxleMultiTrailer: false,
+        $unknown: true } as Record<$TollAdvertisementMessage.VehicleTypes, boolean>;
 const BOUNDS_2 = new Bounds(1, 999, true);
 const BOUNDS_3 = new Bounds(1, 63, false);
 const ALPHABET =
@@ -182,7 +182,8 @@ export function encodeUserData(bits: BitBuffer, value: $.UserData): void {
     $TollUsageMessage_UperCodec.encodeVehicleId(bits, vehicleID);
     if (VehicleTypes_EXTENSIONS[vehicleType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[vehicleType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                VehicleTypes_NUMBERS[UperRuntime.known(vehicleType, "VehicleTypes")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleTypes_NUMBERS[vehicleType], 4);

@@ -25,15 +25,16 @@ import type { EnumItem, JerType, JsonObject, JsonValue } from "../../../../../as
 import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 
-const RequestedItem_ITEMS = [{ name: "reserved", number: 0, extension: false }, { name: "itemA", number: 1,
-        extension: false }, { name: "itemB", number: 2, extension: false }, { name: "itemC", number: 3,
-        extension: false }, { name: "itemD", number: 4, extension: false }, { name: "itemE", number: 5,
-        extension: false }, { name: "itemF", number: 6, extension: false }, { name: "itemG", number: 7,
-        extension: false }, { name: "itemI", number: 8, extension: false }, { name: "itemJ", number: 9,
-        extension: false }, { name: "itemK", number: 10, extension: false }, { name: "itemL", number: 11,
-        extension: false }, { name: "itemM", number: 12, extension: false }, { name: "itemN", number: 13,
-        extension: false }, { name: "itemO", number: 14, extension: false }, { name: "itemP", number: 15,
-        extension: false }, { name: "itemQ", number: 16, extension: false }] as readonly EnumItem[];
+const RequestedItem_ITEMS = [{ name: "reserved", number: 0, extension: false },
+        { name: "itemA", number: 1, extension: false }, { name: "itemB", number: 2, extension: false },
+        { name: "itemC", number: 3, extension: false }, { name: "itemD", number: 4, extension: false },
+        { name: "itemE", number: 5, extension: false }, { name: "itemF", number: 6, extension: false },
+        { name: "itemG", number: 7, extension: false }, { name: "itemI", number: 8, extension: false },
+        { name: "itemJ", number: 9, extension: false }, { name: "itemK", number: 10, extension: false },
+        { name: "itemL", number: 11, extension: false }, { name: "itemM", number: 12, extension: false },
+        { name: "itemN", number: 13, extension: false }, { name: "itemO", number: 14, extension: false },
+        { name: "itemP", number: 15, extension: false }, { name: "itemQ", number: 16, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeCommonSafetyRequest(json: JsonValue): $.CommonSafetyRequest {
     const members = JerRuntime.obj(json, "CommonSafetyRequest");
@@ -118,7 +119,7 @@ export function decodeRequestedItemList(json: JsonValue): $.RequestedItemList {
 export function encodeRequestedItemList(value: $.RequestedItemList): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "RequestedItem"));
     }
     return array;
 }
@@ -128,7 +129,7 @@ export function decodeRequestedItem(json: JsonValue): $.RequestedItem {
 }
 
 export function encodeRequestedItem(value: $.RequestedItem): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RequestedItem");
 }
 
 export function decodeCommonSafetyRequest_RegionalExtension(json: JsonValue): $.CommonSafetyRequest_RegionalExtension {

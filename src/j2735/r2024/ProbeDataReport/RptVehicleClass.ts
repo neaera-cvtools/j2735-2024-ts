@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type RptVehicleClass =
-        "motorcycles" | "passengerCars" | "other2axle4tireSingleUnitVehs" | "buses" | "twoAxle6TireSingleUnitTrucks" | "threeAxleSingleUnitTrucks" | "fourOrMoreAxleSingleUnitTrucks" | "fourOrFewerAxleSingleTrailerTrucks" | "fiveAxleSingleTrailerTrucks" | "sixOrMoreAxleSingleTrailerTrucks" | "fiveOrFewerAxleMultiTrailerTrucks" | "sixAxleMultiTrailerTrucks" | "sevenOrMoreAxleMultiTrailerTrucks";
+        "motorcycles" | "passengerCars" | "other2axle4tireSingleUnitVehs" | "buses" | "twoAxle6TireSingleUnitTrucks" | "threeAxleSingleUnitTrucks" | "fourOrMoreAxleSingleUnitTrucks" | "fourOrFewerAxleSingleTrailerTrucks" | "fiveAxleSingleTrailerTrucks" | "sixOrMoreAxleSingleTrailerTrucks" | "fiveOrFewerAxleMultiTrailerTrucks" | "sixAxleMultiTrailerTrucks" | "sevenOrMoreAxleMultiTrailerTrucks" | "$unknown";
 export const RptVehicleClass = {
     motorcycles: "motorcycles",
     passengerCars: "passengerCars",
@@ -36,4 +36,6 @@ export const RptVehicleClass = {
     fiveOrFewerAxleMultiTrailerTrucks: "fiveOrFewerAxleMultiTrailerTrucks",
     sixAxleMultiTrailerTrucks: "sixAxleMultiTrailerTrucks",
     sevenOrMoreAxleMultiTrailerTrucks: "sevenOrMoreAxleMultiTrailerTrucks",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

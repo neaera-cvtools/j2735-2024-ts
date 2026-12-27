@@ -89,7 +89,8 @@ const GenericLocations_ITEMS = [{ name: "on-bridges", number: 7937, extension: f
         number: 7999, extension: false }, { name: "east", number: 8000, extension: false }, { name: "west",
         number: 8001, extension: false }, { name: "northeast", number: 8002, extension: false }, { name: "northwest",
         number: 8003, extension: false }, { name: "southeast", number: 8004, extension: false }, { name: "southwest",
-        number: 8005, extension: false }] as readonly EnumItem[];
+        number: 8005, extension: false }, { name: "$unknown", number: -2147483648,
+        extension: true }] as readonly EnumItem[];
 const Extent_ITEMS = [{ name: "useInstantlyOnly", number: 0, extension: false }, { name: "useFor3meters", number: 1,
         extension: false }, { name: "useFor10meters", number: 2, extension: false }, { name: "useFor50meters",
         number: 3, extension: false }, { name: "useFor100meters", number: 4,
@@ -112,7 +113,7 @@ const RptVehicleClass_ITEMS = [{ name: "motorcycles", number: 1, extension: fals
         extension: false }, { name: "fiveOrFewerAxleMultiTrailerTrucks", number: 11,
         extension: false }, { name: "sixAxleMultiTrailerTrucks", number: 12,
         extension: false }, { name: "sevenOrMoreAxleMultiTrailerTrucks", number: 13,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const EssPrecipYesNo_ITEMS = [{ name: "precip", number: 1, extension: false }, { name: "noPrecip", number: 2,
         extension: false }, { name: "error", number: 3, extension: false }] as readonly EnumItem[];
 const EssPrecipSituation_ITEMS = [{ name: "other", number: 1, extension: false }, { name: "unknown", number: 2,
@@ -219,7 +220,7 @@ export function encodeDisabledVehicle(value: $.DisabledVehicle): JsonValue {
     const members: JsonObject = new Map();
     members.set("statusDetails", JerRuntime.number(statusDetails));
     if (locationDetailsPresent) {
-        members.set("locationDetails", locationDetails);
+        members.set("locationDetails", JerRuntime.known(locationDetails, "GenericLocations"));
     }
     return members;
 }
@@ -368,7 +369,7 @@ export function encodeObstacleDetection(value: $.ObstacleDetection): JsonValue {
         members.set("description", JerRuntime.number(description));
     }
     if (locationDetailsPresent) {
-        members.set("locationDetails", locationDetails);
+        members.set("locationDetails", JerRuntime.known(locationDetails, "GenericLocations"));
     }
     members.set("dateTime", $Common_JerCodec.encodeDDateTime(dateTime));
     if (vertEventPresent) {
@@ -626,7 +627,7 @@ export function encodeSupplementalVehicleExtensions(value: $.SupplementalVehicle
         members.set("regional", encodeSupplementalVehicleExtensions_SequenceOfRegional(regional));
     }
     if (fhwaVehicleClassPresent) {
-        members.set("fhwaVehicleClass", fhwaVehicleClass);
+        members.set("fhwaVehicleClass", JerRuntime.known(fhwaVehicleClass, "RptVehicleClass"));
     }
     if (trailersPresent) {
         members.set("trailers", $Common_JerCodec.encodeTrailersJ2945Slash1B(trailers));

@@ -46,7 +46,7 @@ const VehicleTypes_ROOT = ["motorcycles", "passengerCars", "fourTireSingleUnit",
         "threeAxleSingleUnit", "fourOrMoreAxleSingleUnit", "fourOrLessAxleSingleTrailer", "fiveAxleTractorSemitrailer",
         "sixOrMoreAxleSingleTrailer", "fiveOrLessAxleMultiTrailer", "sixAxleMultiTrailer",
         "sevenOrMoreAxleMultiTrailer"] as readonly $.VehicleTypes[];
-const VehicleTypes_ADDITIONS = [] as readonly $.VehicleTypes[];
+const VehicleTypes_ADDITIONS = ["$unknown"] as readonly $.VehicleTypes[];
 const VehicleTypes_NUMBERS =
         { motorcycles: 0, passengerCars: 1, fourTireSingleUnit: 2, buses: 3, twoAxleSixTireSingleUnit: 4,
         threeAxleSingleUnit: 5, fourOrMoreAxleSingleUnit: 6, fourOrLessAxleSingleTrailer: 7,
@@ -55,26 +55,26 @@ const VehicleTypes_NUMBERS =
 const VehicleTypes_EXTENSIONS = { motorcycles: false, passengerCars: false, fourTireSingleUnit: false, buses: false,
         twoAxleSixTireSingleUnit: false, threeAxleSingleUnit: false, fourOrMoreAxleSingleUnit: false,
         fourOrLessAxleSingleTrailer: false, fiveAxleTractorSemitrailer: false, sixOrMoreAxleSingleTrailer: false,
-        fiveOrLessAxleMultiTrailer: false, sixAxleMultiTrailer: false,
-        sevenOrMoreAxleMultiTrailer: false } as Record<$.VehicleTypes, boolean>;
+        fiveOrLessAxleMultiTrailer: false, sixAxleMultiTrailer: false, sevenOrMoreAxleMultiTrailer: false,
+        $unknown: true } as Record<$.VehicleTypes, boolean>;
 const TotalWeightCharges_EnumeratedWeightLimitUnits_ROOT =
         ["pounds", "kilograms"] as readonly $.TotalWeightCharges_EnumeratedWeightLimitUnits[];
 const TotalWeightCharges_EnumeratedWeightLimitUnits_ADDITIONS =
-        [] as readonly $.TotalWeightCharges_EnumeratedWeightLimitUnits[];
+        ["$unknown"] as readonly $.TotalWeightCharges_EnumeratedWeightLimitUnits[];
 const BOUNDS_13 = new Bounds(0, 16777215, false);
 const TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS =
         { pounds: 0, kilograms: 1 } as Record<$.TotalWeightCharges_EnumeratedWeightLimitUnits, number>;
-const TotalWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS =
-        { pounds: false, kilograms: false } as Record<$.TotalWeightCharges_EnumeratedWeightLimitUnits, boolean>;
+const TotalWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS = { pounds: false, kilograms: false,
+        $unknown: true } as Record<$.TotalWeightCharges_EnumeratedWeightLimitUnits, boolean>;
 const PerAxleWeightCharges_EnumeratedWeightLimitUnits_ROOT =
         ["pounds", "kilograms"] as readonly $.PerAxleWeightCharges_EnumeratedWeightLimitUnits[];
 const PerAxleWeightCharges_EnumeratedWeightLimitUnits_ADDITIONS =
-        [] as readonly $.PerAxleWeightCharges_EnumeratedWeightLimitUnits[];
+        ["$unknown"] as readonly $.PerAxleWeightCharges_EnumeratedWeightLimitUnits[];
 const BOUNDS_14 = new Bounds(0, 65535, false);
 const PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS =
         { pounds: 0, kilograms: 1 } as Record<$.PerAxleWeightCharges_EnumeratedWeightLimitUnits, number>;
-const PerAxleWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS =
-        { pounds: false, kilograms: false } as Record<$.PerAxleWeightCharges_EnumeratedWeightLimitUnits, boolean>;
+const PerAxleWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS = { pounds: false, kilograms: false,
+        $unknown: true } as Record<$.PerAxleWeightCharges_EnumeratedWeightLimitUnits, boolean>;
 const BOUNDS_15 = new Bounds(2, 10, true);
 const BOUNDS_16 = new Bounds(0, 32767, false);
 const BOUNDS_17 = new Bounds(1, 63, false);
@@ -602,7 +602,8 @@ export function encodeVehTypeCharges(bits: BitBuffer, value: $.VehTypeCharges): 
     bits.append((specialChargesPresent ? 1 : 0), 1);
     if (VehicleTypes_EXTENSIONS[vehType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[vehType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                VehicleTypes_NUMBERS[UperRuntime.known(vehType, "VehicleTypes")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleTypes_NUMBERS[vehType], 4);
@@ -621,7 +622,8 @@ export function decodeVehicleTypes(bits: BitBuffer): $.VehicleTypes {
 export function encodeVehicleTypes(bits: BitBuffer, value: $.VehicleTypes): void {
     if (VehicleTypes_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                VehicleTypes_NUMBERS[UperRuntime.known(value, "VehicleTypes")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleTypes_NUMBERS[value], 4);
@@ -980,8 +982,8 @@ export function encodeTotalWeightCharges(bits: BitBuffer, value: $.TotalWeightCh
     UperRuntime.appendInteger(bits, weightLimit, BOUNDS_13, "TotalWeightCharges.IntegerWeightLimit");
     if (TotalWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS[weightLimitUnits]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits,
-                TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[
+                UperRuntime.known(weightLimitUnits, "TotalWeightCharges.EnumeratedWeightLimitUnits")]);
     } else {
         bits.append(0, 1);
         bits.append(TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits], 1);
@@ -1001,7 +1003,8 @@ export function encodeTotalWeightCharges_EnumeratedWeightLimitUnits(bits: BitBuf
         value: $.TotalWeightCharges_EnumeratedWeightLimitUnits): void {
     if (TotalWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[
+                UperRuntime.known(value, "TotalWeightCharges.EnumeratedWeightLimitUnits")]);
     } else {
         bits.append(0, 1);
         bits.append(TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value], 1);
@@ -1036,8 +1039,8 @@ export function encodePerAxleWeightCharges(bits: BitBuffer, value: $.PerAxleWeig
             "PerAxleWeightCharges.IntegerMaxLadenWeightOnAxle");
     if (PerAxleWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS[weightLimitUnits]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits,
-                PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[
+                UperRuntime.known(weightLimitUnits, "PerAxleWeightCharges.EnumeratedWeightLimitUnits")]);
     } else {
         bits.append(0, 1);
         bits.append(PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits], 1);
@@ -1057,8 +1060,8 @@ export function encodePerAxleWeightCharges_EnumeratedWeightLimitUnits(bits: BitB
         value: $.PerAxleWeightCharges_EnumeratedWeightLimitUnits): void {
     if (PerAxleWeightCharges_EnumeratedWeightLimitUnits_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits,
-                PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[
+                UperRuntime.known(value, "PerAxleWeightCharges.EnumeratedWeightLimitUnits")]);
     } else {
         bits.append(0, 1);
         bits.append(PerAxleWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value], 1);

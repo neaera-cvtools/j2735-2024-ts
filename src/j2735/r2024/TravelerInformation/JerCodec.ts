@@ -53,11 +53,13 @@ const NodeAttributeLL_ITEMS = [{ name: "reserved", number: 0, extension: false }
         extension: false }, { name: "downstreamStartNode", number: 7, extension: false }, { name: "closedToTraffic",
         number: 8, extension: false }, { name: "safeIsland", number: 9,
         extension: false }, { name: "curbPresentAtStepOff", number: 10, extension: false }, { name: "hydrantPresent",
-        number: 11, extension: false }] as readonly EnumItem[];
-const MUTCDCode_ITEMS = [{ name: "none", number: 0, extension: false }, { name: "regulatory", number: 1,
-        extension: false }, { name: "warning", number: 2, extension: false }, { name: "maintenance", number: 3,
-        extension: false }, { name: "motoristService", number: 4, extension: false }, { name: "guide", number: 5,
-        extension: false }, { name: "rec", number: 6, extension: false }] as readonly EnumItem[];
+        number: 11, extension: false }, { name: "$unknown", number: -2147483648,
+        extension: true }] as readonly EnumItem[];
+const MUTCDCode_ITEMS = [{ name: "none", number: 0, extension: false },
+        { name: "regulatory", number: 1, extension: false }, { name: "warning", number: 2, extension: false },
+        { name: "maintenance", number: 3, extension: false }, { name: "motoristService", number: 4, extension: false },
+        { name: "guide", number: 5, extension: false }, { name: "rec", number: 6, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const SegmentAttributeLL_ITEMS = [{ name: "reserved", number: 0, extension: false }, { name: "doNotBlock", number: 1,
         extension: false }, { name: "whiteLine", number: 2, extension: false }, { name: "mergingLaneLeft", number: 3,
         extension: false }, { name: "mergingLaneRight", number: 4, extension: false }, { name: "curbOnLeft", number: 5,
@@ -84,10 +86,11 @@ const SegmentAttributeLL_ITEMS = [{ name: "reserved", number: 0, extension: fals
         number: 33, extension: false }, { name: "timeRestrictionsOnParking", number: 34,
         extension: false }, { name: "costToPark", number: 35, extension: false }, { name: "midBlockCurbPresent",
         number: 36, extension: false }, { name: "unEvenPavementPresent", number: 37,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const TravelerInfoType_ITEMS = [{ name: "unknown", number: 0, extension: false },
         { name: "advisory", number: 1, extension: false }, { name: "roadSignage", number: 2, extension: false },
-        { name: "commercialSignage", number: 3, extension: false }] as readonly EnumItem[];
+        { name: "commercialSignage", number: 3, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeTravelerInformation(json: JsonValue): $.TravelerInformation {
     const members = JerRuntime.obj(json, "TravelerInformation");
@@ -774,7 +777,7 @@ export function decodeNodeAttributeLLList(json: JsonValue): $.NodeAttributeLLLis
 export function encodeNodeAttributeLLList(value: $.NodeAttributeLLList): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "NodeAttributeLL"));
     }
     return array;
 }
@@ -1171,7 +1174,7 @@ export function encodeRoadSignID(value: $.RoadSignID): JsonValue {
     members.set("position", $Common_JerCodec.encodePosition3D(position));
     members.set("viewAngle", viewAngle.toHex());
     if (mutcdCodePresent) {
-        members.set("mutcdCode", mutcdCode);
+        members.set("mutcdCode", JerRuntime.known(mutcdCode, "MUTCDCode"));
     }
     if (crcPresent) {
         members.set("crc", toHex(crc));
@@ -1190,7 +1193,7 @@ export function decodeSegmentAttributeLLList(json: JsonValue): $.SegmentAttribut
 export function encodeSegmentAttributeLLList(value: $.SegmentAttributeLLList): JsonValue {
     const array: JsonValue[] = [];
     for (const item of value) {
-        array.push(item);
+        array.push(JerRuntime.known(item, "SegmentAttributeLL"));
     }
     return array;
 }
@@ -1322,7 +1325,7 @@ export function encodeTravelerDataFrame(value: $.TravelerDataFrame): JsonValue {
     const contentNewPresent = contentNew !== undefined;
     const members: JsonObject = new Map();
     members.set("doNotUse1", JerRuntime.number(doNotUse1));
-    members.set("frameType", frameType);
+    members.set("frameType", JerRuntime.known(frameType, "TravelerInfoType"));
     members.set("msgId", encodeTravelerDataFrame_ChoiceMsgId(msgId));
     if (startYearPresent) {
         members.set("startYear", JerRuntime.number(startYear));
@@ -1575,7 +1578,7 @@ export function decodeMUTCDCode(json: JsonValue): $.MUTCDCode {
 }
 
 export function encodeMUTCDCode(value: $.MUTCDCode): JsonValue {
-    return value;
+    return JerRuntime.known(value, "MUTCDCode");
 }
 
 export function decodeNodeAttributeLL(json: JsonValue): $.NodeAttributeLL {
@@ -1583,7 +1586,7 @@ export function decodeNodeAttributeLL(json: JsonValue): $.NodeAttributeLL {
 }
 
 export function encodeNodeAttributeLL(value: $.NodeAttributeLL): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NodeAttributeLL");
 }
 
 export function decodeOffsetLLB12(json: JsonValue): $.OffsetLLB12 {
@@ -1639,7 +1642,7 @@ export function decodeSegmentAttributeLL(json: JsonValue): $.SegmentAttributeLL 
 }
 
 export function encodeSegmentAttributeLL(value: $.SegmentAttributeLL): JsonValue {
-    return value;
+    return JerRuntime.known(value, "SegmentAttributeLL");
 }
 
 export function decodeSignPriority(json: JsonValue): $.SignPriority {
@@ -1655,7 +1658,7 @@ export function decodeTravelerInfoType(json: JsonValue): $.TravelerInfoType {
 }
 
 export function encodeTravelerInfoType(value: $.TravelerInfoType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "TravelerInfoType");
 }
 
 export function decodeUniqueMSGID(json: JsonValue): $.UniqueMSGID {

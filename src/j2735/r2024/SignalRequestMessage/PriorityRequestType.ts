@@ -21,10 +21,12 @@
  *============================================================================*/
 
 export type PriorityRequestType =
-        "priorityRequestTypeReserved" | "priorityRequest" | "priorityRequestUpdate" | "priorityCancellation";
+        "priorityRequestTypeReserved" | "priorityRequest" | "priorityRequestUpdate" | "priorityCancellation" | "$unknown";
 export const PriorityRequestType = {
     priorityRequestTypeReserved: "priorityRequestTypeReserved",
     priorityRequest: "priorityRequest",
     priorityRequestUpdate: "priorityRequestUpdate",
     priorityCancellation: "priorityCancellation",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

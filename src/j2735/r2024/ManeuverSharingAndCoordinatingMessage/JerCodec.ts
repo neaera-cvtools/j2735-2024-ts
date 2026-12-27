@@ -31,23 +31,27 @@ const MSCMType_ITEMS = [{ name: "maneuverIntent", number: 0, extension: false },
         number: 3, extension: false }, { name: "hVManeuverCancellation", number: 4,
         extension: false }, { name: "rVManeuverCancellationRequest", number: 5,
         extension: false }, { name: "emergencyManeuverReservation", number: 6,
-        extension: false }, { name: "maneuverExecutionStatus", number: 7, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "maneuverExecutionStatus", number: 7, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const ReasonCode_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "unableToConform", number: 1,
         extension: false }, { name: "unwanted", number: 2, extension: false }, { name: "unableToUnderstand", number: 3,
         extension: false }, { name: "erroneousBehaviorDetected", number: 4,
         extension: false }, { name: "misbehaviorAttackDetected", number: 5,
         extension: false }, { name: "rVManeuverCancellationRequestIssued", number: 6,
-        extension: false }, { name: "sessionIDConflicted", number: 7, extension: false }] as readonly EnumItem[];
-const ManeuverExecutionStatus_ITEMS = [{ name: "started", number: 0, extension: false },
-        { name: "inProgress", number: 1, extension: false }, { name: "completed", number: 2, extension: false },
-        { name: "terminated", number: 3, extension: false }] as readonly EnumItem[];
-const TRRType_ITEMS = [{ name: "tRRType1", number: 0, extension: false }, { name: "tRRType2", number: 1,
-        extension: false }, { name: "tRRType3", number: 2, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "sessionIDConflicted", number: 7, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
+const ManeuverExecutionStatus_ITEMS =
+        [{ name: "started", number: 0, extension: false }, { name: "inProgress", number: 1, extension: false },
+        { name: "completed", number: 2, extension: false }, { name: "terminated", number: 3, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const TRRType_ITEMS = [{ name: "tRRType1", number: 0, extension: false },
+        { name: "tRRType2", number: 1, extension: false }, { name: "tRRType3", number: 2, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const LaneOffset_ITEMS = [{ name: "currentLane", number: 0, extension: false }, { name: "firstLeftLane", number: 1,
         extension: false }, { name: "firstRightLane", number: 2, extension: false }, { name: "secondLeftLane",
         number: 3, extension: false }, { name: "secondRightLane", number: 4,
         extension: false }, { name: "thirdLeftLane", number: 5, extension: false }, { name: "thirdRightLane", number: 6,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeManeuverSharingAndCoordinatingMessage(json: JsonValue): $.ManeuverSharingAndCoordinatingMessage {
     const members = JerRuntime.obj(json, "ManeuverSharingAndCoordinatingMessage");
@@ -131,7 +135,7 @@ export function encodeManeuverSharingAndCoordinatingMessage(value: $.ManeuverSha
     if (hVPosXYConfPresent) {
         members.set("hVPosXYConf", $Common_JerCodec.encodePositionalAccuracy(hVPosXYConf));
     }
-    members.set("mSCMType", mSCMType);
+    members.set("mSCMType", JerRuntime.known(mSCMType, "MSCMType"));
     members.set("sourceID", toHex(sourceID));
     if (destinationIDsPresent) {
         members.set("destinationIDs", encodeTemporaryIDList(destinationIDs));
@@ -146,10 +150,10 @@ export function encodeManeuverSharingAndCoordinatingMessage(value: $.ManeuverSha
         members.set("responseFlag", responseFlag);
     }
     if (reasonCodePresent) {
-        members.set("reasonCode", reasonCode);
+        members.set("reasonCode", JerRuntime.known(reasonCode, "ReasonCode"));
     }
     if (maneuverExecutionStatusPresent) {
-        members.set("maneuverExecutionStatus", maneuverExecutionStatus);
+        members.set("maneuverExecutionStatus", JerRuntime.known(maneuverExecutionStatus, "ManeuverExecutionStatus"));
     }
     return members;
 }
@@ -159,7 +163,7 @@ export function decodeMSCMType(json: JsonValue): $.MSCMType {
 }
 
 export function encodeMSCMType(value: $.MSCMType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "MSCMType");
 }
 
 export function decodeTemporaryIDList(json: JsonValue): $.TemporaryIDList {
@@ -389,7 +393,7 @@ export function encodeTargetRoadResource(value: $.TargetRoadResource): JsonValue
     const tRRType = value.tRRType;
     const tRRLocation = value.tRRLocation;
     const members: JsonObject = new Map();
-    members.set("tRRType", tRRType);
+    members.set("tRRType", JerRuntime.known(tRRType, "TRRType"));
     members.set("tRRLocation", encodeTRRLocation(tRRLocation));
     return members;
 }
@@ -399,7 +403,7 @@ export function decodeTRRType(json: JsonValue): $.TRRType {
 }
 
 export function encodeTRRType(value: $.TRRType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "TRRType");
 }
 
 export function decodeTRRLocation(json: JsonValue): $.TRRLocation {
@@ -465,7 +469,7 @@ export function encodeTRRLocationType1(value: $.TRRLocationType1): JsonValue {
     const members: JsonObject = new Map();
     members.set("tRRLength", JerRuntime.number(tRRLength));
     members.set("frontSidePosition", encodePositionOffsetXYZ(frontSidePosition));
-    members.set("laneOffset", laneOffset);
+    members.set("laneOffset", JerRuntime.known(laneOffset, "LaneOffset"));
     if (tRRMovementPresent) {
         members.set("tRRMovement", JerRuntime.number(tRRMovement));
     }
@@ -517,7 +521,7 @@ export function encodeTRRLocationType2(value: $.TRRLocationType2): JsonValue {
     if (tRRLengthPresent) {
         members.set("tRRLength", JerRuntime.number(tRRLength));
     }
-    members.set("laneOffset", laneOffset);
+    members.set("laneOffset", JerRuntime.known(laneOffset, "LaneOffset"));
     return members;
 }
 
@@ -550,7 +554,7 @@ export function decodeLaneOffset(json: JsonValue): $.LaneOffset {
 }
 
 export function encodeLaneOffset(value: $.LaneOffset): JsonValue {
-    return value;
+    return JerRuntime.known(value, "LaneOffset");
 }
 
 export function decodeSurroundingVehicleInfo(json: JsonValue): $.SurroundingVehicleInfo {
@@ -590,7 +594,7 @@ export function decodeReasonCode(json: JsonValue): $.ReasonCode {
 }
 
 export function encodeReasonCode(value: $.ReasonCode): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ReasonCode");
 }
 
 export function decodeManeuverExecutionStatus(json: JsonValue): $.ManeuverExecutionStatus {
@@ -599,7 +603,7 @@ export function decodeManeuverExecutionStatus(json: JsonValue): $.ManeuverExecut
 }
 
 export function encodeManeuverExecutionStatus(value: $.ManeuverExecutionStatus): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ManeuverExecutionStatus");
 }
 
 export const ManeuverSharingAndCoordinatingMessage: JerType<$.ManeuverSharingAndCoordinatingMessage> =

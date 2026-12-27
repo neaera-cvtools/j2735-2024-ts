@@ -25,6 +25,10 @@ types:
 
 In the last three files, the codec or check of a type has the same name as the type, for example `UperCodec.MessageFrame`.
 
+An ENUMERATED type with an extension marker has one more constant, `$unknown`.  An item that a later version of the standard
+added is read as this constant, so the rest of the message can still be read.  It can't be encoded.  A `switch` that lists every item
+of such a type needs a case for it.
+
 `bridge.ts` is a text interface for code that doesn't know the types in advance.  Its functions take the name of a type
 (`Module.Type`, for example `MessageFrame.MessageFrame`) and a value as text, JER or UPER in hex, and return a JSON object.
 `src/cli.ts` is a command line tool that calls these functions.

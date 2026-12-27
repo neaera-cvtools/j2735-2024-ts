@@ -35,14 +35,15 @@ const AltitudeConfidence_ITEMS = [{ name: "alt-000-01", number: 0, extension: fa
         { name: "alt-050-00", number: 11, extension: false }, { name: "alt-100-00", number: 12, extension: false },
         { name: "alt-200-00", number: 13, extension: false }, { name: "outOfRange", number: 14, extension: false },
         { name: "unavailable", number: 15, extension: false }] as readonly EnumItem[];
-const EmissionType_ITEMS = [{ name: "typeA", number: 0, extension: false }, { name: "typeB", number: 1,
-        extension: false }, { name: "typeC", number: 2, extension: false }, { name: "typeD", number: 3,
-        extension: false }, { name: "typeE", number: 4, extension: false }] as readonly EnumItem[];
-const PrioritizationResponseStatus_ITEMS = [{ name: "unknown", number: 0, extension: false },
-        { name: "requested", number: 1, extension: false }, { name: "processing", number: 2, extension: false },
-        { name: "watchOtherTraffic", number: 3, extension: false }, { name: "granted", number: 4, extension: false },
-        { name: "rejected", number: 5, extension: false }, { name: "maxPresence", number: 6, extension: false },
-        { name: "reserviceLocked", number: 7, extension: false }] as readonly EnumItem[];
+const EmissionType_ITEMS = [{ name: "typeA", number: 0, extension: false },
+        { name: "typeB", number: 1, extension: false }, { name: "typeC", number: 2, extension: false },
+        { name: "typeD", number: 3, extension: false }, { name: "typeE", number: 4, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const PrioritizationResponseStatus_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "requested",
+        number: 1, extension: false }, { name: "processing", number: 2, extension: false }, { name: "watchOtherTraffic",
+        number: 3, extension: false }, { name: "granted", number: 4, extension: false }, { name: "rejected", number: 5,
+        extension: false }, { name: "maxPresence", number: 6, extension: false }, { name: "reserviceLocked", number: 7,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeAltitudeConfidence(json: JsonValue): $.AltitudeConfidence {
     return JerRuntime.enumerated<$.AltitudeConfidence>(json, AltitudeConfidence_ITEMS, "AltitudeConfidence");
@@ -65,7 +66,7 @@ export function decodeEmissionType(json: JsonValue): $.EmissionType {
 }
 
 export function encodeEmissionType(value: $.EmissionType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "EmissionType");
 }
 
 export function decodeAltitude(json: JsonValue): $.Altitude {
@@ -105,7 +106,7 @@ export function encodePrioritizationResponse(value: $.PrioritizationResponse): J
     const signalGroup = value.signalGroup;
     const members: JsonObject = new Map();
     members.set("stationID", JerRuntime.number(stationID));
-    members.set("priorState", priorState);
+    members.set("priorState", JerRuntime.known(priorState, "PrioritizationResponseStatus"));
     members.set("signalGroup", JerRuntime.number(signalGroup));
     return members;
 }
@@ -220,7 +221,7 @@ export function encodeRestrictionUserTypeAddGrpC(value: $.RestrictionUserTypeAdd
     const emissionPresent = emission !== undefined;
     const members: JsonObject = new Map();
     if (emissionPresent) {
-        members.set("emission", emission);
+        members.set("emission", JerRuntime.known(emission, "EmissionType"));
     }
     return members;
 }

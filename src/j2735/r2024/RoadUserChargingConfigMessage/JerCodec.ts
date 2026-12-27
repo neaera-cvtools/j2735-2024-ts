@@ -31,17 +31,20 @@ import * as $RoadSafetyMessage_JerCodec from "../RoadSafetyMessage/JerCodec.ts";
 import * as $TollAdvertisementMessage_JerCodec from "../TollAdvertisementMessage/JerCodec.ts";
 import * as $TravelerInformation_JerCodec from "../TravelerInformation/JerCodec.ts";
 
-const ChargingConfig_EnumeratedReportSched_ITEMS = [{ name: "hourly", number: 0, extension: false },
-        { name: "weekly", number: 1, extension: false }, { name: "monthly", number: 2, extension: false },
-        { name: "quarterly", number: 3, extension: false }] as readonly EnumItem[];
+const ChargingConfig_EnumeratedReportSched_ITEMS = [{ name: "hourly", number: 0, extension: false }, { name: "weekly",
+        number: 1, extension: false }, { name: "monthly", number: 2, extension: false }, { name: "quarterly", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const ConfigInfo_EnumeratedConfigurationFeeType_ITEMS =
         [{ name: "excluded", number: 0, extension: false }, { name: "replacesOtherCharges", number: 1,
-        extension: false }, { name: "addedToOtherCharges", number: 2, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "addedToOtherCharges", number: 2, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const Driven_ITEMS = [{ name: "perMin", number: 0, extension: false }, { name: "perHour", number: 1, extension: false },
         { name: "perDay", number: 2, extension: false }, { name: "perDistMile", number: 3, extension: false },
-        { name: "perDistKilo", number: 4, extension: false }] as readonly EnumItem[];
+        { name: "perDistKilo", number: 4, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const Parked_ITEMS = [{ name: "perMin", number: 0, extension: false }, { name: "perHour", number: 1, extension: false },
-        { name: "perDay", number: 2, extension: false }] as readonly EnumItem[];
+        { name: "perDay", number: 2, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeRoadUserChargingConfigMessage(json: JsonValue): $.RoadUserChargingConfigMessage {
     const members = JerRuntime.obj(json, "RoadUserChargingConfigMessage");
@@ -147,7 +150,7 @@ export function encodeChargingConfig(value: $.ChargingConfig): JsonValue {
     const byAreaOrSegmentPresent = byAreaOrSegment !== undefined;
     const members: JsonObject = new Map();
     members.set("configInfo", encodeConfigInfo(configInfo));
-    members.set("reportSched", reportSched);
+    members.set("reportSched", JerRuntime.known(reportSched, "ChargingConfig.EnumeratedReportSched"));
     members.set("byPrimaryRegion", encodePrimaryRegionChargingInfo(byPrimaryRegion));
     if (bySubRegionPresent) {
         members.set("bySubRegion", encodeChargingConfig_SequenceOfBySubRegion(bySubRegion));
@@ -164,7 +167,7 @@ export function decodeChargingConfig_EnumeratedReportSched(json: JsonValue): $.C
 }
 
 export function encodeChargingConfig_EnumeratedReportSched(value: $.ChargingConfig_EnumeratedReportSched): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ChargingConfig.EnumeratedReportSched");
 }
 
 export function decodeChargingConfig_SequenceOfBySubRegion(json: JsonValue): $.ChargingConfig_SequenceOfBySubRegion {
@@ -212,7 +215,8 @@ export function encodeConfigInfo(value: $.ConfigInfo): JsonValue {
     members.set("configVersion", JerRuntime.number(configVersion));
     members.set("startDate", $Common_JerCodec.encodeDDateTime(startDate));
     members.set("expirationDate", $Common_JerCodec.encodeDDateTime(expirationDate));
-    members.set("configurationFeeType", configurationFeeType);
+    members.set("configurationFeeType",
+            JerRuntime.known(configurationFeeType, "ConfigInfo.EnumeratedConfigurationFeeType"));
     return members;
 }
 
@@ -224,7 +228,7 @@ export function decodeConfigInfo_EnumeratedConfigurationFeeType(
 
 export function encodeConfigInfo_EnumeratedConfigurationFeeType(
         value: $.ConfigInfo_EnumeratedConfigurationFeeType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ConfigInfo.EnumeratedConfigurationFeeType");
 }
 
 export function decodePrimaryRegionChargingInfo(json: JsonValue): $.PrimaryRegionChargingInfo {
@@ -513,11 +517,11 @@ export function encodeChargingUnits(value: $.ChargingUnits): JsonValue {
     let json2: JsonValue;
     switch (value.kind) {
         case "driven": {
-            json2 = jsonObject(["driven", value.value]);
+            json2 = jsonObject(["driven", JerRuntime.known(value.value, "Driven")]);
             break;
         }
         case "parked": {
-            json2 = jsonObject(["parked", value.value]);
+            json2 = jsonObject(["parked", JerRuntime.known(value.value, "Parked")]);
             break;
         }
         default: {
@@ -532,7 +536,7 @@ export function decodeDriven(json: JsonValue): $.Driven {
 }
 
 export function encodeDriven(value: $.Driven): JsonValue {
-    return value;
+    return JerRuntime.known(value, "Driven");
 }
 
 export function decodeParked(json: JsonValue): $.Parked {
@@ -540,7 +544,7 @@ export function decodeParked(json: JsonValue): $.Parked {
 }
 
 export function encodeParked(value: $.Parked): JsonValue {
-    return value;
+    return JerRuntime.known(value, "Parked");
 }
 
 export const RoadUserChargingConfigMessage: JerType<$.RoadUserChargingConfigMessage> =

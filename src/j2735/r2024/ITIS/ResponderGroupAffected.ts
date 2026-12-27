@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type ResponderGroupAffected =
-        "emergency-vehicle-units" | "federal-law-enforcement-units" | "state-police-units" | "county-police-units" | "local-police-units" | "ambulance-units" | "rescue-units" | "fire-units" | "hAZMAT-units" | "light-tow-unit" | "heavy-tow-unit" | "freeway-service-patrols" | "transportation-response-units" | "private-contractor-response-units";
+        "emergency-vehicle-units" | "federal-law-enforcement-units" | "state-police-units" | "county-police-units" | "local-police-units" | "ambulance-units" | "rescue-units" | "fire-units" | "hAZMAT-units" | "light-tow-unit" | "heavy-tow-unit" | "freeway-service-patrols" | "transportation-response-units" | "private-contractor-response-units" | "$unknown";
 export const ResponderGroupAffected = {
     "emergency-vehicle-units": "emergency-vehicle-units",
     "federal-law-enforcement-units": "federal-law-enforcement-units",
@@ -37,4 +37,6 @@ export const ResponderGroupAffected = {
     "freeway-service-patrols": "freeway-service-patrols",
     "transportation-response-units": "transportation-response-units",
     "private-contractor-response-units": "private-contractor-response-units",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

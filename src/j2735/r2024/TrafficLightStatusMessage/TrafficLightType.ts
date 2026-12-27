@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type TrafficLightType =
-        "reserved" | "straight" | "left-turn" | "pedestrian" | "bicycle" | "right-turn" | "bus" | "u-turn";
+        "reserved" | "straight" | "left-turn" | "pedestrian" | "bicycle" | "right-turn" | "bus" | "u-turn" | "$unknown";
 export const TrafficLightType = {
     reserved: "reserved",
     straight: "straight",
@@ -31,4 +31,6 @@ export const TrafficLightType = {
     "right-turn": "right-turn",
     bus: "bus",
     "u-turn": "u-turn",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

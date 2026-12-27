@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type AdvisorySpeedType = "none" | "greenwave" | "ecoDrive" | "transit";
+export type AdvisorySpeedType = "none" | "greenwave" | "ecoDrive" | "transit" | "$unknown";
 export const AdvisorySpeedType = {
     none: "none",
     greenwave: "greenwave",
     ecoDrive: "ecoDrive",
     transit: "transit",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -34,7 +34,7 @@ const RptVehicleClass_ROOT =
         "threeAxleSingleUnitTrucks", "fourOrMoreAxleSingleUnitTrucks", "fourOrFewerAxleSingleTrailerTrucks",
         "fiveAxleSingleTrailerTrucks", "sixOrMoreAxleSingleTrailerTrucks", "fiveOrFewerAxleMultiTrailerTrucks",
         "sixAxleMultiTrailerTrucks", "sevenOrMoreAxleMultiTrailerTrucks"] as readonly $.RptVehicleClass[];
-const RptVehicleClass_ADDITIONS = [] as readonly $.RptVehicleClass[];
+const RptVehicleClass_ADDITIONS = ["$unknown"] as readonly $.RptVehicleClass[];
 const RptVehicleClass_NUMBERS =
         { motorcycles: 0, passengerCars: 1, other2axle4tireSingleUnitVehs: 2, buses: 3, twoAxle6TireSingleUnitTrucks: 4,
         threeAxleSingleUnitTrucks: 5, fourOrMoreAxleSingleUnitTrucks: 6, fourOrFewerAxleSingleTrailerTrucks: 7,
@@ -45,17 +45,17 @@ const RptVehicleClass_EXTENSIONS = { motorcycles: false, passengerCars: false, o
         fourOrMoreAxleSingleUnitTrucks: false, fourOrFewerAxleSingleTrailerTrucks: false,
         fiveAxleSingleTrailerTrucks: false, sixOrMoreAxleSingleTrailerTrucks: false,
         fiveOrFewerAxleMultiTrailerTrucks: false, sixAxleMultiTrailerTrucks: false,
-        sevenOrMoreAxleMultiTrailerTrucks: false } as Record<$.RptVehicleClass, boolean>;
+        sevenOrMoreAxleMultiTrailerTrucks: false, $unknown: true } as Record<$.RptVehicleClass, boolean>;
 const BOUNDS_2 = new Bounds(0, 255, false);
 const BOUNDS_3 = new Bounds(1, 255, true);
 const BOUNDS_4 = new Bounds(0, 8191, false);
 const BOUNDS_5 = new Bounds(0, 10000, false);
 const BOUNDS_6 = new Bounds(0, 28800, false);
 const RptWiperStatus_ROOT = ["off", "low", "medium", "high"] as readonly $.RptWiperStatus[];
-const RptWiperStatus_ADDITIONS = [] as readonly $.RptWiperStatus[];
+const RptWiperStatus_ADDITIONS = ["$unknown"] as readonly $.RptWiperStatus[];
 const RptWiperStatus_NUMBERS = { off: 0, low: 1, medium: 2, high: 3 } as Record<$.RptWiperStatus, number>;
-const RptWiperStatus_EXTENSIONS = { off: false, low: false, medium: false, high: false } as Record<$.RptWiperStatus,
-        boolean>;
+const RptWiperStatus_EXTENSIONS =
+        { off: false, low: false, medium: false, high: false, $unknown: true } as Record<$.RptWiperStatus, boolean>;
 const BOUNDS_7 = new Bounds(1, 32, false);
 const BOUNDS_8 = new Bounds(-200, 55, false);
 const BOUNDS_9 = new Bounds(1, 20, false);
@@ -182,7 +182,8 @@ export function encodeReportCharacteristics(bits: BitBuffer, value: $.ReportChar
     if (vehicleClassPresent) {
         if (RptVehicleClass_EXTENSIONS[vehicleClass]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, RptVehicleClass_NUMBERS[vehicleClass]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RptVehicleClass_NUMBERS[UperRuntime.known(vehicleClass, "RptVehicleClass")]);
         } else {
             bits.append(0, 1);
             bits.append(RptVehicleClass_NUMBERS[vehicleClass], 4);
@@ -210,7 +211,8 @@ export function decodeRptVehicleClass(bits: BitBuffer): $.RptVehicleClass {
 export function encodeRptVehicleClass(bits: BitBuffer, value: $.RptVehicleClass): void {
     if (RptVehicleClass_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RptVehicleClass_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                RptVehicleClass_NUMBERS[UperRuntime.known(value, "RptVehicleClass")]);
     } else {
         bits.append(0, 1);
         bits.append(RptVehicleClass_NUMBERS[value], 4);
@@ -536,7 +538,8 @@ export function encodeRptIntervalEvents(bits: BitBuffer, value: $.RptIntervalEve
     if (wiperStatusPresent) {
         if (RptWiperStatus_EXTENSIONS[wiperStatus]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, RptWiperStatus_NUMBERS[wiperStatus]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RptWiperStatus_NUMBERS[UperRuntime.known(wiperStatus, "RptWiperStatus")]);
         } else {
             bits.append(0, 1);
             bits.append(RptWiperStatus_NUMBERS[wiperStatus], 2);
@@ -1515,7 +1518,8 @@ export function decodeRptWiperStatus(bits: BitBuffer): $.RptWiperStatus {
 export function encodeRptWiperStatus(bits: BitBuffer, value: $.RptWiperStatus): void {
     if (RptWiperStatus_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RptWiperStatus_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                RptWiperStatus_NUMBERS[UperRuntime.known(value, "RptWiperStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(RptWiperStatus_NUMBERS[value], 2);

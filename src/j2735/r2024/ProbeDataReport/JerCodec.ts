@@ -39,10 +39,10 @@ const RptVehicleClass_ITEMS = [{ name: "motorcycles", number: 1, extension: fals
         extension: false }, { name: "fiveOrFewerAxleMultiTrailerTrucks", number: 11,
         extension: false }, { name: "sixAxleMultiTrailerTrucks", number: 12,
         extension: false }, { name: "sevenOrMoreAxleMultiTrailerTrucks", number: 13,
-        extension: false }] as readonly EnumItem[];
-const RptWiperStatus_ITEMS =
-        [{ name: "off", number: 0, extension: false }, { name: "low", number: 1, extension: false }, { name: "medium",
-        number: 2, extension: false }, { name: "high", number: 3, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const RptWiperStatus_ITEMS = [{ name: "off", number: 0, extension: false }, { name: "low", number: 1,
+        extension: false }, { name: "medium", number: 2, extension: false }, { name: "high", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeProbeDataReportMessage(json: JsonValue): $.ProbeDataReportMessage {
     const members = JerRuntime.obj(json, "ProbeDataReportMessage");
@@ -155,7 +155,7 @@ export function encodeReportCharacteristics(value: $.ReportCharacteristics): Jso
     members.set("posAccuracy", $Common_JerCodec.encodePositionalAccuracy(posAccuracy));
     members.set("velocity", encodeRptVelocity(velocity));
     if (vehicleClassPresent) {
-        members.set("vehicleClass", vehicleClass);
+        members.set("vehicleClass", JerRuntime.known(vehicleClass, "RptVehicleClass"));
     }
     if (devTypePresent) {
         members.set("devType", encodeRptDevType(devType));
@@ -177,7 +177,7 @@ export function decodeRptVehicleClass(json: JsonValue): $.RptVehicleClass {
 }
 
 export function encodeRptVehicleClass(value: $.RptVehicleClass): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RptVehicleClass");
 }
 
 export function decodeRptDevType(json: JsonValue): $.RptDevType {
@@ -453,7 +453,7 @@ export function encodeRptIntervalEvents(value: $.RptIntervalEvents): JsonValue {
     const numOfOccupantsPresent = numOfOccupants !== undefined;
     const members: JsonObject = new Map();
     if (wiperStatusPresent) {
-        members.set("wiperStatus", wiperStatus);
+        members.set("wiperStatus", JerRuntime.known(wiperStatus, "RptWiperStatus"));
     }
     if (vehCountPresent) {
         members.set("vehCount", JerRuntime.number(vehCount));
@@ -1224,7 +1224,7 @@ export function decodeRptWiperStatus(json: JsonValue): $.RptWiperStatus {
 }
 
 export function encodeRptWiperStatus(value: $.RptWiperStatus): JsonValue {
-    return value;
+    return JerRuntime.known(value, "RptWiperStatus");
 }
 
 export function decodeRptAveragedRecord(json: JsonValue): $.RptAveragedRecord {

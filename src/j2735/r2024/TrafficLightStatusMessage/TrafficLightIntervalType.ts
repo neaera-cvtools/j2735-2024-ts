@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type TrafficLightIntervalType = "static" | "variable";
+export type TrafficLightIntervalType = "static" | "variable" | "$unknown";
 export const TrafficLightIntervalType = {
     static: "static",
     variable: "variable",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

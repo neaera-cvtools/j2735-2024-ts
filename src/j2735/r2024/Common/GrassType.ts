@@ -20,7 +20,9 @@
  * the License.
  *============================================================================*/
 
-export type GrassType = "lessThan30Mph";
+export type GrassType = "lessThan30Mph" | "$unknown";
 export const GrassType = {
     lessThan30Mph: "lessThan30Mph",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

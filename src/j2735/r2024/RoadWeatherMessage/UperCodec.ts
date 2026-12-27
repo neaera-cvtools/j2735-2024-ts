@@ -36,10 +36,10 @@ const ALPHABET =
         "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\u0008\u0009\u000a\u000b\u000c\u000d\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f";
 const NTCIPEssPaveTreatProductType_ROOT = ["other", "sand", "dirt", "gravel", "cinders", "water", "enhancedSalts",
         "naCl", "caCl", "mgCl", "cMA", "kAC", "naFormate", "naA"] as readonly $.NTCIPEssPaveTreatProductType[];
-const NTCIPEssPaveTreatProductType_ADDITIONS = [] as readonly $.NTCIPEssPaveTreatProductType[];
+const NTCIPEssPaveTreatProductType_ADDITIONS = ["$unknown"] as readonly $.NTCIPEssPaveTreatProductType[];
 const NTCIPEssPaveTreatProductForm_ROOT =
         ["other", "dry", "prewet", "liquid"] as readonly $.NTCIPEssPaveTreatProductForm[];
-const NTCIPEssPaveTreatProductForm_ADDITIONS = [] as readonly $.NTCIPEssPaveTreatProductForm[];
+const NTCIPEssPaveTreatProductForm_ADDITIONS = ["$unknown"] as readonly $.NTCIPEssPaveTreatProductForm[];
 const BOUNDS_3 = new Bounds(-90000000, 90000001, false);
 const BOUNDS_4 = new Bounds(-180000000, 180000001, false);
 const BOUNDS_5 = new Bounds(1, 255, false);
@@ -48,11 +48,11 @@ const NTCIPEssPaveTreatProductType_NUMBERS =
         cMA: 10, kAC: 11, naFormate: 12, naA: 13 } as Record<$.NTCIPEssPaveTreatProductType, number>;
 const NTCIPEssPaveTreatProductType_EXTENSIONS = { other: false, sand: false, dirt: false, gravel: false, cinders: false,
         water: false, enhancedSalts: false, naCl: false, caCl: false, mgCl: false, cMA: false, kAC: false,
-        naFormate: false, naA: false } as Record<$.NTCIPEssPaveTreatProductType, boolean>;
+        naFormate: false, naA: false, $unknown: true } as Record<$.NTCIPEssPaveTreatProductType, boolean>;
 const NTCIPEssPaveTreatProductForm_NUMBERS =
         { other: 0, dry: 1, prewet: 2, liquid: 3 } as Record<$.NTCIPEssPaveTreatProductForm, number>;
-const NTCIPEssPaveTreatProductForm_EXTENSIONS =
-        { other: false, dry: false, prewet: false, liquid: false } as Record<$.NTCIPEssPaveTreatProductForm, boolean>;
+const NTCIPEssPaveTreatProductForm_EXTENSIONS = { other: false, dry: false, prewet: false, liquid: false,
+        $unknown: true } as Record<$.NTCIPEssPaveTreatProductForm, boolean>;
 const BOUNDS_6 = new Bounds(0, 100, false);
 const BOUNDS_7 = new Bounds(0, 255, false);
 const BOUNDS_8 = new Bounds(-1000, 1001, false);
@@ -60,38 +60,41 @@ const BOUNDS_9 = new Bounds(1, 16, false);
 const BOUNDS_10 = new Bounds(0, 65535, false);
 const BOUNDS_11 = new Bounds(0, 361, false);
 const DataSourceInfo_ROOT = ["measured", "derived"] as readonly $.DataSourceInfo[];
-const DataSourceInfo_ADDITIONS = [] as readonly $.DataSourceInfo[];
+const DataSourceInfo_ADDITIONS = ["$unknown"] as readonly $.DataSourceInfo[];
 const BOUNDS_12 = new Bounds(0, 101, false);
 const DataSourceInfo_NUMBERS = { measured: 0, derived: 1 } as Record<$.DataSourceInfo, number>;
-const DataSourceInfo_EXTENSIONS = { measured: false, derived: false } as Record<$.DataSourceInfo, boolean>;
+const DataSourceInfo_EXTENSIONS = { measured: false, derived: false, $unknown: true } as Record<$.DataSourceInfo,
+        boolean>;
 const NTCIPPavementSensorSurfaceCondition_ROOT =
         ["other", "error", "dry", "moist", "chemicallyMoist", "wet", "chemicallyWet", "standingWater", "frost", "slush",
         "snow", "ice", "noReport"] as readonly $.NTCIPPavementSensorSurfaceCondition[];
-const NTCIPPavementSensorSurfaceCondition_ADDITIONS = [] as readonly $.NTCIPPavementSensorSurfaceCondition[];
+const NTCIPPavementSensorSurfaceCondition_ADDITIONS = ["$unknown"] as readonly $.NTCIPPavementSensorSurfaceCondition[];
 const NTCIPPavementSensorSurfaceCondition_NUMBERS =
         { other: 0, error: 1, dry: 2, moist: 3, chemicallyMoist: 4, wet: 5, chemicallyWet: 6, standingWater: 7,
         frost: 8, slush: 9, snow: 10, ice: 11, noReport: 12 } as Record<$.NTCIPPavementSensorSurfaceCondition, number>;
 const NTCIPPavementSensorSurfaceCondition_EXTENSIONS = { other: false, error: false, dry: false, moist: false,
         chemicallyMoist: false, wet: false, chemicallyWet: false, standingWater: false, frost: false, slush: false,
-        snow: false, ice: false, noReport: false } as Record<$.NTCIPPavementSensorSurfaceCondition, boolean>;
+        snow: false, ice: false, noReport: false, $unknown: true } as Record<$.NTCIPPavementSensorSurfaceCondition,
+        boolean>;
 const BOUNDS_13 = new Bounds(0, 1000001, false);
 const NTCIPEssVisibilitySituation_ROOT =
         ["other", "unknown", "clear", "fogNotPatchy", "patchyFog", "blowingSnow", "smoke", "seaSpray", "vehicleSpray",
         "blowingDustOrSand", "sunGlare", "swarmsOfInsects"] as readonly $.NTCIPEssVisibilitySituation[];
-const NTCIPEssVisibilitySituation_ADDITIONS = [] as readonly $.NTCIPEssVisibilitySituation[];
+const NTCIPEssVisibilitySituation_ADDITIONS = ["$unknown"] as readonly $.NTCIPEssVisibilitySituation[];
 const NTCIPEssVisibilitySituation_NUMBERS = { other: 0, unknown: 1, clear: 2, fogNotPatchy: 3, patchyFog: 4,
         blowingSnow: 5, smoke: 6, seaSpray: 7, vehicleSpray: 8, blowingDustOrSand: 9, sunGlare: 10,
         swarmsOfInsects: 11 } as Record<$.NTCIPEssVisibilitySituation, number>;
-const NTCIPEssVisibilitySituation_EXTENSIONS = { other: false, unknown: false, clear: false, fogNotPatchy: false,
-        patchyFog: false, blowingSnow: false, smoke: false, seaSpray: false, vehicleSpray: false,
-        blowingDustOrSand: false, sunGlare: false, swarmsOfInsects: false } as Record<$.NTCIPEssVisibilitySituation,
-        boolean>;
+const NTCIPEssVisibilitySituation_EXTENSIONS =
+        { other: false, unknown: false, clear: false, fogNotPatchy: false, patchyFog: false, blowingSnow: false,
+        smoke: false, seaSpray: false, vehicleSpray: false, blowingDustOrSand: false, sunGlare: false,
+        swarmsOfInsects: false, $unknown: true } as Record<$.NTCIPEssVisibilitySituation, boolean>;
 const BOUNDS_14 = new Bounds(0, 8, false);
 const NTCIPPrecipitationSensorPrecipSituation_ROOT = ["other", "unknown", "noPrecipitation", "unidentifiedSlight",
         "unidentifiedModerate", "unidentifiedHeavy", "snowSlight", "snowModerate", "snowHeavy", "rainSlight",
         "rainModerate", "rainHeavy", "frozenPrecipitationSlight", "frozenPrecipitationModerate",
         "frozenPrecipitationHeavy"] as readonly $.NTCIPPrecipitationSensorPrecipSituation[];
-const NTCIPPrecipitationSensorPrecipSituation_ADDITIONS = [] as readonly $.NTCIPPrecipitationSensorPrecipSituation[];
+const NTCIPPrecipitationSensorPrecipSituation_ADDITIONS =
+        ["$unknown"] as readonly $.NTCIPPrecipitationSensorPrecipSituation[];
 const NTCIPPrecipitationSensorPrecipSituation_NUMBERS =
         { other: 0, unknown: 1, noPrecipitation: 2, unidentifiedSlight: 3, unidentifiedModerate: 4,
         unidentifiedHeavy: 5, snowSlight: 6, snowModerate: 7, snowHeavy: 8, rainSlight: 9, rainModerate: 10,
@@ -101,7 +104,7 @@ const NTCIPPrecipitationSensorPrecipSituation_EXTENSIONS =
         { other: false, unknown: false, noPrecipitation: false, unidentifiedSlight: false, unidentifiedModerate: false,
         unidentifiedHeavy: false, snowSlight: false, snowModerate: false, snowHeavy: false, rainSlight: false,
         rainModerate: false, rainHeavy: false, frozenPrecipitationSlight: false, frozenPrecipitationModerate: false,
-        frozenPrecipitationHeavy: false } as Record<$.NTCIPPrecipitationSensorPrecipSituation, boolean>;
+        frozenPrecipitationHeavy: false, $unknown: true } as Record<$.NTCIPPrecipitationSensorPrecipSituation, boolean>;
 const BOUNDS_15 = new Bounds(-2048, 2049, false);
 const BOUNDS_16 = new Bounds(0, 86400, false);
 
@@ -364,7 +367,8 @@ export function encodeNtcipPavementTreatment(bits: BitBuffer, value: $.NtcipPave
     if (productTypePresent) {
         if (NTCIPEssPaveTreatProductType_EXTENSIONS[productType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssPaveTreatProductType_NUMBERS[productType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssPaveTreatProductType_NUMBERS[
+                    UperRuntime.known(productType, "NTCIPEssPaveTreatProductType")]);
         } else {
             bits.append(0, 1);
             bits.append(NTCIPEssPaveTreatProductType_NUMBERS[productType], 4);
@@ -373,7 +377,8 @@ export function encodeNtcipPavementTreatment(bits: BitBuffer, value: $.NtcipPave
     if (formPresent) {
         if (NTCIPEssPaveTreatProductForm_EXTENSIONS[form]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssPaveTreatProductForm_NUMBERS[form]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NTCIPEssPaveTreatProductForm_NUMBERS[UperRuntime.known(form, "NTCIPEssPaveTreatProductForm")]);
         } else {
             bits.append(0, 1);
             bits.append(NTCIPEssPaveTreatProductForm_NUMBERS[form], 2);
@@ -426,7 +431,8 @@ export function decodeNTCIPEssPaveTreatProductType(bits: BitBuffer): $.NTCIPEssP
 export function encodeNTCIPEssPaveTreatProductType(bits: BitBuffer, value: $.NTCIPEssPaveTreatProductType): void {
     if (NTCIPEssPaveTreatProductType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssPaveTreatProductType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NTCIPEssPaveTreatProductType_NUMBERS[UperRuntime.known(value, "NTCIPEssPaveTreatProductType")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPEssPaveTreatProductType_NUMBERS[value], 4);
@@ -442,7 +448,8 @@ export function decodeNTCIPEssPaveTreatProductForm(bits: BitBuffer): $.NTCIPEssP
 export function encodeNTCIPEssPaveTreatProductForm(bits: BitBuffer, value: $.NTCIPEssPaveTreatProductForm): void {
     if (NTCIPEssPaveTreatProductForm_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssPaveTreatProductForm_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NTCIPEssPaveTreatProductForm_NUMBERS[UperRuntime.known(value, "NTCIPEssPaveTreatProductForm")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPEssPaveTreatProductForm_NUMBERS[value], 2);
@@ -889,7 +896,8 @@ export function encodeNtcipRelativeHumidity(bits: BitBuffer, value: $.NtcipRelat
     if (sourcePresent) {
         if (DataSourceInfo_EXTENSIONS[source]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, DataSourceInfo_NUMBERS[source]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    DataSourceInfo_NUMBERS[UperRuntime.known(source, "DataSourceInfo")]);
         } else {
             bits.append(0, 1);
             bits.append(DataSourceInfo_NUMBERS[source], 1);
@@ -939,7 +947,8 @@ export function encodeNtcipDewPoint(bits: BitBuffer, value: $.NtcipDewPoint): vo
     if (sourcePresent) {
         if (DataSourceInfo_EXTENSIONS[source]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, DataSourceInfo_NUMBERS[source]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    DataSourceInfo_NUMBERS[UperRuntime.known(source, "DataSourceInfo")]);
         } else {
             bits.append(0, 1);
             bits.append(DataSourceInfo_NUMBERS[source], 1);
@@ -1017,7 +1026,8 @@ export function encodeNtcipPavement(bits: BitBuffer, value: $.NtcipPavement): vo
     if (conditionPresent) {
         if (NTCIPPavementSensorSurfaceCondition_EXTENSIONS[condition]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPavementSensorSurfaceCondition_NUMBERS[condition]);
+            UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPavementSensorSurfaceCondition_NUMBERS[
+                    UperRuntime.known(condition, "NTCIPPavementSensorSurfaceCondition")]);
         } else {
             bits.append(0, 1);
             bits.append(NTCIPPavementSensorSurfaceCondition_NUMBERS[condition], 4);
@@ -1050,7 +1060,8 @@ export function encodeNTCIPPavementSensorSurfaceCondition(bits: BitBuffer,
         value: $.NTCIPPavementSensorSurfaceCondition): void {
     if (NTCIPPavementSensorSurfaceCondition_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPavementSensorSurfaceCondition_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPavementSensorSurfaceCondition_NUMBERS[
+                UperRuntime.known(value, "NTCIPPavementSensorSurfaceCondition")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPPavementSensorSurfaceCondition_NUMBERS[value], 4);
@@ -1104,7 +1115,8 @@ export function encodeNtcipVisibilitySituation(bits: BitBuffer, value: $.NtcipVi
     bits.append(0, 1);
     if (NTCIPEssVisibilitySituation_EXTENSIONS[situation]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssVisibilitySituation_NUMBERS[situation]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NTCIPEssVisibilitySituation_NUMBERS[UperRuntime.known(situation, "NTCIPEssVisibilitySituation")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPEssVisibilitySituation_NUMBERS[situation], 4);
@@ -1120,7 +1132,8 @@ export function decodeNTCIPEssVisibilitySituation(bits: BitBuffer): $.NTCIPEssVi
 export function encodeNTCIPEssVisibilitySituation(bits: BitBuffer, value: $.NTCIPEssVisibilitySituation): void {
     if (NTCIPEssVisibilitySituation_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPEssVisibilitySituation_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NTCIPEssVisibilitySituation_NUMBERS[UperRuntime.known(value, "NTCIPEssVisibilitySituation")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPEssVisibilitySituation_NUMBERS[value], 4);
@@ -1167,8 +1180,8 @@ export function encodeNtcipPrecipitation(bits: BitBuffer, value: $.NtcipPrecipit
     bits.append(0, 1);
     if (NTCIPPrecipitationSensorPrecipSituation_EXTENSIONS[precipitation]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits,
-                NTCIPPrecipitationSensorPrecipSituation_NUMBERS[precipitation]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPrecipitationSensorPrecipSituation_NUMBERS[
+                UperRuntime.known(precipitation, "NTCIPPrecipitationSensorPrecipSituation")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPPrecipitationSensorPrecipSituation_NUMBERS[precipitation], 4);
@@ -1187,7 +1200,8 @@ export function encodeNTCIPPrecipitationSensorPrecipSituation(bits: BitBuffer,
         value: $.NTCIPPrecipitationSensorPrecipSituation): void {
     if (NTCIPPrecipitationSensorPrecipSituation_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPrecipitationSensorPrecipSituation_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, NTCIPPrecipitationSensorPrecipSituation_NUMBERS[
+                UperRuntime.known(value, "NTCIPPrecipitationSensorPrecipSituation")]);
     } else {
         bits.append(0, 1);
         bits.append(NTCIPPrecipitationSensorPrecipSituation_NUMBERS[value], 4);
@@ -1268,7 +1282,8 @@ export function decodeDataSourceInfo(bits: BitBuffer): $.DataSourceInfo {
 export function encodeDataSourceInfo(bits: BitBuffer, value: $.DataSourceInfo): void {
     if (DataSourceInfo_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, DataSourceInfo_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                DataSourceInfo_NUMBERS[UperRuntime.known(value, "DataSourceInfo")]);
     } else {
         bits.append(0, 1);
         bits.append(DataSourceInfo_NUMBERS[value], 1);

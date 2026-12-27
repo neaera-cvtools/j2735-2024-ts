@@ -29,9 +29,9 @@ import type * as $ProbeVehicleData from "../ProbeVehicleData/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 import * as $PersonalSafetyMessage_JerCodec from "../PersonalSafetyMessage/JerCodec.ts";
 
-const EquipmentType_ITEMS =
-        [{ name: "unknown", number: 0, extension: false }, { name: "rsu", number: 1, extension: false }, { name: "obu",
-        number: 2, extension: false }, { name: "vru", number: 3, extension: false }] as readonly EnumItem[];
+const EquipmentType_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "rsu", number: 1,
+        extension: false }, { name: "obu", number: 2, extension: false }, { name: "vru", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const ElevationConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "elev-500-00", number: 1, extension: false }, { name: "elev-200-00", number: 2, extension: false },
         { name: "elev-100-00", number: 3, extension: false }, { name: "elev-050-00", number: 4, extension: false },
@@ -41,9 +41,9 @@ const ElevationConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: 
         { name: "elev-000-20", number: 11, extension: false }, { name: "elev-000-10", number: 12, extension: false },
         { name: "elev-000-05", number: 13, extension: false }, { name: "elev-000-02", number: 14, extension: false },
         { name: "elev-000-01", number: 15, extension: false }] as readonly EnumItem[];
-const ObjectType_ITEMS = [{ name: "unknown", number: 0, extension: false },
-        { name: "vehicle", number: 1, extension: false }, { name: "vru", number: 2, extension: false },
-        { name: "animal", number: 3, extension: false }] as readonly EnumItem[];
+const ObjectType_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "vehicle", number: 1,
+        extension: false }, { name: "vru", number: 2, extension: false }, { name: "animal", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const TimeConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "time-100-000", number: 1,
         extension: false }, { name: "time-050-000", number: 2, extension: false }, { name: "time-020-000", number: 3,
         extension: false }, { name: "time-010-000", number: 4, extension: false }, { name: "time-002-000", number: 5,
@@ -92,14 +92,15 @@ const YawRateConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: fa
         { name: "degSec-005-00", number: 3, extension: false }, { name: "degSec-001-00", number: 4, extension: false },
         { name: "degSec-000-10", number: 5, extension: false }, { name: "degSec-000-05", number: 6, extension: false },
         { name: "degSec-000-01", number: 7, extension: false }] as readonly EnumItem[];
-const PersonalDeviceUserType_ITEMS =
-        [{ name: "unavailable", number: 0, extension: false }, { name: "aPEDESTRIAN", number: 1,
-        extension: false }, { name: "aPEDALCYCLIST", number: 2, extension: false }, { name: "aPUBLICSAFETYWORKER",
-        number: 3, extension: false }, { name: "anANIMAL", number: 4, extension: false }] as readonly EnumItem[];
+const PersonalDeviceUserType_ITEMS = [{ name: "unavailable", number: 0, extension: false },
+        { name: "aPEDESTRIAN", number: 1, extension: false }, { name: "aPEDALCYCLIST", number: 2, extension: false },
+        { name: "aPUBLICSAFETYWORKER", number: 3, extension: false }, { name: "anANIMAL", number: 4, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const Attachment_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "stroller", number: 1,
         extension: false }, { name: "bicycleTrailer", number: 2, extension: false }, { name: "cart", number: 3,
         extension: false }, { name: "wheelchair", number: 4, extension: false }, { name: "otherWalkAssistAttachments",
-        number: 5, extension: false }, { name: "pet", number: 6, extension: false }] as readonly EnumItem[];
+        number: 5, extension: false }, { name: "pet", number: 6, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const SizeValueConfidence_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "size-100-00", number: 1, extension: false }, { name: "size-050-00", number: 2, extension: false },
         { name: "size-020-00", number: 3, extension: false }, { name: "size-010-00", number: 4, extension: false },
@@ -149,7 +150,7 @@ export function encodeSensorDataSharingMessage(value: $.SensorDataSharingMessage
     const members: JsonObject = new Map();
     members.set("msgCnt", JerRuntime.number(msgCnt));
     members.set("sourceID", toHex(sourceID));
-    members.set("equipmentType", equipmentType);
+    members.set("equipmentType", JerRuntime.known(equipmentType, "EquipmentType"));
     members.set("sDSMTimeStamp", $Common_JerCodec.encodeDDateTime(sDSMTimeStamp));
     members.set("refPos", $Common_JerCodec.encodePosition3D(refPos));
     members.set("refPosXYConf", $Common_JerCodec.encodePositionalAccuracy(refPosXYConf));
@@ -165,7 +166,7 @@ export function decodeEquipmentType(json: JsonValue): $.EquipmentType {
 }
 
 export function encodeEquipmentType(value: $.EquipmentType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "EquipmentType");
 }
 
 export function decodeDetectedObjectList(json: JsonValue): $.DetectedObjectList {
@@ -346,7 +347,7 @@ export function encodeDetectedObjectCommonData(value: $.DetectedObjectCommonData
     const accCfdZPresent = accCfdZ !== undefined;
     const accCfdYawPresent = accCfdYaw !== undefined;
     const members: JsonObject = new Map();
-    members.set("objType", objType);
+    members.set("objType", JerRuntime.known(objType, "ObjectType"));
     members.set("objTypeCfd", JerRuntime.number(objTypeCfd));
     members.set("objectID", JerRuntime.number(objectID));
     members.set("measurementTime", JerRuntime.number(measurementTime));
@@ -531,13 +532,13 @@ export function encodeDetectedVRUData(value: $.DetectedVRUData): JsonValue {
     const radiusPresent = radius !== undefined;
     const members: JsonObject = new Map();
     if (basicTypePresent) {
-        members.set("basicType", basicType);
+        members.set("basicType", JerRuntime.known(basicType, "PersonalDeviceUserType"));
     }
     if (propulsionPresent) {
         members.set("propulsion", $PersonalSafetyMessage_JerCodec.encodePropelledInformation(propulsion));
     }
     if (attachmentPresent) {
-        members.set("attachment", attachment);
+        members.set("attachment", JerRuntime.known(attachment, "Attachment"));
     }
     if (radiusPresent) {
         members.set("radius", JerRuntime.number(radius));
@@ -568,7 +569,7 @@ export function decodeObjectType(json: JsonValue): $.ObjectType {
 }
 
 export function encodeObjectType(value: $.ObjectType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ObjectType");
 }
 
 export function decodeObjectID(json: JsonValue): $.ObjectID {

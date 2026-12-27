@@ -30,12 +30,12 @@ const BOUNDS = new Bounds(1, 8, false);
 const BOUNDS_2 = new Bounds(0, 63, false);
 const LongitudinalControlState_ROOT = ["unavailable", "manual", "cc", "acc", "caccOne", "caccMultiple", "sensorAuto",
         "fusedAuto", "manualOver"] as readonly $.LongitudinalControlState[];
-const LongitudinalControlState_ADDITIONS = [] as readonly $.LongitudinalControlState[];
+const LongitudinalControlState_ADDITIONS = ["$unknown"] as readonly $.LongitudinalControlState[];
 const LongitudinalControlState_NUMBERS = { unavailable: 0, manual: 1, cc: 2, acc: 3, caccOne: 4, caccMultiple: 5,
         sensorAuto: 6, fusedAuto: 7, manualOver: 8 } as Record<$.LongitudinalControlState, number>;
-const LongitudinalControlState_EXTENSIONS =
-        { unavailable: false, manual: false, cc: false, acc: false, caccOne: false, caccMultiple: false,
-        sensorAuto: false, fusedAuto: false, manualOver: false } as Record<$.LongitudinalControlState, boolean>;
+const LongitudinalControlState_EXTENSIONS = { unavailable: false, manual: false, cc: false, acc: false, caccOne: false,
+        caccMultiple: false, sensorAuto: false, fusedAuto: false, manualOver: false,
+        $unknown: true } as Record<$.LongitudinalControlState, boolean>;
 const BOUNDS_3 = new Bounds(4, 4, false);
 const BOUNDS_4 = new Bounds(-2000, 2001, false);
 const BOUNDS_5 = new Bounds(0, 2001, false);
@@ -157,7 +157,8 @@ export function encodeLightVehicleCCMExtensions(bits: BitBuffer, value: $.LightV
     bits.append((frontCutInPresent ? 1 : 0), 1);
     if (LongitudinalControlState_EXTENSIONS[longCntrlState]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LongitudinalControlState_NUMBERS[longCntrlState]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                LongitudinalControlState_NUMBERS[UperRuntime.known(longCntrlState, "LongitudinalControlState")]);
     } else {
         bits.append(0, 1);
         bits.append(LongitudinalControlState_NUMBERS[longCntrlState], 4);
@@ -320,7 +321,8 @@ export function encodeHeavyTruckCCMExtensions(bits: BitBuffer, value: $.HeavyTru
     bits.append((frontCutInPresent ? 1 : 0), 1);
     if (LongitudinalControlState_EXTENSIONS[longCntrlState]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LongitudinalControlState_NUMBERS[longCntrlState]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                LongitudinalControlState_NUMBERS[UperRuntime.known(longCntrlState, "LongitudinalControlState")]);
     } else {
         bits.append(0, 1);
         bits.append(LongitudinalControlState_NUMBERS[longCntrlState], 4);
@@ -387,7 +389,8 @@ export function decodeLongitudinalControlState(bits: BitBuffer): $.LongitudinalC
 export function encodeLongitudinalControlState(bits: BitBuffer, value: $.LongitudinalControlState): void {
     if (LongitudinalControlState_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LongitudinalControlState_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                LongitudinalControlState_NUMBERS[UperRuntime.known(value, "LongitudinalControlState")]);
     } else {
         bits.append(0, 1);
         bits.append(LongitudinalControlState_NUMBERS[value], 4);

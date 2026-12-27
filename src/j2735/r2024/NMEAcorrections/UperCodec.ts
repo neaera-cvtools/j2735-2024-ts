@@ -26,12 +26,12 @@ import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 
 const NMEARevision_ROOT = ["unknown", "reserved", "rev1", "rev2", "rev3", "rev4", "rev5"] as readonly $.NMEARevision[];
-const NMEARevision_ADDITIONS = [] as readonly $.NMEARevision[];
+const NMEARevision_ADDITIONS = ["$unknown"] as readonly $.NMEARevision[];
 const BOUNDS = new Bounds(0, 527040, false);
 const NMEARevision_NUMBERS =
         { unknown: 0, reserved: 1, rev1: 2, rev2: 3, rev3: 4, rev4: 5, rev5: 6 } as Record<$.NMEARevision, number>;
 const NMEARevision_EXTENSIONS = { unknown: false, reserved: false, rev1: false, rev2: false, rev3: false, rev4: false,
-        rev5: false } as Record<$.NMEARevision, boolean>;
+        rev5: false, $unknown: true } as Record<$.NMEARevision, boolean>;
 const BOUNDS_2 = new Bounds(0, 32767, false);
 const BOUNDS_3 = new Bounds(0, 1023, false);
 const BOUNDS_4 = new Bounds(1, 1023, false);
@@ -94,7 +94,8 @@ export function encodeNMEAcorrections(bits: BitBuffer, value: $.NMEAcorrections)
     if (revPresent) {
         if (NMEARevision_EXTENSIONS[rev]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NMEARevision_NUMBERS[rev]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NMEARevision_NUMBERS[UperRuntime.known(rev, "NMEARevision")]);
         } else {
             bits.append(0, 1);
             bits.append(NMEARevision_NUMBERS[rev], 3);
@@ -153,7 +154,8 @@ export function decodeNMEARevision(bits: BitBuffer): $.NMEARevision {
 export function encodeNMEARevision(bits: BitBuffer, value: $.NMEARevision): void {
     if (NMEARevision_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NMEARevision_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NMEARevision_NUMBERS[UperRuntime.known(value, "NMEARevision")]);
     } else {
         bits.append(0, 1);
         bits.append(NMEARevision_NUMBERS[value], 3);

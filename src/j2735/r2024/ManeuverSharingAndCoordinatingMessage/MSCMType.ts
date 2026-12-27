@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type MSCMType =
-        "maneuverIntent" | "maneuverRequest" | "maneuverResponse" | "maneuverReservation" | "hVManeuverCancellation" | "rVManeuverCancellationRequest" | "emergencyManeuverReservation" | "maneuverExecutionStatus";
+        "maneuverIntent" | "maneuverRequest" | "maneuverResponse" | "maneuverReservation" | "hVManeuverCancellation" | "rVManeuverCancellationRequest" | "emergencyManeuverReservation" | "maneuverExecutionStatus" | "$unknown";
 export const MSCMType = {
     maneuverIntent: "maneuverIntent",
     maneuverRequest: "maneuverRequest",
@@ -31,4 +31,6 @@ export const MSCMType = {
     rVManeuverCancellationRequest: "rVManeuverCancellationRequest",
     emergencyManeuverReservation: "emergencyManeuverReservation",
     maneuverExecutionStatus: "maneuverExecutionStatus",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

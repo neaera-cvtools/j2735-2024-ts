@@ -63,26 +63,26 @@ const BOUNDS_17 = new Bounds(-8388608, 8388607, false);
 const NodeAttributeLL_ROOT = ["reserved", "stopLine", "roundedCapStyleA", "roundedCapStyleB", "mergePoint",
         "divergePoint", "downstreamStopLine", "downstreamStartNode", "closedToTraffic", "safeIsland",
         "curbPresentAtStepOff", "hydrantPresent"] as readonly $.NodeAttributeLL[];
-const NodeAttributeLL_ADDITIONS = [] as readonly $.NodeAttributeLL[];
+const NodeAttributeLL_ADDITIONS = ["$unknown"] as readonly $.NodeAttributeLL[];
 const BOUNDS_18 = new Bounds(1, 8, false);
 const NodeAttributeLL_NUMBERS = { reserved: 0, stopLine: 1, roundedCapStyleA: 2, roundedCapStyleB: 3, mergePoint: 4,
         divergePoint: 5, downstreamStopLine: 6, downstreamStartNode: 7, closedToTraffic: 8, safeIsland: 9,
         curbPresentAtStepOff: 10, hydrantPresent: 11 } as Record<$.NodeAttributeLL, number>;
-const NodeAttributeLL_EXTENSIONS =
-        { reserved: false, stopLine: false, roundedCapStyleA: false, roundedCapStyleB: false, mergePoint: false,
-        divergePoint: false, downstreamStopLine: false, downstreamStartNode: false, closedToTraffic: false,
-        safeIsland: false, curbPresentAtStepOff: false, hydrantPresent: false } as Record<$.NodeAttributeLL, boolean>;
+const NodeAttributeLL_EXTENSIONS = { reserved: false, stopLine: false, roundedCapStyleA: false, roundedCapStyleB: false,
+        mergePoint: false, divergePoint: false, downstreamStopLine: false, downstreamStartNode: false,
+        closedToTraffic: false, safeIsland: false, curbPresentAtStepOff: false, hydrantPresent: false,
+        $unknown: true } as Record<$.NodeAttributeLL, boolean>;
 const BOUNDS_19 = new Bounds(-512, 511, false);
 const BOUNDS_20 = new Bounds(2, 63, false);
 const BOUNDS_21 = new Bounds(0, 15, false);
 const BOUNDS_22 = new Bounds(1, 64, false);
 const MUTCDCode_ROOT =
         ["none", "regulatory", "warning", "maintenance", "motoristService", "guide", "rec"] as readonly $.MUTCDCode[];
-const MUTCDCode_ADDITIONS = [] as readonly $.MUTCDCode[];
+const MUTCDCode_ADDITIONS = ["$unknown"] as readonly $.MUTCDCode[];
 const MUTCDCode_NUMBERS = { none: 0, regulatory: 1, warning: 2, maintenance: 3, motoristService: 4, guide: 5,
         rec: 6 } as Record<$.MUTCDCode, number>;
 const MUTCDCode_EXTENSIONS = { none: false, regulatory: false, warning: false, maintenance: false,
-        motoristService: false, guide: false, rec: false } as Record<$.MUTCDCode, boolean>;
+        motoristService: false, guide: false, rec: false, $unknown: true } as Record<$.MUTCDCode, boolean>;
 const BOUNDS_23 = new Bounds(2, 2, false);
 const SegmentAttributeLL_ROOT =
         ["reserved", "doNotBlock", "whiteLine", "mergingLaneLeft", "mergingLaneRight", "curbOnLeft", "curbOnRight",
@@ -93,7 +93,7 @@ const SegmentAttributeLL_ROOT =
         "rfSignalRequestPresent", "partialCurbIntrusion", "taperToLeft", "taperToRight", "taperToCenterLine",
         "parallelParking", "headInParking", "freeParking", "timeRestrictionsOnParking", "costToPark",
         "midBlockCurbPresent", "unEvenPavementPresent"] as readonly $.SegmentAttributeLL[];
-const SegmentAttributeLL_ADDITIONS = [] as readonly $.SegmentAttributeLL[];
+const SegmentAttributeLL_ADDITIONS = ["$unknown"] as readonly $.SegmentAttributeLL[];
 const SegmentAttributeLL_NUMBERS = { reserved: 0, doNotBlock: 1, whiteLine: 2, mergingLaneLeft: 3, mergingLaneRight: 4,
         curbOnLeft: 5, curbOnRight: 6, loadingzoneOnLeft: 7, loadingzoneOnRight: 8, turnOutPointOnLeft: 9,
         turnOutPointOnRight: 10, adjacentParkingOnLeft: 11, adjacentParkingOnRight: 12, adjacentBikeLaneOnLeft: 13,
@@ -112,16 +112,16 @@ const SegmentAttributeLL_EXTENSIONS = { reserved: false, doNotBlock: false, whit
         rumbleStripPresent: false, audibleSignalingPresent: false, adaptiveTimingPresent: false,
         rfSignalRequestPresent: false, partialCurbIntrusion: false, taperToLeft: false, taperToRight: false,
         taperToCenterLine: false, parallelParking: false, headInParking: false, freeParking: false,
-        timeRestrictionsOnParking: false, costToPark: false, midBlockCurbPresent: false,
-        unEvenPavementPresent: false } as Record<$.SegmentAttributeLL, boolean>;
+        timeRestrictionsOnParking: false, costToPark: false, midBlockCurbPresent: false, unEvenPavementPresent: false,
+        $unknown: true } as Record<$.SegmentAttributeLL, boolean>;
 const TravelerInfoType_ROOT =
         ["unknown", "advisory", "roadSignage", "commercialSignage"] as readonly $.TravelerInfoType[];
-const TravelerInfoType_ADDITIONS = [] as readonly $.TravelerInfoType[];
+const TravelerInfoType_ADDITIONS = ["$unknown"] as readonly $.TravelerInfoType[];
 const BOUNDS_24 = new Bounds(0, 31, false);
 const TravelerInfoType_NUMBERS =
         { unknown: 0, advisory: 1, roadSignage: 2, commercialSignage: 3 } as Record<$.TravelerInfoType, number>;
-const TravelerInfoType_EXTENSIONS = { unknown: false, advisory: false, roadSignage: false,
-        commercialSignage: false } as Record<$.TravelerInfoType, boolean>;
+const TravelerInfoType_EXTENSIONS = { unknown: false, advisory: false, roadSignage: false, commercialSignage: false,
+        $unknown: true } as Record<$.TravelerInfoType, boolean>;
 const BOUNDS_25 = new Bounds(0, 32000, false);
 const BOUNDS_26 = new Bounds(0, 7, false);
 const BOUNDS_27 = new Bounds(1, 15, false);
@@ -816,7 +816,8 @@ export function encodeNodeAttributeLLList(bits: BitBuffer, value: $.NodeAttribut
     for (const item of value) {
         if (NodeAttributeLL_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeLL_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NodeAttributeLL_NUMBERS[UperRuntime.known(item, "NodeAttributeLL")]);
         } else {
             bits.append(0, 1);
             bits.append(NodeAttributeLL_NUMBERS[item], 4);
@@ -1258,7 +1259,8 @@ export function encodeRoadSignID(bits: BitBuffer, value: $.RoadSignID): void {
     if (mutcdCodePresent) {
         if (MUTCDCode_EXTENSIONS[mutcdCode]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, MUTCDCode_NUMBERS[mutcdCode]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    MUTCDCode_NUMBERS[UperRuntime.known(mutcdCode, "MUTCDCode")]);
         } else {
             bits.append(0, 1);
             bits.append(MUTCDCode_NUMBERS[mutcdCode], 3);
@@ -1285,7 +1287,8 @@ export function encodeSegmentAttributeLLList(bits: BitBuffer, value: $.SegmentAt
     for (const item of value) {
         if (SegmentAttributeLL_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeLL_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    SegmentAttributeLL_NUMBERS[UperRuntime.known(item, "SegmentAttributeLL")]);
         } else {
             bits.append(0, 1);
             bits.append(SegmentAttributeLL_NUMBERS[item], 6);
@@ -1419,7 +1422,8 @@ export function encodeTravelerDataFrame(bits: BitBuffer, value: $.TravelerDataFr
     UperRuntime.appendInteger(bits, doNotUse1, BOUNDS_24, "SSPindex");
     if (TravelerInfoType_EXTENSIONS[frameType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TravelerInfoType_NUMBERS[frameType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TravelerInfoType_NUMBERS[UperRuntime.known(frameType, "TravelerInfoType")]);
     } else {
         bits.append(0, 1);
         bits.append(TravelerInfoType_NUMBERS[frameType], 2);
@@ -1722,7 +1726,7 @@ export function decodeMUTCDCode(bits: BitBuffer): $.MUTCDCode {
 export function encodeMUTCDCode(bits: BitBuffer, value: $.MUTCDCode): void {
     if (MUTCDCode_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, MUTCDCode_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, MUTCDCode_NUMBERS[UperRuntime.known(value, "MUTCDCode")]);
     } else {
         bits.append(0, 1);
         bits.append(MUTCDCode_NUMBERS[value], 3);
@@ -1737,7 +1741,8 @@ export function decodeNodeAttributeLL(bits: BitBuffer): $.NodeAttributeLL {
 export function encodeNodeAttributeLL(bits: BitBuffer, value: $.NodeAttributeLL): void {
     if (NodeAttributeLL_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeLL_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NodeAttributeLL_NUMBERS[UperRuntime.known(value, "NodeAttributeLL")]);
     } else {
         bits.append(0, 1);
         bits.append(NodeAttributeLL_NUMBERS[value], 4);
@@ -1801,7 +1806,8 @@ export function decodeSegmentAttributeLL(bits: BitBuffer): $.SegmentAttributeLL 
 export function encodeSegmentAttributeLL(bits: BitBuffer, value: $.SegmentAttributeLL): void {
     if (SegmentAttributeLL_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeLL_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                SegmentAttributeLL_NUMBERS[UperRuntime.known(value, "SegmentAttributeLL")]);
     } else {
         bits.append(0, 1);
         bits.append(SegmentAttributeLL_NUMBERS[value], 6);
@@ -1825,7 +1831,8 @@ export function decodeTravelerInfoType(bits: BitBuffer): $.TravelerInfoType {
 export function encodeTravelerInfoType(bits: BitBuffer, value: $.TravelerInfoType): void {
     if (TravelerInfoType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TravelerInfoType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TravelerInfoType_NUMBERS[UperRuntime.known(value, "TravelerInfoType")]);
     } else {
         bits.append(0, 1);
         bits.append(TravelerInfoType_NUMBERS[value], 2);

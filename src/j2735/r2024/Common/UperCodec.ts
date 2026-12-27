@@ -78,7 +78,7 @@ const MultiVehicleResponse_ROOT =
         ["unavailable", "singleVehicle", "multiVehicle", "reserved"] as readonly $.MultiVehicleResponse[];
 const ResponseType_ROOT = ["notInUseOrNotEquipped", "emergency", "nonEmergency", "pursuit", "stationary", "slowMoving",
         "stopAndGoMovement"] as readonly $.ResponseType[];
-const ResponseType_ADDITIONS = [] as readonly $.ResponseType[];
+const ResponseType_ADDITIONS = ["$unknown"] as readonly $.ResponseType[];
 const SirenInUse_NUMBERS = { unavailable: 0, notInUse: 1, inUse: 2, reserved: 3 } as Record<$.SirenInUse, number>;
 const LightbarInUse_NUMBERS = { unavailable: 0, notInUse: 1, inUse: 2, yellowCautionLights: 3, schooldBusLights: 4,
         arrowSignsActive: 5, slowMovingVehicle: 6, freqStops: 7 } as Record<$.LightbarInUse, number>;
@@ -87,7 +87,8 @@ const MultiVehicleResponse_NUMBERS =
 const ResponseType_NUMBERS = { notInUseOrNotEquipped: 0, emergency: 1, nonEmergency: 2, pursuit: 3, stationary: 4,
         slowMoving: 5, stopAndGoMovement: 6 } as Record<$.ResponseType, number>;
 const ResponseType_EXTENSIONS = { notInUseOrNotEquipped: false, emergency: false, nonEmergency: false, pursuit: false,
-        stationary: false, slowMoving: false, stopAndGoMovement: false } as Record<$.ResponseType, boolean>;
+        stationary: false, slowMoving: false, stopAndGoMovement: false, $unknown: true } as Record<$.ResponseType,
+        boolean>;
 const TimeConfidence_ROOT =
         ["unavailable", "time-100-000", "time-050-000", "time-020-000", "time-010-000", "time-002-000", "time-001-000",
         "time-000-500", "time-000-200", "time-000-100", "time-000-050", "time-000-020", "time-000-010", "time-000-005",
@@ -121,14 +122,14 @@ const BOUNDS_34 = new Bounds(-32768, 32767, false);
 const NodeAttributeXY_ROOT = ["reserved", "stopLine", "roundedCapStyleA", "roundedCapStyleB", "mergePoint",
         "divergePoint", "downstreamStopLine", "downstreamStartNode", "closedToTraffic", "safeIsland",
         "curbPresentAtStepOff", "hydrantPresent"] as readonly $.NodeAttributeXY[];
-const NodeAttributeXY_ADDITIONS = [] as readonly $.NodeAttributeXY[];
+const NodeAttributeXY_ADDITIONS = ["$unknown"] as readonly $.NodeAttributeXY[];
 const NodeAttributeXY_NUMBERS = { reserved: 0, stopLine: 1, roundedCapStyleA: 2, roundedCapStyleB: 3, mergePoint: 4,
         divergePoint: 5, downstreamStopLine: 6, downstreamStartNode: 7, closedToTraffic: 8, safeIsland: 9,
         curbPresentAtStepOff: 10, hydrantPresent: 11 } as Record<$.NodeAttributeXY, number>;
-const NodeAttributeXY_EXTENSIONS =
-        { reserved: false, stopLine: false, roundedCapStyleA: false, roundedCapStyleB: false, mergePoint: false,
-        divergePoint: false, downstreamStopLine: false, downstreamStartNode: false, closedToTraffic: false,
-        safeIsland: false, curbPresentAtStepOff: false, hydrantPresent: false } as Record<$.NodeAttributeXY, boolean>;
+const NodeAttributeXY_EXTENSIONS = { reserved: false, stopLine: false, roundedCapStyleA: false, roundedCapStyleB: false,
+        mergePoint: false, divergePoint: false, downstreamStopLine: false, downstreamStartNode: false,
+        closedToTraffic: false, safeIsland: false, curbPresentAtStepOff: false, hydrantPresent: false,
+        $unknown: true } as Record<$.NodeAttributeXY, boolean>;
 const BOUNDS_35 = new Bounds(2, 63, false);
 const BOUNDS_36 = new Bounds(8, 8, false);
 const BOUNDS_37 = new Bounds(1, 23, false);
@@ -153,7 +154,7 @@ const SpeedLimitType_ROOT = ["unknown", "maxSpeedInSchoolZone", "maxSpeedInSchoo
         "maxSpeedInConstructionZone", "vehicleMinSpeed", "vehicleMaxSpeed", "vehicleNightMaxSpeed", "truckMinSpeed",
         "truckMaxSpeed", "truckNightMaxSpeed", "vehiclesWithTrailersMinSpeed", "vehiclesWithTrailersMaxSpeed",
         "vehiclesWithTrailersNightMaxSpeed"] as readonly $.SpeedLimitType[];
-const SpeedLimitType_ADDITIONS = [] as readonly $.SpeedLimitType[];
+const SpeedLimitType_ADDITIONS = ["$unknown"] as readonly $.SpeedLimitType[];
 const SpeedLimitType_NUMBERS = { unknown: 0, maxSpeedInSchoolZone: 1, maxSpeedInSchoolZoneWhenChildrenArePresent: 2,
         maxSpeedInConstructionZone: 3, vehicleMinSpeed: 4, vehicleMaxSpeed: 5, vehicleNightMaxSpeed: 6,
         truckMinSpeed: 7, truckMaxSpeed: 8, truckNightMaxSpeed: 9, vehiclesWithTrailersMinSpeed: 10,
@@ -162,12 +163,12 @@ const SpeedLimitType_EXTENSIONS = { unknown: false, maxSpeedInSchoolZone: false,
         maxSpeedInSchoolZoneWhenChildrenArePresent: false, maxSpeedInConstructionZone: false, vehicleMinSpeed: false,
         vehicleMaxSpeed: false, vehicleNightMaxSpeed: false, truckMinSpeed: false, truckMaxSpeed: false,
         truckNightMaxSpeed: false, vehiclesWithTrailersMinSpeed: false, vehiclesWithTrailersMaxSpeed: false,
-        vehiclesWithTrailersNightMaxSpeed: false } as Record<$.SpeedLimitType, boolean>;
+        vehiclesWithTrailersNightMaxSpeed: false, $unknown: true } as Record<$.SpeedLimitType, boolean>;
 const BasicVehicleRole_ROOT = ["basicVehicle", "publicTransport", "specialTransport", "dangerousGoods", "roadWork",
         "roadRescue", "emergency", "safetyCar", "none-unknown", "truck", "motorcycle", "roadSideSource", "police",
         "fire", "ambulance", "dot", "transit", "slowMoving", "stopNgo", "cyclist", "pedestrian", "nonMotorized",
         "military"] as readonly $.BasicVehicleRole[];
-const BasicVehicleRole_ADDITIONS = [] as readonly $.BasicVehicleRole[];
+const BasicVehicleRole_ADDITIONS = ["$unknown"] as readonly $.BasicVehicleRole[];
 const RequestSubRole_ROOT = ["requestSubRoleUnKnown", "requestSubRole1", "requestSubRole2", "requestSubRole3",
         "requestSubRole4", "requestSubRole5", "requestSubRole6", "requestSubRole7", "requestSubRole8",
         "requestSubRole9", "requestSubRole10", "requestSubRole11", "requestSubRole12", "requestSubRole13",
@@ -180,7 +181,7 @@ const RequestImportanceLevel_ROOT = ["requestImportanceLevelUnKnown", "requestIm
 const VehicleType_ROOT = ["none", "unknown", "special", "moto", "car", "carOther", "bus", "axleCnt2", "axleCnt3",
         "axleCnt4", "axleCnt4Trailer", "axleCnt5Trailer", "axleCnt6Trailer", "axleCnt5MultiTrailer",
         "axleCnt6MultiTrailer", "axleCnt7MultiTrailer"] as readonly $.VehicleType[];
-const VehicleType_ADDITIONS = [] as readonly $.VehicleType[];
+const VehicleType_ADDITIONS = ["$unknown"] as readonly $.VehicleType[];
 const BasicVehicleRole_NUMBERS = { basicVehicle: 0, publicTransport: 1, specialTransport: 2, dangerousGoods: 3,
         roadWork: 4, roadRescue: 5, emergency: 6, safetyCar: 7, "none-unknown": 8, truck: 9, motorcycle: 10,
         roadSideSource: 11, police: 12, fire: 13, ambulance: 14, dot: 15, transit: 16, slowMoving: 17, stopNgo: 18,
@@ -189,7 +190,8 @@ const BasicVehicleRole_EXTENSIONS = { basicVehicle: false, publicTransport: fals
         dangerousGoods: false, roadWork: false, roadRescue: false, emergency: false, safetyCar: false,
         "none-unknown": false, truck: false, motorcycle: false, roadSideSource: false, police: false, fire: false,
         ambulance: false, dot: false, transit: false, slowMoving: false, stopNgo: false, cyclist: false,
-        pedestrian: false, nonMotorized: false, military: false } as Record<$.BasicVehicleRole, boolean>;
+        pedestrian: false, nonMotorized: false, military: false, $unknown: true } as Record<$.BasicVehicleRole,
+        boolean>;
 const RequestSubRole_NUMBERS = { requestSubRoleUnKnown: 0, requestSubRole1: 1, requestSubRole2: 2, requestSubRole3: 3,
         requestSubRole4: 4, requestSubRole5: 5, requestSubRole6: 6, requestSubRole7: 7, requestSubRole8: 8,
         requestSubRole9: 9, requestSubRole10: 10, requestSubRole11: 11, requestSubRole12: 12, requestSubRole13: 13,
@@ -206,8 +208,8 @@ const VehicleType_NUMBERS = { none: 0, unknown: 1, special: 2, moto: 3, car: 4, 
         axleCnt5MultiTrailer: 13, axleCnt6MultiTrailer: 14, axleCnt7MultiTrailer: 15 } as Record<$.VehicleType, number>;
 const VehicleType_EXTENSIONS = { none: false, unknown: false, special: false, moto: false, car: false, carOther: false,
         bus: false, axleCnt2: false, axleCnt3: false, axleCnt4: false, axleCnt4Trailer: false, axleCnt5Trailer: false,
-        axleCnt6Trailer: false, axleCnt5MultiTrailer: false, axleCnt6MultiTrailer: false,
-        axleCnt7MultiTrailer: false } as Record<$.VehicleType, boolean>;
+        axleCnt6Trailer: false, axleCnt5MultiTrailer: false, axleCnt6MultiTrailer: false, axleCnt7MultiTrailer: false,
+        $unknown: true } as Record<$.VehicleType, boolean>;
 const BOUNDS_44 = new Bounds(1, 5, false);
 const BOUNDS_45 = new Bounds(1, 1023, false);
 const SegmentAttributeXY_ROOT =
@@ -219,7 +221,7 @@ const SegmentAttributeXY_ROOT =
         "rfSignalRequestPresent", "partialCurbIntrusion", "taperToLeft", "taperToRight", "taperToCenterLine",
         "parallelParking", "headInParking", "freeParking", "timeRestrictionsOnParking", "costToPark",
         "midBlockCurbPresent", "unEvenPavementPresent"] as readonly $.SegmentAttributeXY[];
-const SegmentAttributeXY_ADDITIONS = [] as readonly $.SegmentAttributeXY[];
+const SegmentAttributeXY_ADDITIONS = ["$unknown"] as readonly $.SegmentAttributeXY[];
 const SegmentAttributeXY_NUMBERS = { reserved: 0, doNotBlock: 1, whiteLine: 2, mergingLaneLeft: 3, mergingLaneRight: 4,
         curbOnLeft: 5, curbOnRight: 6, loadingzoneOnLeft: 7, loadingzoneOnRight: 8, turnOutPointOnLeft: 9,
         turnOutPointOnRight: 10, adjacentParkingOnLeft: 11, adjacentParkingOnRight: 12, adjacentBikeLaneOnLeft: 13,
@@ -238,8 +240,8 @@ const SegmentAttributeXY_EXTENSIONS = { reserved: false, doNotBlock: false, whit
         rumbleStripPresent: false, audibleSignalingPresent: false, adaptiveTimingPresent: false,
         rfSignalRequestPresent: false, partialCurbIntrusion: false, taperToLeft: false, taperToRight: false,
         taperToCenterLine: false, parallelParking: false, headInParking: false, freeParking: false,
-        timeRestrictionsOnParking: false, costToPark: false, midBlockCurbPresent: false,
-        unEvenPavementPresent: false } as Record<$.SegmentAttributeXY, boolean>;
+        timeRestrictionsOnParking: false, costToPark: false, midBlockCurbPresent: false, unEvenPavementPresent: false,
+        $unknown: true } as Record<$.SegmentAttributeXY, boolean>;
 const HeadingConfidence_ROOT = ["unavailable", "prec10deg", "prec05deg", "prec01deg", "prec0-1deg", "prec0-05deg",
         "prec0-01deg", "prec0-0125deg"] as readonly $.HeadingConfidence[];
 const SpeedConfidence_ROOT = ["unavailable", "prec100ms", "prec10ms", "prec5ms", "prec1ms", "prec0-1ms", "prec0-05ms",
@@ -267,7 +269,7 @@ const VehicleGroupAffected_ROOT = ["all-vehicles", "bicycles", "motorcycles", "c
         "vehicles-with-parking-permits", "vehicles-with-catalytic-converters", "vehicles-without-catalytic-converters",
         "gas-powered-vehicles", "diesel-powered-vehicles", "lPG-vehicles", "military-convoys",
         "military-vehicles"] as readonly $ITIS.VehicleGroupAffected[];
-const VehicleGroupAffected_ADDITIONS = [] as readonly $ITIS.VehicleGroupAffected[];
+const VehicleGroupAffected_ADDITIONS = ["$unknown"] as readonly $ITIS.VehicleGroupAffected[];
 const IncidentResponseEquipment_ROOT =
         ["ground-fire-suppression", "heavy-ground-equipment", "aircraft", "marine-equipment", "support-equipment",
         "medical-rescue-unit", "other", "ground-fire-suppression-other", "engine", "truck-or-aerial", "quint",
@@ -284,12 +286,12 @@ const IncidentResponseEquipment_ROOT =
         "swat-team-van", "track-laying-vehicle", "unknown-vehicle", "white-lining-vehicle", "dump-truck",
         "supervisor-vehicle", "snow-blower", "rotary-snow-blower", "road-grader", "steam-truck",
         "flatbed-tow"] as readonly $ITIS.IncidentResponseEquipment[];
-const IncidentResponseEquipment_ADDITIONS = [] as readonly $ITIS.IncidentResponseEquipment[];
+const IncidentResponseEquipment_ADDITIONS = ["$unknown"] as readonly $ITIS.IncidentResponseEquipment[];
 const ResponderGroupAffected_ROOT = ["emergency-vehicle-units", "federal-law-enforcement-units", "state-police-units",
         "county-police-units", "local-police-units", "ambulance-units", "rescue-units", "fire-units", "hAZMAT-units",
         "light-tow-unit", "heavy-tow-unit", "freeway-service-patrols", "transportation-response-units",
         "private-contractor-response-units"] as readonly $ITIS.ResponderGroupAffected[];
-const ResponderGroupAffected_ADDITIONS = [] as readonly $ITIS.ResponderGroupAffected[];
+const ResponderGroupAffected_ADDITIONS = ["$unknown"] as readonly $ITIS.ResponderGroupAffected[];
 const VehicleGroupAffected_NUMBERS = { "all-vehicles": 0, bicycles: 1, motorcycles: 2, cars: 3, "light-vehicles": 4,
         "cars-and-light-vehicles": 5, "cars-with-trailers": 6, "cars-with-recreational-trailers": 7,
         "vehicles-with-trailers": 8, "heavy-vehicles": 9, trucks: 10, buses: 11, "articulated-buses": 12,
@@ -311,8 +313,8 @@ const VehicleGroupAffected_EXTENSIONS = { "all-vehicles": false, bicycles: false
         "vehicles-with-even-numbered-license-plates": false, "vehicles-with-odd-numbered-license-plates": false,
         "vehicles-with-parking-permits": false, "vehicles-with-catalytic-converters": false,
         "vehicles-without-catalytic-converters": false, "gas-powered-vehicles": false, "diesel-powered-vehicles": false,
-        "lPG-vehicles": false, "military-convoys": false,
-        "military-vehicles": false } as Record<$ITIS.VehicleGroupAffected, boolean>;
+        "lPG-vehicles": false, "military-convoys": false, "military-vehicles": false,
+        $unknown: true } as Record<$ITIS.VehicleGroupAffected, boolean>;
 const IncidentResponseEquipment_NUMBERS =
         { "ground-fire-suppression": 0, "heavy-ground-equipment": 1, aircraft: 2, "marine-equipment": 3,
         "support-equipment": 4, "medical-rescue-unit": 5, other: 6, "ground-fire-suppression-other": 7, engine: 8,
@@ -352,7 +354,7 @@ const IncidentResponseEquipment_EXTENSIONS =
         "salvage-vehicle": false, "sand-truck": false, snowplow: false, "steam-roller": false, "swat-team-van": false,
         "track-laying-vehicle": false, "unknown-vehicle": false, "white-lining-vehicle": false, "dump-truck": false,
         "supervisor-vehicle": false, "snow-blower": false, "rotary-snow-blower": false, "road-grader": false,
-        "steam-truck": false } as Record<$ITIS.IncidentResponseEquipment, boolean>;
+        "steam-truck": false, $unknown: true } as Record<$ITIS.IncidentResponseEquipment, boolean>;
 const ResponderGroupAffected_NUMBERS = { "emergency-vehicle-units": 0, "federal-law-enforcement-units": 1,
         "state-police-units": 2, "county-police-units": 3, "local-police-units": 4, "ambulance-units": 5,
         "rescue-units": 6, "fire-units": 7, "hAZMAT-units": 8, "light-tow-unit": 9, "heavy-tow-unit": 10,
@@ -363,18 +365,18 @@ const ResponderGroupAffected_EXTENSIONS =
         "county-police-units": false, "local-police-units": false, "ambulance-units": false, "rescue-units": false,
         "fire-units": false, "hAZMAT-units": false, "light-tow-unit": false, "heavy-tow-unit": false,
         "freeway-service-patrols": false, "transportation-response-units": false,
-        "private-contractor-response-units": false } as Record<$ITIS.ResponderGroupAffected, boolean>;
+        "private-contractor-response-units": false, $unknown: true } as Record<$ITIS.ResponderGroupAffected, boolean>;
 const BOUNDS_52 = new Bounds(0, 4294967295, false);
 const BOUNDS_53 = new Bounds(13, 13, true);
 const BOUNDS_54 = new Bounds(9, 9, true);
 const BOUNDS_55 = new Bounds(-64, 63, false);
 const WiperStatus_ROOT = ["unavailable", "off", "intermittent", "low", "high", "washerInUse",
         "automaticPresent"] as readonly $.WiperStatus[];
-const WiperStatus_ADDITIONS = [] as readonly $.WiperStatus[];
+const WiperStatus_ADDITIONS = ["$unknown"] as readonly $.WiperStatus[];
 const WiperStatus_NUMBERS = { unavailable: 0, off: 1, intermittent: 2, low: 3, high: 4, washerInUse: 5,
         automaticPresent: 6 } as Record<$.WiperStatus, number>;
 const WiperStatus_EXTENSIONS = { unavailable: false, off: false, intermittent: false, low: false, high: false,
-        washerInUse: false, automaticPresent: false } as Record<$.WiperStatus, boolean>;
+        washerInUse: false, automaticPresent: false, $unknown: true } as Record<$.WiperStatus, boolean>;
 const BOUNDS_56 = new Bounds(0, 191, false);
 const BOUNDS_57 = new Bounds(1, 16, false);
 const BOUNDS_58 = new Bounds(0, 50, false);
@@ -392,45 +394,46 @@ const Extent_NUMBERS = { useInstantlyOnly: 0, useFor3meters: 1, useFor10meters: 
         useFor50000meters: 9, useFor100000meters: 10, useFor500000meters: 11, useFor1000000meters: 12,
         useFor5000000meters: 13, useFor10000000meters: 14, forever: 15 } as Record<$.Extent, number>;
 const RoadSurfaceCondition_ROOT = ["dry", "wet"] as readonly $.RoadSurfaceCondition[];
-const RoadSurfaceCondition_ADDITIONS = [] as readonly $.RoadSurfaceCondition[];
+const RoadSurfaceCondition_ADDITIONS = ["$unknown"] as readonly $.RoadSurfaceCondition[];
 const RoadSurfaceCondition_NUMBERS = { dry: 0, wet: 1 } as Record<$.RoadSurfaceCondition, number>;
-const RoadSurfaceCondition_EXTENSIONS = { dry: false, wet: false } as Record<$.RoadSurfaceCondition, boolean>;
+const RoadSurfaceCondition_EXTENSIONS = { dry: false, wet: false, $unknown: true } as Record<$.RoadSurfaceCondition,
+        boolean>;
 const PortlandCementType_ROOT = ["newSharp", "traveled", "trafficPolished"] as readonly $.PortlandCementType[];
-const PortlandCementType_ADDITIONS = [] as readonly $.PortlandCementType[];
+const PortlandCementType_ADDITIONS = ["$unknown"] as readonly $.PortlandCementType[];
 const PortlandCementType_NUMBERS = { newSharp: 0, traveled: 1, trafficPolished: 2 } as Record<$.PortlandCementType,
         number>;
-const PortlandCementType_EXTENSIONS =
-        { newSharp: false, traveled: false, trafficPolished: false } as Record<$.PortlandCementType, boolean>;
+const PortlandCementType_EXTENSIONS = { newSharp: false, traveled: false, trafficPolished: false,
+        $unknown: true } as Record<$.PortlandCementType, boolean>;
 const AsphaltOrTarType_ROOT = ["newSharp", "traveled", "trafficPolished", "excessTar"] as readonly $.AsphaltOrTarType[];
-const AsphaltOrTarType_ADDITIONS = [] as readonly $.AsphaltOrTarType[];
+const AsphaltOrTarType_ADDITIONS = ["$unknown"] as readonly $.AsphaltOrTarType[];
 const AsphaltOrTarType_NUMBERS =
         { newSharp: 0, traveled: 1, trafficPolished: 2, excessTar: 3 } as Record<$.AsphaltOrTarType, number>;
-const AsphaltOrTarType_EXTENSIONS = { newSharp: false, traveled: false, trafficPolished: false,
-        excessTar: false } as Record<$.AsphaltOrTarType, boolean>;
+const AsphaltOrTarType_EXTENSIONS = { newSharp: false, traveled: false, trafficPolished: false, excessTar: false,
+        $unknown: true } as Record<$.AsphaltOrTarType, boolean>;
 const GravelType_ROOT = ["packedOiled", "loose"] as readonly $.GravelType[];
-const GravelType_ADDITIONS = [] as readonly $.GravelType[];
+const GravelType_ADDITIONS = ["$unknown"] as readonly $.GravelType[];
 const GravelType_NUMBERS = { packedOiled: 0, loose: 1 } as Record<$.GravelType, number>;
-const GravelType_EXTENSIONS = { packedOiled: false, loose: false } as Record<$.GravelType, boolean>;
+const GravelType_EXTENSIONS = { packedOiled: false, loose: false, $unknown: true } as Record<$.GravelType, boolean>;
 const GrassType_ROOT = ["lessThan30Mph"] as readonly $.GrassType[];
-const GrassType_ADDITIONS = [] as readonly $.GrassType[];
+const GrassType_ADDITIONS = ["$unknown"] as readonly $.GrassType[];
 const GrassType_NUMBERS = { lessThan30Mph: 0 } as Record<$.GrassType, number>;
-const GrassType_EXTENSIONS = { lessThan30Mph: false } as Record<$.GrassType, boolean>;
+const GrassType_EXTENSIONS = { lessThan30Mph: false, $unknown: true } as Record<$.GrassType, boolean>;
 const CindersType_ROOT = ["packed"] as readonly $.CindersType[];
-const CindersType_ADDITIONS = [] as readonly $.CindersType[];
+const CindersType_ADDITIONS = ["$unknown"] as readonly $.CindersType[];
 const CindersType_NUMBERS = { packed: 0 } as Record<$.CindersType, number>;
-const CindersType_EXTENSIONS = { packed: false } as Record<$.CindersType, boolean>;
+const CindersType_EXTENSIONS = { packed: false, $unknown: true } as Record<$.CindersType, boolean>;
 const RockType_ROOT = ["crushed"] as readonly $.RockType[];
-const RockType_ADDITIONS = [] as readonly $.RockType[];
+const RockType_ADDITIONS = ["$unknown"] as readonly $.RockType[];
 const RockType_NUMBERS = { crushed: 0 } as Record<$.RockType, number>;
-const RockType_EXTENSIONS = { crushed: false } as Record<$.RockType, boolean>;
+const RockType_EXTENSIONS = { crushed: false, $unknown: true } as Record<$.RockType, boolean>;
 const IceType_ROOT = ["smooth"] as readonly $.IceType[];
-const IceType_ADDITIONS = [] as readonly $.IceType[];
+const IceType_ADDITIONS = ["$unknown"] as readonly $.IceType[];
 const IceType_NUMBERS = { smooth: 0 } as Record<$.IceType, number>;
-const IceType_EXTENSIONS = { smooth: false } as Record<$.IceType, boolean>;
+const IceType_EXTENSIONS = { smooth: false, $unknown: true } as Record<$.IceType, boolean>;
 const SnowType_ROOT = ["packed", "loose"] as readonly $.SnowType[];
-const SnowType_ADDITIONS = [] as readonly $.SnowType[];
+const SnowType_ADDITIONS = ["$unknown"] as readonly $.SnowType[];
 const SnowType_NUMBERS = { packed: 0, loose: 1 } as Record<$.SnowType, number>;
-const SnowType_EXTENSIONS = { packed: false, loose: false } as Record<$.SnowType, boolean>;
+const SnowType_EXTENSIONS = { packed: false, loose: false, $unknown: true } as Record<$.SnowType, boolean>;
 const BOUNDS_62 = new Bounds(0, 25000, false);
 const BOUNDS_63 = new Bounds(0, 2500, false);
 const BOUNDS_64 = new Bounds(2, 2, false);
@@ -443,23 +446,24 @@ const LocationQuality_NUMBERS =
 const LocationTech_ROOT =
         ["loc-tech-unknown", "loc-tech-GNSS", "loc-tech-DGPS", "loc-tech-RTK", "loc-tech-PPP", "loc-tech-drGPS",
         "loc-tech-drDGPS", "loc-tech-dr", "loc-tech-nav", "loc-tech-fault"] as readonly $.LocationTech[];
-const LocationTech_ADDITIONS = [] as readonly $.LocationTech[];
+const LocationTech_ADDITIONS = ["$unknown"] as readonly $.LocationTech[];
 const LocationTech_NUMBERS = { "loc-tech-unknown": 0, "loc-tech-GNSS": 1, "loc-tech-DGPS": 2, "loc-tech-RTK": 3,
         "loc-tech-PPP": 4, "loc-tech-drGPS": 5, "loc-tech-drDGPS": 6, "loc-tech-dr": 7, "loc-tech-nav": 8,
         "loc-tech-fault": 9 } as Record<$.LocationTech, number>;
 const LocationTech_EXTENSIONS = { "loc-tech-unknown": false, "loc-tech-GNSS": false, "loc-tech-DGPS": false,
         "loc-tech-RTK": false, "loc-tech-PPP": false, "loc-tech-drGPS": false, "loc-tech-drDGPS": false,
-        "loc-tech-dr": false, "loc-tech-nav": false, "loc-tech-fault": false } as Record<$.LocationTech, boolean>;
+        "loc-tech-dr": false, "loc-tech-nav": false, "loc-tech-fault": false, $unknown: true } as Record<$.LocationTech,
+        boolean>;
 const BOUNDS_66 = new Bounds(10, 2000, false);
 const BOUNDS_67 = new Bounds(1, 2048, false);
 const PrioritizationResponseStatus_ROOT = ["unknown", "requested", "processing", "watchOtherTraffic", "granted",
         "rejected", "maxPresence", "reserviceLocked"] as readonly $.PrioritizationResponseStatus[];
-const PrioritizationResponseStatus_ADDITIONS = [] as readonly $.PrioritizationResponseStatus[];
+const PrioritizationResponseStatus_ADDITIONS = ["$unknown"] as readonly $.PrioritizationResponseStatus[];
 const PrioritizationResponseStatus_NUMBERS = { unknown: 0, requested: 1, processing: 2, watchOtherTraffic: 3,
         granted: 4, rejected: 5, maxPresence: 6, reserviceLocked: 7 } as Record<$.PrioritizationResponseStatus, number>;
 const PrioritizationResponseStatus_EXTENSIONS = { unknown: false, requested: false, processing: false,
-        watchOtherTraffic: false, granted: false, rejected: false, maxPresence: false,
-        reserviceLocked: false } as Record<$.PrioritizationResponseStatus, boolean>;
+        watchOtherTraffic: false, granted: false, rejected: false, maxPresence: false, reserviceLocked: false,
+        $unknown: true } as Record<$.PrioritizationResponseStatus, boolean>;
 const BOUNDS_68 = new Bounds(1, 1, false);
 const BOUNDS_69 = new Bounds(6, 6, false);
 const BOUNDS_70 = new Bounds(1, 255, false);
@@ -957,7 +961,8 @@ export function encodeEmergencyDetails(bits: BitBuffer, value: $.EmergencyDetail
     if (responseTypePresent) {
         if (ResponseType_EXTENSIONS[responseType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[responseType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponseType_NUMBERS[UperRuntime.known(responseType, "ResponseType")]);
         } else {
             bits.append(0, 1);
             bits.append(ResponseType_NUMBERS[responseType], 3);
@@ -1531,7 +1536,8 @@ export function encodeNodeAttributeXYList(bits: BitBuffer, value: $.NodeAttribut
     for (const item of value) {
         if (NodeAttributeXY_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeXY_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NodeAttributeXY_NUMBERS[UperRuntime.known(item, "NodeAttributeXY")]);
         } else {
             bits.append(0, 1);
             bits.append(NodeAttributeXY_NUMBERS[item], 4);
@@ -1958,7 +1964,8 @@ export function encodeRegulatorySpeedLimit(bits: BitBuffer, value: $.RegulatoryS
     const speed = value.speed;
     if (SpeedLimitType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, SpeedLimitType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                SpeedLimitType_NUMBERS[UperRuntime.known(type_, "SpeedLimitType")]);
     } else {
         bits.append(0, 1);
         bits.append(SpeedLimitType_NUMBERS[type_], 4);
@@ -2021,7 +2028,8 @@ export function encodeRequestorType(bits: BitBuffer, value: $.RequestorType): vo
     bits.append((regionalPresent ? 1 : 0), 1);
     if (BasicVehicleRole_EXTENSIONS[role]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[role]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                BasicVehicleRole_NUMBERS[UperRuntime.known(role, "BasicVehicleRole")]);
     } else {
         bits.append(0, 1);
         bits.append(BasicVehicleRole_NUMBERS[role], 5);
@@ -2038,7 +2046,8 @@ export function encodeRequestorType(bits: BitBuffer, value: $.RequestorType): vo
     if (hpmsTypePresent) {
         if (VehicleType_EXTENSIONS[hpmsType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleType_NUMBERS[hpmsType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleType_NUMBERS[UperRuntime.known(hpmsType, "VehicleType")]);
         } else {
             bits.append(0, 1);
             bits.append(VehicleType_NUMBERS[hpmsType], 4);
@@ -2115,7 +2124,8 @@ export function encodeSegmentAttributeXYList(bits: BitBuffer, value: $.SegmentAt
     for (const item of value) {
         if (SegmentAttributeXY_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeXY_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    SegmentAttributeXY_NUMBERS[UperRuntime.known(item, "SegmentAttributeXY")]);
         } else {
             bits.append(0, 1);
             bits.append(SegmentAttributeXY_NUMBERS[item], 6);
@@ -2505,7 +2515,8 @@ export function encodeVehicleClassification(bits: BitBuffer, value: $.VehicleCla
     if (rolePresent) {
         if (BasicVehicleRole_EXTENSIONS[role]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[role]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    BasicVehicleRole_NUMBERS[UperRuntime.known(role, "BasicVehicleRole")]);
         } else {
             bits.append(0, 1);
             bits.append(BasicVehicleRole_NUMBERS[role], 5);
@@ -2517,7 +2528,8 @@ export function encodeVehicleClassification(bits: BitBuffer, value: $.VehicleCla
     if (hpmsTypePresent) {
         if (VehicleType_EXTENSIONS[hpmsType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleType_NUMBERS[hpmsType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleType_NUMBERS[UperRuntime.known(hpmsType, "VehicleType")]);
         } else {
             bits.append(0, 1);
             bits.append(VehicleType_NUMBERS[hpmsType], 4);
@@ -2526,7 +2538,8 @@ export function encodeVehicleClassification(bits: BitBuffer, value: $.VehicleCla
     if (vehicleTypePresent) {
         if (VehicleGroupAffected_EXTENSIONS[vehicleType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleGroupAffected_NUMBERS[vehicleType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleGroupAffected_NUMBERS[UperRuntime.known(vehicleType, "VehicleGroupAffected")]);
         } else {
             bits.append(0, 1);
             bits.append(VehicleGroupAffected_NUMBERS[vehicleType], 6);
@@ -2535,7 +2548,8 @@ export function encodeVehicleClassification(bits: BitBuffer, value: $.VehicleCla
     if (responseEquipPresent) {
         if (IncidentResponseEquipment_EXTENSIONS[responseEquip]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, IncidentResponseEquipment_NUMBERS[responseEquip]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    IncidentResponseEquipment_NUMBERS[UperRuntime.known(responseEquip, "IncidentResponseEquipment")]);
         } else {
             bits.append(0, 1);
             bits.append(IncidentResponseEquipment_NUMBERS[responseEquip], 7);
@@ -2544,7 +2558,8 @@ export function encodeVehicleClassification(bits: BitBuffer, value: $.VehicleCla
     if (responderTypePresent) {
         if (ResponderGroupAffected_EXTENSIONS[responderType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponderGroupAffected_NUMBERS[responderType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponderGroupAffected_NUMBERS[UperRuntime.known(responderType, "ResponderGroupAffected")]);
         } else {
             bits.append(0, 1);
             bits.append(ResponderGroupAffected_NUMBERS[responderType], 4);
@@ -2800,7 +2815,8 @@ export function encodeWiperSet(bits: BitBuffer, value: $.WiperSet): void {
     bits.append((rateRearPresent ? 1 : 0), 1);
     if (WiperStatus_EXTENSIONS[statusFront]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, WiperStatus_NUMBERS[statusFront]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                WiperStatus_NUMBERS[UperRuntime.known(statusFront, "WiperStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(WiperStatus_NUMBERS[statusFront], 3);
@@ -2809,7 +2825,8 @@ export function encodeWiperSet(bits: BitBuffer, value: $.WiperSet): void {
     if (statusRearPresent) {
         if (WiperStatus_EXTENSIONS[statusRear]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, WiperStatus_NUMBERS[statusRear]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    WiperStatus_NUMBERS[UperRuntime.known(statusRear, "WiperStatus")]);
         } else {
             bits.append(0, 1);
             bits.append(WiperStatus_NUMBERS[statusRear], 3);
@@ -2893,7 +2910,8 @@ export function decodeBasicVehicleRole(bits: BitBuffer): $.BasicVehicleRole {
 export function encodeBasicVehicleRole(bits: BitBuffer, value: $.BasicVehicleRole): void {
     if (BasicVehicleRole_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                BasicVehicleRole_NUMBERS[UperRuntime.known(value, "BasicVehicleRole")]);
     } else {
         bits.append(0, 1);
         bits.append(BasicVehicleRole_NUMBERS[value], 5);
@@ -3126,7 +3144,8 @@ export function encodeFrictionInformation(bits: BitBuffer, value: $.FrictionInfo
     if (dryOrWetPresent) {
         if (RoadSurfaceCondition_EXTENSIONS[dryOrWet]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[dryOrWet]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RoadSurfaceCondition_NUMBERS[UperRuntime.known(dryOrWet, "RoadSurfaceCondition")]);
         } else {
             bits.append(0, 1);
             bits.append(RoadSurfaceCondition_NUMBERS[dryOrWet], 1);
@@ -3258,7 +3277,8 @@ export function encodePortlandCement(bits: BitBuffer, value: $.PortlandCement): 
     bits.append(0, 1);
     if (PortlandCementType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PortlandCementType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PortlandCementType_NUMBERS[UperRuntime.known(type_, "PortlandCementType")]);
     } else {
         bits.append(0, 1);
         bits.append(PortlandCementType_NUMBERS[type_], 2);
@@ -3274,7 +3294,8 @@ export function decodePortlandCementType(bits: BitBuffer): $.PortlandCementType 
 export function encodePortlandCementType(bits: BitBuffer, value: $.PortlandCementType): void {
     if (PortlandCementType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PortlandCementType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PortlandCementType_NUMBERS[UperRuntime.known(value, "PortlandCementType")]);
     } else {
         bits.append(0, 1);
         bits.append(PortlandCementType_NUMBERS[value], 2);
@@ -3297,7 +3318,8 @@ export function encodeAsphaltOrTar(bits: BitBuffer, value: $.AsphaltOrTar): void
     bits.append(0, 1);
     if (AsphaltOrTarType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, AsphaltOrTarType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                AsphaltOrTarType_NUMBERS[UperRuntime.known(type_, "AsphaltOrTarType")]);
     } else {
         bits.append(0, 1);
         bits.append(AsphaltOrTarType_NUMBERS[type_], 2);
@@ -3313,7 +3335,8 @@ export function decodeAsphaltOrTarType(bits: BitBuffer): $.AsphaltOrTarType {
 export function encodeAsphaltOrTarType(bits: BitBuffer, value: $.AsphaltOrTarType): void {
     if (AsphaltOrTarType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, AsphaltOrTarType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                AsphaltOrTarType_NUMBERS[UperRuntime.known(value, "AsphaltOrTarType")]);
     } else {
         bits.append(0, 1);
         bits.append(AsphaltOrTarType_NUMBERS[value], 2);
@@ -3336,7 +3359,7 @@ export function encodeGravel(bits: BitBuffer, value: $.Gravel): void {
     bits.append(0, 1);
     if (GravelType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, GravelType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, GravelType_NUMBERS[UperRuntime.known(type_, "GravelType")]);
     } else {
         bits.append(0, 1);
         bits.append(GravelType_NUMBERS[type_], 1);
@@ -3351,7 +3374,7 @@ export function decodeGravelType(bits: BitBuffer): $.GravelType {
 export function encodeGravelType(bits: BitBuffer, value: $.GravelType): void {
     if (GravelType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, GravelType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, GravelType_NUMBERS[UperRuntime.known(value, "GravelType")]);
     } else {
         bits.append(0, 1);
         bits.append(GravelType_NUMBERS[value], 1);
@@ -3374,7 +3397,7 @@ export function encodeGrass(bits: BitBuffer, value: $.Grass): void {
     bits.append(0, 1);
     if (GrassType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[UperRuntime.known(type_, "GrassType")]);
     } else {
         bits.append(0, 1);
         bits.append(GrassType_NUMBERS[type_], 0);
@@ -3389,7 +3412,7 @@ export function decodeGrassType(bits: BitBuffer): $.GrassType {
 export function encodeGrassType(bits: BitBuffer, value: $.GrassType): void {
     if (GrassType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[UperRuntime.known(value, "GrassType")]);
     } else {
         bits.append(0, 1);
         bits.append(GrassType_NUMBERS[value], 0);
@@ -3412,7 +3435,7 @@ export function encodeCinders(bits: BitBuffer, value: $.Cinders): void {
     bits.append(0, 1);
     if (CindersType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, CindersType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, CindersType_NUMBERS[UperRuntime.known(type_, "CindersType")]);
     } else {
         bits.append(0, 1);
         bits.append(CindersType_NUMBERS[type_], 0);
@@ -3427,7 +3450,7 @@ export function decodeCindersType(bits: BitBuffer): $.CindersType {
 export function encodeCindersType(bits: BitBuffer, value: $.CindersType): void {
     if (CindersType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, CindersType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, CindersType_NUMBERS[UperRuntime.known(value, "CindersType")]);
     } else {
         bits.append(0, 1);
         bits.append(CindersType_NUMBERS[value], 0);
@@ -3449,7 +3472,7 @@ export function encodeRock(bits: BitBuffer, value: $.Rock): void {
     bits.append(0, 1);
     if (RockType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RockType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, RockType_NUMBERS[UperRuntime.known(type_, "RockType")]);
     } else {
         bits.append(0, 1);
         bits.append(RockType_NUMBERS[type_], 0);
@@ -3464,7 +3487,7 @@ export function decodeRockType(bits: BitBuffer): $.RockType {
 export function encodeRockType(bits: BitBuffer, value: $.RockType): void {
     if (RockType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RockType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, RockType_NUMBERS[UperRuntime.known(value, "RockType")]);
     } else {
         bits.append(0, 1);
         bits.append(RockType_NUMBERS[value], 0);
@@ -3486,7 +3509,7 @@ export function encodeIce(bits: BitBuffer, value: $.Ice): void {
     bits.append(0, 1);
     if (IceType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, IceType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, IceType_NUMBERS[UperRuntime.known(type_, "IceType")]);
     } else {
         bits.append(0, 1);
         bits.append(IceType_NUMBERS[type_], 0);
@@ -3501,7 +3524,7 @@ export function decodeIceType(bits: BitBuffer): $.IceType {
 export function encodeIceType(bits: BitBuffer, value: $.IceType): void {
     if (IceType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, IceType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, IceType_NUMBERS[UperRuntime.known(value, "IceType")]);
     } else {
         bits.append(0, 1);
         bits.append(IceType_NUMBERS[value], 0);
@@ -3523,7 +3546,7 @@ export function encodeSnow(bits: BitBuffer, value: $.Snow): void {
     bits.append(0, 1);
     if (SnowType_EXTENSIONS[type_]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, SnowType_NUMBERS[type_]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, SnowType_NUMBERS[UperRuntime.known(type_, "SnowType")]);
     } else {
         bits.append(0, 1);
         bits.append(SnowType_NUMBERS[type_], 1);
@@ -3538,7 +3561,7 @@ export function decodeSnowType(bits: BitBuffer): $.SnowType {
 export function encodeSnowType(bits: BitBuffer, value: $.SnowType): void {
     if (SnowType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, SnowType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, SnowType_NUMBERS[UperRuntime.known(value, "SnowType")]);
     } else {
         bits.append(0, 1);
         bits.append(SnowType_NUMBERS[value], 1);
@@ -3554,7 +3577,8 @@ export function decodeRoadSurfaceCondition(bits: BitBuffer): $.RoadSurfaceCondit
 export function encodeRoadSurfaceCondition(bits: BitBuffer, value: $.RoadSurfaceCondition): void {
     if (RoadSurfaceCondition_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                RoadSurfaceCondition_NUMBERS[UperRuntime.known(value, "RoadSurfaceCondition")]);
     } else {
         bits.append(0, 1);
         bits.append(RoadSurfaceCondition_NUMBERS[value], 1);
@@ -3768,7 +3792,8 @@ export function decodeLocationTech(bits: BitBuffer): $.LocationTech {
 export function encodeLocationTech(bits: BitBuffer, value: $.LocationTech): void {
     if (LocationTech_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LocationTech_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                LocationTech_NUMBERS[UperRuntime.known(value, "LocationTech")]);
     } else {
         bits.append(0, 1);
         bits.append(LocationTech_NUMBERS[value], 4);
@@ -3823,7 +3848,8 @@ export function decodeNodeAttributeXY(bits: BitBuffer): $.NodeAttributeXY {
 export function encodeNodeAttributeXY(bits: BitBuffer, value: $.NodeAttributeXY): void {
     if (NodeAttributeXY_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeXY_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NodeAttributeXY_NUMBERS[UperRuntime.known(value, "NodeAttributeXY")]);
     } else {
         bits.append(0, 1);
         bits.append(NodeAttributeXY_NUMBERS[value], 4);
@@ -3927,7 +3953,8 @@ export function decodePrioritizationResponseStatus(bits: BitBuffer): $.Prioritiz
 export function encodePrioritizationResponseStatus(bits: BitBuffer, value: $.PrioritizationResponseStatus): void {
     if (PrioritizationResponseStatus_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PrioritizationResponseStatus_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PrioritizationResponseStatus_NUMBERS[UperRuntime.known(value, "PrioritizationResponseStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(PrioritizationResponseStatus_NUMBERS[value], 3);
@@ -3998,7 +4025,8 @@ export function decodeResponseType(bits: BitBuffer): $.ResponseType {
 export function encodeResponseType(bits: BitBuffer, value: $.ResponseType): void {
     if (ResponseType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                ResponseType_NUMBERS[UperRuntime.known(value, "ResponseType")]);
     } else {
         bits.append(0, 1);
         bits.append(ResponseType_NUMBERS[value], 3);
@@ -4123,7 +4151,8 @@ export function decodeSegmentAttributeXY(bits: BitBuffer): $.SegmentAttributeXY 
 export function encodeSegmentAttributeXY(bits: BitBuffer, value: $.SegmentAttributeXY): void {
     if (SegmentAttributeXY_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeXY_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                SegmentAttributeXY_NUMBERS[UperRuntime.known(value, "SegmentAttributeXY")]);
     } else {
         bits.append(0, 1);
         bits.append(SegmentAttributeXY_NUMBERS[value], 6);
@@ -4194,7 +4223,8 @@ export function decodeSpeedLimitType(bits: BitBuffer): $.SpeedLimitType {
 export function encodeSpeedLimitType(bits: BitBuffer, value: $.SpeedLimitType): void {
     if (SpeedLimitType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, SpeedLimitType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                SpeedLimitType_NUMBERS[UperRuntime.known(value, "SpeedLimitType")]);
     } else {
         bits.append(0, 1);
         bits.append(SpeedLimitType_NUMBERS[value], 4);
@@ -4345,7 +4375,7 @@ export function decodeVehicleType(bits: BitBuffer): $.VehicleType {
 export function encodeVehicleType(bits: BitBuffer, value: $.VehicleType): void {
     if (VehicleType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleType_NUMBERS[UperRuntime.known(value, "VehicleType")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleType_NUMBERS[value], 4);
@@ -4440,7 +4470,7 @@ export function decodeWiperStatus(bits: BitBuffer): $.WiperStatus {
 export function encodeWiperStatus(bits: BitBuffer, value: $.WiperStatus): void {
     if (WiperStatus_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, WiperStatus_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, WiperStatus_NUMBERS[UperRuntime.known(value, "WiperStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(WiperStatus_NUMBERS[value], 3);

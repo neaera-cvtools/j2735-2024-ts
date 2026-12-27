@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type GravelType = "packedOiled" | "loose";
+export type GravelType = "packedOiled" | "loose" | "$unknown";
 export const GravelType = {
     packedOiled: "packedOiled",
     loose: "loose",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

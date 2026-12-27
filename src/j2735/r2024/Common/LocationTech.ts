@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type LocationTech =
-        "loc-tech-unknown" | "loc-tech-GNSS" | "loc-tech-DGPS" | "loc-tech-RTK" | "loc-tech-PPP" | "loc-tech-drGPS" | "loc-tech-drDGPS" | "loc-tech-dr" | "loc-tech-nav" | "loc-tech-fault";
+        "loc-tech-unknown" | "loc-tech-GNSS" | "loc-tech-DGPS" | "loc-tech-RTK" | "loc-tech-PPP" | "loc-tech-drGPS" | "loc-tech-drDGPS" | "loc-tech-dr" | "loc-tech-nav" | "loc-tech-fault" | "$unknown";
 export const LocationTech = {
     "loc-tech-unknown": "loc-tech-unknown",
     "loc-tech-GNSS": "loc-tech-GNSS",
@@ -33,4 +33,6 @@ export const LocationTech = {
     "loc-tech-dr": "loc-tech-dr",
     "loc-tech-nav": "loc-tech-nav",
     "loc-tech-fault": "loc-tech-fault",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

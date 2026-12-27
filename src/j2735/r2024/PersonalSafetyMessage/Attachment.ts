@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type Attachment =
-        "unavailable" | "stroller" | "bicycleTrailer" | "cart" | "wheelchair" | "otherWalkAssistAttachments" | "pet";
+        "unavailable" | "stroller" | "bicycleTrailer" | "cart" | "wheelchair" | "otherWalkAssistAttachments" | "pet" | "$unknown";
 export const Attachment = {
     unavailable: "unavailable",
     stroller: "stroller",
@@ -30,4 +30,6 @@ export const Attachment = {
     wheelchair: "wheelchair",
     otherWalkAssistAttachments: "otherWalkAssistAttachments",
     pet: "pet",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

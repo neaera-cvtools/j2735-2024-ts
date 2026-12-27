@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type ManeuverExecutionStatus = "started" | "inProgress" | "completed" | "terminated";
+export type ManeuverExecutionStatus = "started" | "inProgress" | "completed" | "terminated" | "$unknown";
 export const ManeuverExecutionStatus = {
     started: "started",
     inProgress: "inProgress",
     completed: "completed",
     terminated: "terminated",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

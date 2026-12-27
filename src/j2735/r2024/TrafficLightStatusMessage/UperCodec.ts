@@ -33,34 +33,35 @@ const BOUNDS_4 = new Bounds(0, 65535, false);
 const BOUNDS_5 = new Bounds(1, 255, false);
 const TrafficLightType_ROOT = ["reserved", "straight", "left-turn", "pedestrian", "bicycle", "right-turn", "bus",
         "u-turn"] as readonly $.TrafficLightType[];
-const TrafficLightType_ADDITIONS = [] as readonly $.TrafficLightType[];
+const TrafficLightType_ADDITIONS = ["$unknown"] as readonly $.TrafficLightType[];
 const ConsecutiveTrafficLight_ROOT = ["none", "first", "second"] as readonly $.ConsecutiveTrafficLight[];
-const ConsecutiveTrafficLight_ADDITIONS = [] as readonly $.ConsecutiveTrafficLight[];
+const ConsecutiveTrafficLight_ADDITIONS = ["$unknown"] as readonly $.ConsecutiveTrafficLight[];
 const TrafficLightIntervalType_ROOT = ["static", "variable"] as readonly $.TrafficLightIntervalType[];
-const TrafficLightIntervalType_ADDITIONS = [] as readonly $.TrafficLightIntervalType[];
+const TrafficLightIntervalType_ADDITIONS = ["$unknown"] as readonly $.TrafficLightIntervalType[];
 const PermissiveNonProtected_ROOT = ["none", "permissive"] as readonly $.PermissiveNonProtected[];
-const PermissiveNonProtected_ADDITIONS = [] as readonly $.PermissiveNonProtected[];
+const PermissiveNonProtected_ADDITIONS = ["$unknown"] as readonly $.PermissiveNonProtected[];
 const TrafficLightingStatus_ROOT = ["off", "red-on", "yellow-on", "green-on", "red-blinking", "yellow-blinking",
         "green-blinking"] as readonly $.TrafficLightingStatus[];
-const TrafficLightingStatus_ADDITIONS = [] as readonly $.TrafficLightingStatus[];
+const TrafficLightingStatus_ADDITIONS = ["$unknown"] as readonly $.TrafficLightingStatus[];
 const TrafficLightType_NUMBERS = { reserved: 0, straight: 1, "left-turn": 2, pedestrian: 3, bicycle: 4, "right-turn": 5,
         bus: 6, "u-turn": 7 } as Record<$.TrafficLightType, number>;
 const TrafficLightType_EXTENSIONS = { reserved: false, straight: false, "left-turn": false, pedestrian: false,
-        bicycle: false, "right-turn": false, bus: false, "u-turn": false } as Record<$.TrafficLightType, boolean>;
+        bicycle: false, "right-turn": false, bus: false, "u-turn": false, $unknown: true } as Record<$.TrafficLightType,
+        boolean>;
 const ConsecutiveTrafficLight_NUMBERS = { none: 0, first: 1, second: 2 } as Record<$.ConsecutiveTrafficLight, number>;
 const ConsecutiveTrafficLight_EXTENSIONS =
-        { none: false, first: false, second: false } as Record<$.ConsecutiveTrafficLight, boolean>;
+        { none: false, first: false, second: false, $unknown: true } as Record<$.ConsecutiveTrafficLight, boolean>;
 const TrafficLightIntervalType_NUMBERS = { static: 0, variable: 1 } as Record<$.TrafficLightIntervalType, number>;
-const TrafficLightIntervalType_EXTENSIONS = { static: false, variable: false } as Record<$.TrafficLightIntervalType,
-        boolean>;
+const TrafficLightIntervalType_EXTENSIONS =
+        { static: false, variable: false, $unknown: true } as Record<$.TrafficLightIntervalType, boolean>;
 const PermissiveNonProtected_NUMBERS = { none: 0, permissive: 1 } as Record<$.PermissiveNonProtected, number>;
-const PermissiveNonProtected_EXTENSIONS = { none: false, permissive: false } as Record<$.PermissiveNonProtected,
-        boolean>;
+const PermissiveNonProtected_EXTENSIONS =
+        { none: false, permissive: false, $unknown: true } as Record<$.PermissiveNonProtected, boolean>;
 const TrafficLightingStatus_NUMBERS = { off: 0, "red-on": 1, "yellow-on": 2, "green-on": 3, "red-blinking": 4,
         "yellow-blinking": 5, "green-blinking": 6 } as Record<$.TrafficLightingStatus, number>;
-const TrafficLightingStatus_EXTENSIONS = { off: false, "red-on": false, "yellow-on": false, "green-on": false,
-        "red-blinking": false, "yellow-blinking": false, "green-blinking": false } as Record<$.TrafficLightingStatus,
-        boolean>;
+const TrafficLightingStatus_EXTENSIONS =
+        { off: false, "red-on": false, "yellow-on": false, "green-on": false, "red-blinking": false,
+        "yellow-blinking": false, "green-blinking": false, $unknown: true } as Record<$.TrafficLightingStatus, boolean>;
 const BOUNDS_6 = new Bounds(0, 255, false);
 const BOUNDS_7 = new Bounds(0, 359, false);
 const BIG_BOUNDS = new BigBounds(null, null, false);
@@ -185,21 +186,24 @@ export function encodeTrafficLightStatus(bits: BitBuffer, value: $.TrafficLightS
     bits.append(0, 1);
     if (TrafficLightType_EXTENSIONS[trafficLightType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightType_NUMBERS[trafficLightType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TrafficLightType_NUMBERS[UperRuntime.known(trafficLightType, "TrafficLightType")]);
     } else {
         bits.append(0, 1);
         bits.append(TrafficLightType_NUMBERS[trafficLightType], 3);
     }
     if (ConsecutiveTrafficLight_EXTENSIONS[consecutiveTrafficLight]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ConsecutiveTrafficLight_NUMBERS[consecutiveTrafficLight]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                ConsecutiveTrafficLight_NUMBERS[UperRuntime.known(consecutiveTrafficLight, "ConsecutiveTrafficLight")]);
     } else {
         bits.append(0, 1);
         bits.append(ConsecutiveTrafficLight_NUMBERS[consecutiveTrafficLight], 2);
     }
     if (TrafficLightIntervalType_EXTENSIONS[trafficLightIntervalType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightIntervalType_NUMBERS[trafficLightIntervalType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightIntervalType_NUMBERS[
+                UperRuntime.known(trafficLightIntervalType, "TrafficLightIntervalType")]);
     } else {
         bits.append(0, 1);
         bits.append(TrafficLightIntervalType_NUMBERS[trafficLightIntervalType], 1);
@@ -208,14 +212,16 @@ export function encodeTrafficLightStatus(bits: BitBuffer, value: $.TrafficLightS
     bits.append((actuatedinterval ? 1 : 0), 1);
     if (PermissiveNonProtected_EXTENSIONS[permissiveNonProtected]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PermissiveNonProtected_NUMBERS[permissiveNonProtected]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PermissiveNonProtected_NUMBERS[UperRuntime.known(permissiveNonProtected, "PermissiveNonProtected")]);
     } else {
         bits.append(0, 1);
         bits.append(PermissiveNonProtected_NUMBERS[permissiveNonProtected], 1);
     }
     if (TrafficLightingStatus_EXTENSIONS[lightingStatus]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightingStatus_NUMBERS[lightingStatus]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TrafficLightingStatus_NUMBERS[UperRuntime.known(lightingStatus, "TrafficLightingStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(TrafficLightingStatus_NUMBERS[lightingStatus], 3);
@@ -243,7 +249,8 @@ export function decodeConsecutiveTrafficLight(bits: BitBuffer): $.ConsecutiveTra
 export function encodeConsecutiveTrafficLight(bits: BitBuffer, value: $.ConsecutiveTrafficLight): void {
     if (ConsecutiveTrafficLight_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ConsecutiveTrafficLight_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                ConsecutiveTrafficLight_NUMBERS[UperRuntime.known(value, "ConsecutiveTrafficLight")]);
     } else {
         bits.append(0, 1);
         bits.append(ConsecutiveTrafficLight_NUMBERS[value], 2);
@@ -267,7 +274,8 @@ export function decodePermissiveNonProtected(bits: BitBuffer): $.PermissiveNonPr
 export function encodePermissiveNonProtected(bits: BitBuffer, value: $.PermissiveNonProtected): void {
     if (PermissiveNonProtected_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PermissiveNonProtected_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PermissiveNonProtected_NUMBERS[UperRuntime.known(value, "PermissiveNonProtected")]);
     } else {
         bits.append(0, 1);
         bits.append(PermissiveNonProtected_NUMBERS[value], 1);
@@ -360,7 +368,8 @@ export function decodeTrafficLightIntervalType(bits: BitBuffer): $.TrafficLightI
 export function encodeTrafficLightIntervalType(bits: BitBuffer, value: $.TrafficLightIntervalType): void {
     if (TrafficLightIntervalType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightIntervalType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TrafficLightIntervalType_NUMBERS[UperRuntime.known(value, "TrafficLightIntervalType")]);
     } else {
         bits.append(0, 1);
         bits.append(TrafficLightIntervalType_NUMBERS[value], 1);
@@ -384,7 +393,8 @@ export function decodeTrafficLightingStatus(bits: BitBuffer): $.TrafficLightingS
 export function encodeTrafficLightingStatus(bits: BitBuffer, value: $.TrafficLightingStatus): void {
     if (TrafficLightingStatus_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightingStatus_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TrafficLightingStatus_NUMBERS[UperRuntime.known(value, "TrafficLightingStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(TrafficLightingStatus_NUMBERS[value], 3);
@@ -400,7 +410,8 @@ export function decodeTrafficLightType(bits: BitBuffer): $.TrafficLightType {
 export function encodeTrafficLightType(bits: BitBuffer, value: $.TrafficLightType): void {
     if (TrafficLightType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                TrafficLightType_NUMBERS[UperRuntime.known(value, "TrafficLightType")]);
     } else {
         bits.append(0, 1);
         bits.append(TrafficLightType_NUMBERS[value], 3);

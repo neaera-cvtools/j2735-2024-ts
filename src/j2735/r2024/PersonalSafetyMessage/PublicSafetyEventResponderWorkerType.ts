@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type PublicSafetyEventResponderWorkerType =
-        "unavailable" | "towOperater" | "fireAndEMSWorker" | "aDOTWorker" | "lawEnforcement" | "hazmatResponder" | "animalControlWorker" | "otherPersonnel";
+        "unavailable" | "towOperater" | "fireAndEMSWorker" | "aDOTWorker" | "lawEnforcement" | "hazmatResponder" | "animalControlWorker" | "otherPersonnel" | "$unknown";
 export const PublicSafetyEventResponderWorkerType = {
     unavailable: "unavailable",
     towOperater: "towOperater",
@@ -31,4 +31,6 @@ export const PublicSafetyEventResponderWorkerType = {
     hazmatResponder: "hazmatResponder",
     animalControlWorker: "animalControlWorker",
     otherPersonnel: "otherPersonnel",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type SnowType = "packed" | "loose";
+export type SnowType = "packed" | "loose" | "$unknown";
 export const SnowType = {
     packed: "packed",
     loose: "loose",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

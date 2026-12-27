@@ -20,7 +20,7 @@
  * the License.
  *============================================================================*/
 
-export type NMEARevision = "unknown" | "reserved" | "rev1" | "rev2" | "rev3" | "rev4" | "rev5";
+export type NMEARevision = "unknown" | "reserved" | "rev1" | "rev2" | "rev3" | "rev4" | "rev5" | "$unknown";
 export const NMEARevision = {
     unknown: "unknown",
     reserved: "reserved",
@@ -29,4 +29,6 @@ export const NMEARevision = {
     rev3: "rev3",
     rev4: "rev4",
     rev5: "rev5",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

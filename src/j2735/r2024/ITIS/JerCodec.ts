@@ -84,7 +84,8 @@ const GenericLocations_ITEMS = [{ name: "on-bridges", number: 7937, extension: f
         number: 7999, extension: false }, { name: "east", number: 8000, extension: false }, { name: "west",
         number: 8001, extension: false }, { name: "northeast", number: 8002, extension: false }, { name: "northwest",
         number: 8003, extension: false }, { name: "southeast", number: 8004, extension: false }, { name: "southwest",
-        number: 8005, extension: false }] as readonly EnumItem[];
+        number: 8005, extension: false }, { name: "$unknown", number: -2147483648,
+        extension: true }] as readonly EnumItem[];
 const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", number: 9985,
         extension: false }, { name: "heavy-ground-equipment", number: 9986, extension: false }, { name: "aircraft",
         number: 9988, extension: false }, { name: "marine-equipment", number: 9989,
@@ -137,7 +138,8 @@ const IncidentResponseEquipment_ITEMS = [{ name: "ground-fire-suppression", numb
         number: 10108, extension: false }, { name: "supervisor-vehicle", number: 10109,
         extension: false }, { name: "snow-blower", number: 10110, extension: false }, { name: "rotary-snow-blower",
         number: 10111, extension: false }, { name: "road-grader", number: 10112,
-        extension: false }, { name: "steam-truck", number: 10113, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "steam-truck", number: 10113, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const ResponderGroupAffected_ITEMS =
         [{ name: "emergency-vehicle-units", number: 9729, extension: false }, { name: "federal-law-enforcement-units",
         number: 9730, extension: false }, { name: "state-police-units", number: 9731,
@@ -150,7 +152,7 @@ const ResponderGroupAffected_ITEMS =
         extension: false }, { name: "freeway-service-patrols", number: 9740,
         extension: false }, { name: "transportation-response-units", number: 9741,
         extension: false }, { name: "private-contractor-response-units", number: 9742,
-        extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extension: false }, { name: "bicycles",
         number: 9218, extension: false }, { name: "motorcycles", number: 9219, extension: false }, { name: "cars",
         number: 9220, extension: false }, { name: "light-vehicles", number: 9221,
@@ -177,14 +179,15 @@ const VehicleGroupAffected_ITEMS = [{ name: "all-vehicles", number: 9217, extens
         extension: false }, { name: "gas-powered-vehicles", number: 9247,
         extension: false }, { name: "diesel-powered-vehicles", number: 9248, extension: false }, { name: "lPG-vehicles",
         number: 9249, extension: false }, { name: "military-convoys", number: 9250,
-        extension: false }, { name: "military-vehicles", number: 9251, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "military-vehicles", number: 9251, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeGenericLocations(json: JsonValue): $.GenericLocations {
     return JerRuntime.enumerated<$.GenericLocations>(json, GenericLocations_ITEMS, "GenericLocations");
 }
 
 export function encodeGenericLocations(value: $.GenericLocations): JsonValue {
-    return value;
+    return JerRuntime.known(value, "GenericLocations");
 }
 
 export function decodeIncidentResponseEquipment(json: JsonValue): $.IncidentResponseEquipment {
@@ -193,7 +196,7 @@ export function decodeIncidentResponseEquipment(json: JsonValue): $.IncidentResp
 }
 
 export function encodeIncidentResponseEquipment(value: $.IncidentResponseEquipment): JsonValue {
-    return value;
+    return JerRuntime.known(value, "IncidentResponseEquipment");
 }
 
 export function decodeITIStext(json: JsonValue): $.ITIStext {
@@ -210,7 +213,7 @@ export function decodeResponderGroupAffected(json: JsonValue): $.ResponderGroupA
 }
 
 export function encodeResponderGroupAffected(value: $.ResponderGroupAffected): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ResponderGroupAffected");
 }
 
 export function decodeVehicleGroupAffected(json: JsonValue): $.VehicleGroupAffected {
@@ -218,7 +221,7 @@ export function decodeVehicleGroupAffected(json: JsonValue): $.VehicleGroupAffec
 }
 
 export function encodeVehicleGroupAffected(value: $.VehicleGroupAffected): JsonValue {
-    return value;
+    return JerRuntime.known(value, "VehicleGroupAffected");
 }
 
 export function decodeITIScodesAndText(json: JsonValue): $.ITIScodesAndText {

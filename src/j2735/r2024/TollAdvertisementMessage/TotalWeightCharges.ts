@@ -28,8 +28,10 @@ export interface TotalWeightCharges {
     readonly weightCharge: $EfcDataDictionary.PaymentFee;
 }
 
-export type TotalWeightCharges_EnumeratedWeightLimitUnits = "pounds" | "kilograms";
+export type TotalWeightCharges_EnumeratedWeightLimitUnits = "pounds" | "kilograms" | "$unknown";
 export const TotalWeightCharges_EnumeratedWeightLimitUnits = {
     pounds: "pounds",
     kilograms: "kilograms",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

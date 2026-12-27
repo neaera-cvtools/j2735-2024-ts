@@ -35,20 +35,20 @@ const AltitudeConfidence_NUMBERS =
         "alt-100-00": 12, "alt-200-00": 13, outOfRange: 14, unavailable: 15 } as Record<$.AltitudeConfidence, number>;
 const BOUNDS = new Bounds(-100000, 800001, false);
 const EmissionType_ROOT = ["typeA", "typeB", "typeC", "typeD", "typeE"] as readonly $.EmissionType[];
-const EmissionType_ADDITIONS = [] as readonly $.EmissionType[];
+const EmissionType_ADDITIONS = ["$unknown"] as readonly $.EmissionType[];
 const EmissionType_NUMBERS = { typeA: 0, typeB: 1, typeC: 2, typeD: 3, typeE: 4 } as Record<$.EmissionType, number>;
-const EmissionType_EXTENSIONS =
-        { typeA: false, typeB: false, typeC: false, typeD: false, typeE: false } as Record<$.EmissionType, boolean>;
+const EmissionType_EXTENSIONS = { typeA: false, typeB: false, typeC: false, typeD: false, typeE: false,
+        $unknown: true } as Record<$.EmissionType, boolean>;
 const PrioritizationResponseStatus_ROOT = ["unknown", "requested", "processing", "watchOtherTraffic", "granted",
         "rejected", "maxPresence", "reserviceLocked"] as readonly $Common.PrioritizationResponseStatus[];
-const PrioritizationResponseStatus_ADDITIONS = [] as readonly $Common.PrioritizationResponseStatus[];
+const PrioritizationResponseStatus_ADDITIONS = ["$unknown"] as readonly $Common.PrioritizationResponseStatus[];
 const BOUNDS_2 = new Bounds(0, 4294967295, false);
 const PrioritizationResponseStatus_NUMBERS = { unknown: 0, requested: 1, processing: 2, watchOtherTraffic: 3,
         granted: 4, rejected: 5, maxPresence: 6, reserviceLocked: 7 } as Record<$Common.PrioritizationResponseStatus,
         number>;
 const PrioritizationResponseStatus_EXTENSIONS = { unknown: false, requested: false, processing: false,
-        watchOtherTraffic: false, granted: false, rejected: false, maxPresence: false,
-        reserviceLocked: false } as Record<$Common.PrioritizationResponseStatus, boolean>;
+        watchOtherTraffic: false, granted: false, rejected: false, maxPresence: false, reserviceLocked: false,
+        $unknown: true } as Record<$Common.PrioritizationResponseStatus, boolean>;
 const BOUNDS_3 = new Bounds(0, 255, false);
 const BOUNDS_4 = new Bounds(1, 10, false);
 const BOUNDS_5 = new Bounds(1, 20, false);
@@ -78,7 +78,8 @@ export function decodeEmissionType(bits: BitBuffer): $.EmissionType {
 export function encodeEmissionType(bits: BitBuffer, value: $.EmissionType): void {
     if (EmissionType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, EmissionType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                EmissionType_NUMBERS[UperRuntime.known(value, "EmissionType")]);
     } else {
         bits.append(0, 1);
         bits.append(EmissionType_NUMBERS[value], 3);
@@ -119,7 +120,8 @@ export function encodePrioritizationResponse(bits: BitBuffer, value: $.Prioritiz
     UperRuntime.appendInteger(bits, stationID, BOUNDS_2, "StationID");
     if (PrioritizationResponseStatus_EXTENSIONS[priorState]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PrioritizationResponseStatus_NUMBERS[priorState]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PrioritizationResponseStatus_NUMBERS[UperRuntime.known(priorState, "PrioritizationResponseStatus")]);
     } else {
         bits.append(0, 1);
         bits.append(PrioritizationResponseStatus_NUMBERS[priorState], 3);
@@ -248,7 +250,8 @@ export function encodeRestrictionUserTypeAddGrpC(bits: BitBuffer, value: $.Restr
     if (emissionPresent) {
         if (EmissionType_EXTENSIONS[emission]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, EmissionType_NUMBERS[emission]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    EmissionType_NUMBERS[UperRuntime.known(emission, "EmissionType")]);
         } else {
             bits.append(0, 1);
             bits.append(EmissionType_NUMBERS[emission], 3);

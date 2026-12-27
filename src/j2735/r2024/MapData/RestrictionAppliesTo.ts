@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type RestrictionAppliesTo =
-        "none" | "equippedTransit" | "equippedTaxis" | "equippedOther" | "emissionCompliant" | "equippedBicycle" | "weightCompliant" | "heightCompliant" | "pedestrians" | "slowMovingPersons" | "wheelchairUsers" | "visualDisabilities" | "audioDisabilities" | "otherUnknownDisabilities";
+        "none" | "equippedTransit" | "equippedTaxis" | "equippedOther" | "emissionCompliant" | "equippedBicycle" | "weightCompliant" | "heightCompliant" | "pedestrians" | "slowMovingPersons" | "wheelchairUsers" | "visualDisabilities" | "audioDisabilities" | "otherUnknownDisabilities" | "$unknown";
 export const RestrictionAppliesTo = {
     none: "none",
     equippedTransit: "equippedTransit",
@@ -37,4 +37,6 @@ export const RestrictionAppliesTo = {
     visualDisabilities: "visualDisabilities",
     audioDisabilities: "audioDisabilities",
     otherUnknownDisabilities: "otherUnknownDisabilities",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

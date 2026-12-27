@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type SpeedLimitType =
-        "unknown" | "maxSpeedInSchoolZone" | "maxSpeedInSchoolZoneWhenChildrenArePresent" | "maxSpeedInConstructionZone" | "vehicleMinSpeed" | "vehicleMaxSpeed" | "vehicleNightMaxSpeed" | "truckMinSpeed" | "truckMaxSpeed" | "truckNightMaxSpeed" | "vehiclesWithTrailersMinSpeed" | "vehiclesWithTrailersMaxSpeed" | "vehiclesWithTrailersNightMaxSpeed";
+        "unknown" | "maxSpeedInSchoolZone" | "maxSpeedInSchoolZoneWhenChildrenArePresent" | "maxSpeedInConstructionZone" | "vehicleMinSpeed" | "vehicleMaxSpeed" | "vehicleNightMaxSpeed" | "truckMinSpeed" | "truckMaxSpeed" | "truckNightMaxSpeed" | "vehiclesWithTrailersMinSpeed" | "vehiclesWithTrailersMaxSpeed" | "vehiclesWithTrailersNightMaxSpeed" | "$unknown";
 export const SpeedLimitType = {
     unknown: "unknown",
     maxSpeedInSchoolZone: "maxSpeedInSchoolZone",
@@ -36,4 +36,6 @@ export const SpeedLimitType = {
     vehiclesWithTrailersMinSpeed: "vehiclesWithTrailersMinSpeed",
     vehiclesWithTrailersMaxSpeed: "vehiclesWithTrailersMaxSpeed",
     vehiclesWithTrailersNightMaxSpeed: "vehiclesWithTrailersNightMaxSpeed",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

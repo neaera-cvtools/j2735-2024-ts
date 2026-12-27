@@ -30,20 +30,21 @@ import * as $Common_JerCodec from "../Common/JerCodec.ts";
 import * as $EfcDataDictionary_JerCodec from "../EfcDataDictionary/JerCodec.ts";
 import * as $MapData_JerCodec from "../MapData/JerCodec.ts";
 
-const VehicleTypes_ITEMS =
-        [{ name: "motorcycles", number: 1, extension: false }, { name: "passengerCars", number: 2, extension: false },
-        { name: "fourTireSingleUnit", number: 3, extension: false }, { name: "buses", number: 4, extension: false },
-        { name: "twoAxleSixTireSingleUnit", number: 5, extension: false },
-        { name: "threeAxleSingleUnit", number: 6, extension: false },
-        { name: "fourOrMoreAxleSingleUnit", number: 7, extension: false },
-        { name: "fourOrLessAxleSingleTrailer", number: 8, extension: false },
-        { name: "fiveAxleTractorSemitrailer", number: 9, extension: false },
-        { name: "sixOrMoreAxleSingleTrailer", number: 10, extension: false },
-        { name: "fiveOrLessAxleMultiTrailer", number: 11, extension: false },
-        { name: "sixAxleMultiTrailer", number: 12, extension: false },
-        { name: "sevenOrMoreAxleMultiTrailer", number: 13, extension: false }] as readonly EnumItem[];
-const TotalWeightCharges_EnumeratedWeightLimitUnits_ITEMS = [{ name: "pounds", number: 0, extension: false },
-        { name: "kilograms", number: 1, extension: false }] as readonly EnumItem[];
+const VehicleTypes_ITEMS = [{ name: "motorcycles", number: 1, extension: false }, { name: "passengerCars", number: 2,
+        extension: false }, { name: "fourTireSingleUnit", number: 3, extension: false }, { name: "buses", number: 4,
+        extension: false }, { name: "twoAxleSixTireSingleUnit", number: 5,
+        extension: false }, { name: "threeAxleSingleUnit", number: 6,
+        extension: false }, { name: "fourOrMoreAxleSingleUnit", number: 7,
+        extension: false }, { name: "fourOrLessAxleSingleTrailer", number: 8,
+        extension: false }, { name: "fiveAxleTractorSemitrailer", number: 9,
+        extension: false }, { name: "sixOrMoreAxleSingleTrailer", number: 10,
+        extension: false }, { name: "fiveOrLessAxleMultiTrailer", number: 11,
+        extension: false }, { name: "sixAxleMultiTrailer", number: 12,
+        extension: false }, { name: "sevenOrMoreAxleMultiTrailer", number: 13, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
+const TotalWeightCharges_EnumeratedWeightLimitUnits_ITEMS =
+        [{ name: "pounds", number: 0, extension: false }, { name: "kilograms", number: 1, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeTollAdvertisementMessage(json: JsonValue): $.TollAdvertisementMessage {
     const members = JerRuntime.obj(json, "TollAdvertisementMessage");
@@ -484,7 +485,7 @@ export function encodeVehTypeCharges(value: $.VehTypeCharges): JsonValue {
     const specialCharges = value.specialCharges;
     const specialChargesPresent = specialCharges !== undefined;
     const members: JsonObject = new Map();
-    members.set("vehType", vehType);
+    members.set("vehType", JerRuntime.known(vehType, "VehicleTypes"));
     members.set("charges", $EfcDataDictionary_JerCodec.encodePaymentFee(charges));
     if (specialChargesPresent) {
         members.set("specialCharges", encodeSpecialCharges(specialCharges));
@@ -497,7 +498,7 @@ export function decodeVehicleTypes(json: JsonValue): $.VehicleTypes {
 }
 
 export function encodeVehicleTypes(value: $.VehicleTypes): JsonValue {
-    return value;
+    return JerRuntime.known(value, "VehicleTypes");
 }
 
 export function decodeSpecialCharges(json: JsonValue): $.SpecialCharges {
@@ -823,7 +824,8 @@ export function encodeTotalWeightCharges(value: $.TotalWeightCharges): JsonValue
     const weightCharge = value.weightCharge;
     const members: JsonObject = new Map();
     members.set("weightLimit", JerRuntime.number(weightLimit));
-    members.set("weightLimitUnits", weightLimitUnits);
+    members.set("weightLimitUnits",
+            JerRuntime.known(weightLimitUnits, "TotalWeightCharges.EnumeratedWeightLimitUnits"));
     members.set("weightCharge", $EfcDataDictionary_JerCodec.encodePaymentFee(weightCharge));
     return members;
 }
@@ -836,7 +838,7 @@ export function decodeTotalWeightCharges_EnumeratedWeightLimitUnits(
 
 export function encodeTotalWeightCharges_EnumeratedWeightLimitUnits(
         value: $.TotalWeightCharges_EnumeratedWeightLimitUnits): JsonValue {
-    return value;
+    return JerRuntime.known(value, "TotalWeightCharges.EnumeratedWeightLimitUnits");
 }
 
 export function decodePerAxleWeightCharges(json: JsonValue): $.PerAxleWeightCharges {
@@ -864,7 +866,8 @@ export function encodePerAxleWeightCharges(value: $.PerAxleWeightCharges): JsonV
     const members: JsonObject = new Map();
     members.set("totalWeightLimit", JerRuntime.number(totalWeightLimit));
     members.set("maxLadenWeightOnAxle", JerRuntime.number(maxLadenWeightOnAxle));
-    members.set("weightLimitUnits", weightLimitUnits);
+    members.set("weightLimitUnits",
+            JerRuntime.known(weightLimitUnits, "PerAxleWeightCharges.EnumeratedWeightLimitUnits"));
     members.set("axleWeightCharge", $EfcDataDictionary_JerCodec.encodePaymentFee(axleWeightCharge));
     return members;
 }
@@ -877,7 +880,7 @@ export function decodePerAxleWeightCharges_EnumeratedWeightLimitUnits(
 
 export function encodePerAxleWeightCharges_EnumeratedWeightLimitUnits(
         value: $.PerAxleWeightCharges_EnumeratedWeightLimitUnits): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PerAxleWeightCharges.EnumeratedWeightLimitUnits");
 }
 
 export function decodeAxlesChargesTable(json: JsonValue): $.AxlesChargesTable {

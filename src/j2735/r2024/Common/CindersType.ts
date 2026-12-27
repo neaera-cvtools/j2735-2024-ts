@@ -20,7 +20,9 @@
  * the License.
  *============================================================================*/
 
-export type CindersType = "packed";
+export type CindersType = "packed" | "$unknown";
 export const CindersType = {
     packed: "packed",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -20,9 +20,11 @@
  * the License.
  *============================================================================*/
 
-export type TRRType = "tRRType1" | "tRRType2" | "tRRType3";
+export type TRRType = "tRRType1" | "tRRType2" | "tRRType3" | "$unknown";
 export const TRRType = {
     tRRType1: "tRRType1",
     tRRType2: "tRRType2",
     tRRType3: "tRRType3",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

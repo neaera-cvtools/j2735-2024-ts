@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type NTCIPEssPaveTreatProductType =
-        "other" | "sand" | "dirt" | "gravel" | "cinders" | "water" | "enhancedSalts" | "naCl" | "caCl" | "mgCl" | "cMA" | "kAC" | "naFormate" | "naA";
+        "other" | "sand" | "dirt" | "gravel" | "cinders" | "water" | "enhancedSalts" | "naCl" | "caCl" | "mgCl" | "cMA" | "kAC" | "naFormate" | "naA" | "$unknown";
 export const NTCIPEssPaveTreatProductType = {
     other: "other",
     sand: "sand",
@@ -37,4 +37,6 @@ export const NTCIPEssPaveTreatProductType = {
     kAC: "kAC",
     naFormate: "naFormate",
     naA: "naA",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

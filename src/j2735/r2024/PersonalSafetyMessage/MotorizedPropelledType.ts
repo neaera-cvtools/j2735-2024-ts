@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type MotorizedPropelledType =
-        "unavailable" | "otherTypes" | "wheelChair" | "bicycle" | "scooter" | "selfBalancingDevice";
+        "unavailable" | "otherTypes" | "wheelChair" | "bicycle" | "scooter" | "selfBalancingDevice" | "$unknown";
 export const MotorizedPropelledType = {
     unavailable: "unavailable",
     otherTypes: "otherTypes",
@@ -29,4 +29,6 @@ export const MotorizedPropelledType = {
     bicycle: "bicycle",
     scooter: "scooter",
     selfBalancingDevice: "selfBalancingDevice",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -29,8 +29,10 @@ export interface VehicleAxlesAndWeightInfo {
 
 export type VehicleAxlesAndWeightInfo_SequenceOfVehWeightPerAxle = readonly number[];
 
-export type VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits = "pounds" | "kilograms";
+export type VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits = "pounds" | "kilograms" | "$unknown";
 export const VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits = {
     pounds: "pounds",
     kilograms: "kilograms",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

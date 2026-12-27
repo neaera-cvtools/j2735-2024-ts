@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type AnimalPropelledType = "unavailable" | "otherTypes" | "animalMounted" | "animalDrawnCarriage";
+export type AnimalPropelledType = "unavailable" | "otherTypes" | "animalMounted" | "animalDrawnCarriage" | "$unknown";
 export const AnimalPropelledType = {
     unavailable: "unavailable",
     otherTypes: "otherTypes",
     animalMounted: "animalMounted",
     animalDrawnCarriage: "animalDrawnCarriage",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

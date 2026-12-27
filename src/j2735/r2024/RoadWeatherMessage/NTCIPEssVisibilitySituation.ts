@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type NTCIPEssVisibilitySituation =
-        "other" | "unknown" | "clear" | "fogNotPatchy" | "patchyFog" | "blowingSnow" | "smoke" | "seaSpray" | "vehicleSpray" | "blowingDustOrSand" | "sunGlare" | "swarmsOfInsects";
+        "other" | "unknown" | "clear" | "fogNotPatchy" | "patchyFog" | "blowingSnow" | "smoke" | "seaSpray" | "vehicleSpray" | "blowingDustOrSand" | "sunGlare" | "swarmsOfInsects" | "$unknown";
 export const NTCIPEssVisibilitySituation = {
     other: "other",
     unknown: "unknown",
@@ -35,4 +35,6 @@ export const NTCIPEssVisibilitySituation = {
     blowingDustOrSand: "blowingDustOrSand",
     sunGlare: "sunGlare",
     swarmsOfInsects: "swarmsOfInsects",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

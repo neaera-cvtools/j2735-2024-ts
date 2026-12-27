@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type ResponseType =
-        "notInUseOrNotEquipped" | "emergency" | "nonEmergency" | "pursuit" | "stationary" | "slowMoving" | "stopAndGoMovement";
+        "notInUseOrNotEquipped" | "emergency" | "nonEmergency" | "pursuit" | "stationary" | "slowMoving" | "stopAndGoMovement" | "$unknown";
 export const ResponseType = {
     notInUseOrNotEquipped: "notInUseOrNotEquipped",
     emergency: "emergency",
@@ -30,4 +30,6 @@ export const ResponseType = {
     stationary: "stationary",
     slowMoving: "slowMoving",
     stopAndGoMovement: "stopAndGoMovement",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

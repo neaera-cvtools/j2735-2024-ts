@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type LongitudinalControlState =
-        "unavailable" | "manual" | "cc" | "acc" | "caccOne" | "caccMultiple" | "sensorAuto" | "fusedAuto" | "manualOver";
+        "unavailable" | "manual" | "cc" | "acc" | "caccOne" | "caccMultiple" | "sensorAuto" | "fusedAuto" | "manualOver" | "$unknown";
 export const LongitudinalControlState = {
     unavailable: "unavailable",
     manual: "manual",
@@ -32,4 +32,6 @@ export const LongitudinalControlState = {
     sensorAuto: "sensorAuto",
     fusedAuto: "fusedAuto",
     manualOver: "manualOver",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

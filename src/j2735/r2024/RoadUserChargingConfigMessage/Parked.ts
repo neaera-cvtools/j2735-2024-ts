@@ -20,9 +20,11 @@
  * the License.
  *============================================================================*/
 
-export type Parked = "perMin" | "perHour" | "perDay";
+export type Parked = "perMin" | "perHour" | "perDay" | "$unknown";
 export const Parked = {
     perMin: "perMin",
     perHour: "perHour",
     perDay: "perDay",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

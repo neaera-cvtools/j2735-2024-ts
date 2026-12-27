@@ -26,24 +26,24 @@ import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 
-const BasicVehicleRole_ITEMS =
-        [{ name: "basicVehicle", number: 0, extension: false }, { name: "publicTransport", number: 1,
-        extension: false }, { name: "specialTransport", number: 2, extension: false }, { name: "dangerousGoods",
-        number: 3, extension: false }, { name: "roadWork", number: 4, extension: false }, { name: "roadRescue",
-        number: 5, extension: false }, { name: "emergency", number: 6, extension: false }, { name: "safetyCar",
-        number: 7, extension: false }, { name: "none-unknown", number: 8, extension: false }, { name: "truck",
-        number: 9, extension: false }, { name: "motorcycle", number: 10, extension: false }, { name: "roadSideSource",
-        number: 11, extension: false }, { name: "police", number: 12, extension: false }, { name: "fire", number: 13,
-        extension: false }, { name: "ambulance", number: 14, extension: false }, { name: "dot", number: 15,
-        extension: false }, { name: "transit", number: 16, extension: false }, { name: "slowMoving", number: 17,
-        extension: false }, { name: "stopNgo", number: 18, extension: false }, { name: "cyclist", number: 19,
-        extension: false }, { name: "pedestrian", number: 20, extension: false }, { name: "nonMotorized", number: 21,
-        extension: false }, { name: "military", number: 22, extension: false }] as readonly EnumItem[];
-const PrioritizationResponseStatus_ITEMS = [{ name: "unknown", number: 0, extension: false },
-        { name: "requested", number: 1, extension: false }, { name: "processing", number: 2, extension: false },
-        { name: "watchOtherTraffic", number: 3, extension: false }, { name: "granted", number: 4, extension: false },
-        { name: "rejected", number: 5, extension: false }, { name: "maxPresence", number: 6, extension: false },
-        { name: "reserviceLocked", number: 7, extension: false }] as readonly EnumItem[];
+const BasicVehicleRole_ITEMS = [{ name: "basicVehicle", number: 0, extension: false }, { name: "publicTransport",
+        number: 1, extension: false }, { name: "specialTransport", number: 2,
+        extension: false }, { name: "dangerousGoods", number: 3, extension: false }, { name: "roadWork", number: 4,
+        extension: false }, { name: "roadRescue", number: 5, extension: false }, { name: "emergency", number: 6,
+        extension: false }, { name: "safetyCar", number: 7, extension: false }, { name: "none-unknown", number: 8,
+        extension: false }, { name: "truck", number: 9, extension: false }, { name: "motorcycle", number: 10,
+        extension: false }, { name: "roadSideSource", number: 11, extension: false }, { name: "police", number: 12,
+        extension: false }, { name: "fire", number: 13, extension: false }, { name: "ambulance", number: 14,
+        extension: false }, { name: "dot", number: 15, extension: false }, { name: "transit", number: 16,
+        extension: false }, { name: "slowMoving", number: 17, extension: false }, { name: "stopNgo", number: 18,
+        extension: false }, { name: "cyclist", number: 19, extension: false }, { name: "pedestrian", number: 20,
+        extension: false }, { name: "nonMotorized", number: 21, extension: false }, { name: "military", number: 22,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const PrioritizationResponseStatus_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "requested",
+        number: 1, extension: false }, { name: "processing", number: 2, extension: false }, { name: "watchOtherTraffic",
+        number: 3, extension: false }, { name: "granted", number: 4, extension: false }, { name: "rejected", number: 5,
+        extension: false }, { name: "maxPresence", number: 6, extension: false }, { name: "reserviceLocked", number: 7,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeSignalStatusMessage(json: JsonValue): $.SignalStatusMessage {
     const members = JerRuntime.obj(json, "SignalStatusMessage");
@@ -146,7 +146,7 @@ export function encodeSignalRequesterInfo(value: $.SignalRequesterInfo): JsonVal
     members.set("request", JerRuntime.number(request));
     members.set("sequenceNumber", JerRuntime.number(sequenceNumber));
     if (rolePresent) {
-        members.set("role", role);
+        members.set("role", JerRuntime.known(role, "BasicVehicleRole"));
     }
     if (typeDataPresent) {
         members.set("typeData", $Common_JerCodec.encodeRequestorType(typeData));
@@ -259,7 +259,7 @@ export function encodeSignalStatusPackage(value: $.SignalStatusPackage): JsonVal
     if (durationPresent) {
         members.set("duration", JerRuntime.number(duration));
     }
-    members.set("status", status);
+    members.set("status", JerRuntime.known(status, "PrioritizationResponseStatus"));
     if (regionalPresent) {
         members.set("regional", encodeSignalStatusPackage_SequenceOfRegional(regional));
     }

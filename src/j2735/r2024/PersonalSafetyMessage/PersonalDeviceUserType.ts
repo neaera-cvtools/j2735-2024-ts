@@ -21,11 +21,13 @@
  *============================================================================*/
 
 export type PersonalDeviceUserType =
-        "unavailable" | "aPEDESTRIAN" | "aPEDALCYCLIST" | "aPUBLICSAFETYWORKER" | "anANIMAL";
+        "unavailable" | "aPEDESTRIAN" | "aPEDALCYCLIST" | "aPUBLICSAFETYWORKER" | "anANIMAL" | "$unknown";
 export const PersonalDeviceUserType = {
     unavailable: "unavailable",
     aPEDESTRIAN: "aPEDESTRIAN",
     aPEDALCYCLIST: "aPEDALCYCLIST",
     aPUBLICSAFETYWORKER: "aPUBLICSAFETYWORKER",
     anANIMAL: "anANIMAL",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

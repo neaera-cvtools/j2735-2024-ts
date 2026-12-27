@@ -20,9 +20,11 @@
  * the License.
  *============================================================================*/
 
-export type ConsecutiveTrafficLight = "none" | "first" | "second";
+export type ConsecutiveTrafficLight = "none" | "first" | "second" | "$unknown";
 export const ConsecutiveTrafficLight = {
     none: "none",
     first: "first",
     second: "second",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

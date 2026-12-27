@@ -31,14 +31,14 @@ const BOUNDS_3 = new Bounds(4, 4, false);
 const BOUNDS_4 = new Bounds(1, 4, false);
 const RequestedItem_ROOT = ["reserved", "itemA", "itemB", "itemC", "itemD", "itemE", "itemF", "itemG", "itemI", "itemJ",
         "itemK", "itemL", "itemM", "itemN", "itemO", "itemP", "itemQ"] as readonly $.RequestedItem[];
-const RequestedItem_ADDITIONS = [] as readonly $.RequestedItem[];
+const RequestedItem_ADDITIONS = ["$unknown"] as readonly $.RequestedItem[];
 const BOUNDS_5 = new Bounds(1, 32, false);
 const RequestedItem_NUMBERS = { reserved: 0, itemA: 1, itemB: 2, itemC: 3, itemD: 4, itemE: 5, itemF: 6, itemG: 7,
         itemI: 8, itemJ: 9, itemK: 10, itemL: 11, itemM: 12, itemN: 13, itemO: 14, itemP: 15,
         itemQ: 16 } as Record<$.RequestedItem, number>;
 const RequestedItem_EXTENSIONS = { reserved: false, itemA: false, itemB: false, itemC: false, itemD: false,
         itemE: false, itemF: false, itemG: false, itemI: false, itemJ: false, itemK: false, itemL: false, itemM: false,
-        itemN: false, itemO: false, itemP: false, itemQ: false } as Record<$.RequestedItem, boolean>;
+        itemN: false, itemO: false, itemP: false, itemQ: false, $unknown: true } as Record<$.RequestedItem, boolean>;
 const BOUNDS_6 = new Bounds(0, 255, false);
 
 export function decodeCommonSafetyRequest(bits: BitBuffer): $.CommonSafetyRequest {
@@ -131,7 +131,8 @@ export function encodeRequestedItemList(bits: BitBuffer, value: $.RequestedItemL
     for (const item of value) {
         if (RequestedItem_EXTENSIONS[item]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, RequestedItem_NUMBERS[item]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RequestedItem_NUMBERS[UperRuntime.known(item, "RequestedItem")]);
         } else {
             bits.append(0, 1);
             bits.append(RequestedItem_NUMBERS[item], 5);
@@ -147,7 +148,8 @@ export function decodeRequestedItem(bits: BitBuffer): $.RequestedItem {
 export function encodeRequestedItem(bits: BitBuffer, value: $.RequestedItem): void {
     if (RequestedItem_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RequestedItem_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                RequestedItem_NUMBERS[UperRuntime.known(value, "RequestedItem")]);
     } else {
         bits.append(0, 1);
         bits.append(RequestedItem_NUMBERS[value], 5);

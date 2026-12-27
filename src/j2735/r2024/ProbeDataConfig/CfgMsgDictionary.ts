@@ -20,9 +20,11 @@
  * the License.
  *============================================================================*/
 
-export type CfgMsgDictionary = "sae" | "etsi" | "iso";
+export type CfgMsgDictionary = "sae" | "etsi" | "iso" | "$unknown";
 export const CfgMsgDictionary = {
     sae: "sae",
     etsi: "etsi",
     iso: "iso",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

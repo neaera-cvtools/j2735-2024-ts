@@ -20,11 +20,13 @@
  * the License.
  *============================================================================*/
 
-export type EmissionType = "typeA" | "typeB" | "typeC" | "typeD" | "typeE";
+export type EmissionType = "typeA" | "typeB" | "typeC" | "typeD" | "typeE" | "$unknown";
 export const EmissionType = {
     typeA: "typeA",
     typeB: "typeB",
     typeC: "typeC",
     typeD: "typeD",
     typeE: "typeE",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

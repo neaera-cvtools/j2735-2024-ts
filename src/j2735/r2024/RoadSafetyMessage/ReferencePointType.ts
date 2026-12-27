@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type ReferencePointType = "startOfEvent" | "arbitrary";
+export type ReferencePointType = "startOfEvent" | "arbitrary" | "$unknown";
 export const ReferencePointType = {
     startOfEvent: "startOfEvent",
     arbitrary: "arbitrary",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

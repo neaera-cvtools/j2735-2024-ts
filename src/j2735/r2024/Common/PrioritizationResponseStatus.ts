@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type PrioritizationResponseStatus =
-        "unknown" | "requested" | "processing" | "watchOtherTraffic" | "granted" | "rejected" | "maxPresence" | "reserviceLocked";
+        "unknown" | "requested" | "processing" | "watchOtherTraffic" | "granted" | "rejected" | "maxPresence" | "reserviceLocked" | "$unknown";
 export const PrioritizationResponseStatus = {
     unknown: "unknown",
     requested: "requested",
@@ -31,4 +31,6 @@ export const PrioritizationResponseStatus = {
     rejected: "rejected",
     maxPresence: "maxPresence",
     reserviceLocked: "reserviceLocked",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

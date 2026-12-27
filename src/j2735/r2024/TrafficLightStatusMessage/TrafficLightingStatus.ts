@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type TrafficLightingStatus =
-        "off" | "red-on" | "yellow-on" | "green-on" | "red-blinking" | "yellow-blinking" | "green-blinking";
+        "off" | "red-on" | "yellow-on" | "green-on" | "red-blinking" | "yellow-blinking" | "green-blinking" | "$unknown";
 export const TrafficLightingStatus = {
     off: "off",
     "red-on": "red-on",
@@ -30,4 +30,6 @@ export const TrafficLightingStatus = {
     "red-blinking": "red-blinking",
     "yellow-blinking": "yellow-blinking",
     "green-blinking": "green-blinking",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

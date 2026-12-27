@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type HumanPropelledType =
-        "unavailable" | "otherTypes" | "onFoot" | "skateboard" | "pushOrKickScooter" | "wheelchair";
+        "unavailable" | "otherTypes" | "onFoot" | "skateboard" | "pushOrKickScooter" | "wheelchair" | "$unknown";
 export const HumanPropelledType = {
     unavailable: "unavailable",
     otherTypes: "otherTypes",
@@ -29,4 +29,6 @@ export const HumanPropelledType = {
     skateboard: "skateboard",
     pushOrKickScooter: "pushOrKickScooter",
     wheelchair: "wheelchair",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

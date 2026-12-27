@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type VehicleTypes =
-        "motorcycles" | "passengerCars" | "fourTireSingleUnit" | "buses" | "twoAxleSixTireSingleUnit" | "threeAxleSingleUnit" | "fourOrMoreAxleSingleUnit" | "fourOrLessAxleSingleTrailer" | "fiveAxleTractorSemitrailer" | "sixOrMoreAxleSingleTrailer" | "fiveOrLessAxleMultiTrailer" | "sixAxleMultiTrailer" | "sevenOrMoreAxleMultiTrailer";
+        "motorcycles" | "passengerCars" | "fourTireSingleUnit" | "buses" | "twoAxleSixTireSingleUnit" | "threeAxleSingleUnit" | "fourOrMoreAxleSingleUnit" | "fourOrLessAxleSingleTrailer" | "fiveAxleTractorSemitrailer" | "sixOrMoreAxleSingleTrailer" | "fiveOrLessAxleMultiTrailer" | "sixAxleMultiTrailer" | "sevenOrMoreAxleMultiTrailer" | "$unknown";
 export const VehicleTypes = {
     motorcycles: "motorcycles",
     passengerCars: "passengerCars",
@@ -36,4 +36,6 @@ export const VehicleTypes = {
     fiveOrLessAxleMultiTrailer: "fiveOrLessAxleMultiTrailer",
     sixAxleMultiTrailer: "sixAxleMultiTrailer",
     sevenOrMoreAxleMultiTrailer: "sevenOrMoreAxleMultiTrailer",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

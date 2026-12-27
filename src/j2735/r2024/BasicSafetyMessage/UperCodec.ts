@@ -48,7 +48,7 @@ const GenericLocations_ROOT = ["on-bridges", "in-tunnels", "entering-or-leaving-
         "through", "area-of", "under", "over", "from", "approaching", "entering-at", "exiting-at", "across-tracks",
         "in-street", "on-curve", "shoulder", "crossover", "cross-road", "side-road", "bus-stop", "intersection",
         "roadside-park"] as readonly $ITIS.GenericLocations[];
-const GenericLocations_ADDITIONS = [] as readonly $ITIS.GenericLocations[];
+const GenericLocations_ADDITIONS = ["$unknown"] as readonly $ITIS.GenericLocations[];
 const BOUNDS_4 = new Bounds(523, 541, false);
 const GenericLocations_NUMBERS = { "on-bridges": 0, "in-tunnels": 1, "entering-or-leaving-tunnels": 2, "on-ramps": 3,
         "in-road-construction-area": 4, "around-a-curve": 5, "on-curve": 88, "on-tracks": 72, "in-street": 87,
@@ -91,8 +91,8 @@ const GenericLocations_EXTENSIONS = { "on-bridges": false, "in-tunnels": false, 
         "park-and-ride-lot": false, "on-the-right": false, "on-the-left": false, "in-the-center": false,
         "in-the-opposite-direction": false, "cross-traffic": false, "northbound-traffic": false,
         "eastbound-traffic": false, "southbound-traffic": false, "westbound-traffic": false, north: false, south: false,
-        east: false, west: false, northeast: false, northwest: false, southeast: false,
-        southwest: false } as Record<$ITIS.GenericLocations, boolean>;
+        east: false, west: false, northeast: false, northwest: false, southeast: false, southwest: false,
+        $unknown: true } as Record<$ITIS.GenericLocations, boolean>;
 const Extent_ROOT = ["useInstantlyOnly", "useFor3meters", "useFor10meters", "useFor50meters", "useFor100meters",
         "useFor500meters", "useFor1000meters", "useFor5000meters", "useFor10000meters", "useFor50000meters",
         "useFor100000meters", "useFor500000meters", "useFor1000000meters", "useFor5000000meters",
@@ -115,7 +115,7 @@ const RptVehicleClass_ROOT = ["motorcycles", "passengerCars", "other2axle4tireSi
         "fourOrFewerAxleSingleTrailerTrucks", "fiveAxleSingleTrailerTrucks", "sixOrMoreAxleSingleTrailerTrucks",
         "fiveOrFewerAxleMultiTrailerTrucks", "sixAxleMultiTrailerTrucks",
         "sevenOrMoreAxleMultiTrailerTrucks"] as readonly $ProbeDataReport.RptVehicleClass[];
-const RptVehicleClass_ADDITIONS = [] as readonly $ProbeDataReport.RptVehicleClass[];
+const RptVehicleClass_ADDITIONS = ["$unknown"] as readonly $ProbeDataReport.RptVehicleClass[];
 const BOUNDS_14 = new Bounds(0, 255, false);
 const RptVehicleClass_NUMBERS = { motorcycles: 0, passengerCars: 1, other2axle4tireSingleUnitVehs: 2, buses: 3,
         twoAxle6TireSingleUnitTrucks: 4, threeAxleSingleUnitTrucks: 5, fourOrMoreAxleSingleUnitTrucks: 6,
@@ -127,7 +127,7 @@ const RptVehicleClass_EXTENSIONS = { motorcycles: false, passengerCars: false, o
         fourOrMoreAxleSingleUnitTrucks: false, fourOrFewerAxleSingleTrailerTrucks: false,
         fiveAxleSingleTrailerTrucks: false, sixOrMoreAxleSingleTrailerTrucks: false,
         fiveOrFewerAxleMultiTrailerTrucks: false, sixAxleMultiTrailerTrucks: false,
-        sevenOrMoreAxleMultiTrailerTrucks: false } as Record<$ProbeDataReport.RptVehicleClass, boolean>;
+        sevenOrMoreAxleMultiTrailerTrucks: false, $unknown: true } as Record<$ProbeDataReport.RptVehicleClass, boolean>;
 const BOUNDS_15 = new Bounds(1, 23, false);
 const BOUNDS_16 = new Bounds(1, 65535, false);
 const BOUNDS_17 = new Bounds(-64, 63, false);
@@ -256,7 +256,8 @@ export function encodeDisabledVehicle(bits: BitBuffer, value: $.DisabledVehicle)
     if (locationDetailsPresent) {
         if (GenericLocations_EXTENSIONS[locationDetails]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, GenericLocations_NUMBERS[locationDetails]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GenericLocations_NUMBERS[UperRuntime.known(locationDetails, "GenericLocations")]);
         } else {
             bits.append(0, 1);
             bits.append(GenericLocations_NUMBERS[locationDetails], 7);
@@ -415,7 +416,8 @@ export function encodeObstacleDetection(bits: BitBuffer, value: $.ObstacleDetect
     if (locationDetailsPresent) {
         if (GenericLocations_EXTENSIONS[locationDetails]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, GenericLocations_NUMBERS[locationDetails]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GenericLocations_NUMBERS[UperRuntime.known(locationDetails, "GenericLocations")]);
         } else {
             bits.append(0, 1);
             bits.append(GenericLocations_NUMBERS[locationDetails], 7);
@@ -696,7 +698,8 @@ export function encodeSupplementalVehicleExtensions(bits: BitBuffer, value: $.Su
             const content = new BitBuffer();
             if (RptVehicleClass_EXTENSIONS[fhwaVehicleClass]) {
                 content.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(content, RptVehicleClass_NUMBERS[fhwaVehicleClass]);
+                UperRuntime.appendNormallySmallWholeNumber(content,
+                        RptVehicleClass_NUMBERS[UperRuntime.known(fhwaVehicleClass, "RptVehicleClass")]);
             } else {
                 content.append(0, 1);
                 content.append(RptVehicleClass_NUMBERS[fhwaVehicleClass], 4);

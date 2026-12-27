@@ -28,27 +28,28 @@ import * as $Common_UperCodec from "../Common/UperCodec.ts";
 
 const PersonalDeviceUserType_ROOT = ["unavailable", "aPEDESTRIAN", "aPEDALCYCLIST", "aPUBLICSAFETYWORKER",
         "anANIMAL"] as readonly $.PersonalDeviceUserType[];
-const PersonalDeviceUserType_ADDITIONS = [] as readonly $.PersonalDeviceUserType[];
+const PersonalDeviceUserType_ADDITIONS = ["$unknown"] as readonly $.PersonalDeviceUserType[];
 const BOUNDS = new Bounds(9, 9, true);
 const NumberOfParticipantsInCluster_ROOT =
         ["unavailable", "small", "medium", "large"] as readonly $.NumberOfParticipantsInCluster[];
-const NumberOfParticipantsInCluster_ADDITIONS = [] as readonly $.NumberOfParticipantsInCluster[];
+const NumberOfParticipantsInCluster_ADDITIONS = ["$unknown"] as readonly $.NumberOfParticipantsInCluster[];
 const PublicSafetyEventResponderWorkerType_ROOT =
         ["unavailable", "towOperater", "fireAndEMSWorker", "aDOTWorker", "lawEnforcement", "hazmatResponder",
         "animalControlWorker", "otherPersonnel"] as readonly $.PublicSafetyEventResponderWorkerType[];
-const PublicSafetyEventResponderWorkerType_ADDITIONS = [] as readonly $.PublicSafetyEventResponderWorkerType[];
+const PublicSafetyEventResponderWorkerType_ADDITIONS =
+        ["$unknown"] as readonly $.PublicSafetyEventResponderWorkerType[];
 const BOUNDS_2 = new Bounds(6, 6, true);
 const BOUNDS_3 = new Bounds(7, 7, true);
 const BOUNDS_4 = new Bounds(5, 5, true);
 const Attachment_ROOT = ["unavailable", "stroller", "bicycleTrailer", "cart", "wheelchair",
         "otherWalkAssistAttachments", "pet"] as readonly $.Attachment[];
-const Attachment_ADDITIONS = [] as readonly $.Attachment[];
+const Attachment_ADDITIONS = ["$unknown"] as readonly $.Attachment[];
 const AnimalType_ROOT = ["unavailable", "serviceUse", "pet", "farm"] as readonly $.AnimalType[];
-const AnimalType_ADDITIONS = [] as readonly $.AnimalType[];
+const AnimalType_ADDITIONS = ["$unknown"] as readonly $.AnimalType[];
 const PersonalDeviceUserType_NUMBERS = { unavailable: 0, aPEDESTRIAN: 1, aPEDALCYCLIST: 2, aPUBLICSAFETYWORKER: 3,
         anANIMAL: 4 } as Record<$.PersonalDeviceUserType, number>;
 const PersonalDeviceUserType_EXTENSIONS = { unavailable: false, aPEDESTRIAN: false, aPEDALCYCLIST: false,
-        aPUBLICSAFETYWORKER: false, anANIMAL: false } as Record<$.PersonalDeviceUserType, boolean>;
+        aPUBLICSAFETYWORKER: false, anANIMAL: false, $unknown: true } as Record<$.PersonalDeviceUserType, boolean>;
 const BOUNDS_5 = new Bounds(0, 65535, false);
 const BOUNDS_6 = new Bounds(0, 127, false);
 const BOUNDS_7 = new Bounds(4, 4, false);
@@ -56,45 +57,47 @@ const BOUNDS_8 = new Bounds(0, 8191, false);
 const BOUNDS_9 = new Bounds(0, 28800, false);
 const NumberOfParticipantsInCluster_NUMBERS =
         { unavailable: 0, small: 1, medium: 2, large: 3 } as Record<$.NumberOfParticipantsInCluster, number>;
-const NumberOfParticipantsInCluster_EXTENSIONS = { unavailable: false, small: false, medium: false,
-        large: false } as Record<$.NumberOfParticipantsInCluster, boolean>;
+const NumberOfParticipantsInCluster_EXTENSIONS = { unavailable: false, small: false, medium: false, large: false,
+        $unknown: true } as Record<$.NumberOfParticipantsInCluster, boolean>;
 const BOUNDS_10 = new Bounds(0, 100, false);
 const PublicSafetyEventResponderWorkerType_NUMBERS =
         { unavailable: 0, towOperater: 1, fireAndEMSWorker: 2, aDOTWorker: 3, lawEnforcement: 4, hazmatResponder: 5,
         animalControlWorker: 6, otherPersonnel: 7 } as Record<$.PublicSafetyEventResponderWorkerType, number>;
-const PublicSafetyEventResponderWorkerType_EXTENSIONS = { unavailable: false, towOperater: false,
-        fireAndEMSWorker: false, aDOTWorker: false, lawEnforcement: false, hazmatResponder: false,
-        animalControlWorker: false, otherPersonnel: false } as Record<$.PublicSafetyEventResponderWorkerType, boolean>;
+const PublicSafetyEventResponderWorkerType_EXTENSIONS =
+        { unavailable: false, towOperater: false, fireAndEMSWorker: false, aDOTWorker: false, lawEnforcement: false,
+        hazmatResponder: false, animalControlWorker: false, otherPersonnel: false,
+        $unknown: true } as Record<$.PublicSafetyEventResponderWorkerType, boolean>;
 const Attachment_NUMBERS = { unavailable: 0, stroller: 1, bicycleTrailer: 2, cart: 3, wheelchair: 4,
         otherWalkAssistAttachments: 5, pet: 6 } as Record<$.Attachment, number>;
 const Attachment_EXTENSIONS = { unavailable: false, stroller: false, bicycleTrailer: false, cart: false,
-        wheelchair: false, otherWalkAssistAttachments: false, pet: false } as Record<$.Attachment, boolean>;
+        wheelchair: false, otherWalkAssistAttachments: false, pet: false, $unknown: true } as Record<$.Attachment,
+        boolean>;
 const BOUNDS_11 = new Bounds(0, 200, false);
 const AnimalType_NUMBERS = { unavailable: 0, serviceUse: 1, pet: 2, farm: 3 } as Record<$.AnimalType, number>;
-const AnimalType_EXTENSIONS = { unavailable: false, serviceUse: false, pet: false, farm: false } as Record<$.AnimalType,
-        boolean>;
+const AnimalType_EXTENSIONS = { unavailable: false, serviceUse: false, pet: false, farm: false,
+        $unknown: true } as Record<$.AnimalType, boolean>;
 const BOUNDS_12 = new Bounds(1, 4, false);
 const HumanPropelledType_ROOT = ["unavailable", "otherTypes", "onFoot", "skateboard", "pushOrKickScooter",
         "wheelchair"] as readonly $.HumanPropelledType[];
-const HumanPropelledType_ADDITIONS = [] as readonly $.HumanPropelledType[];
+const HumanPropelledType_ADDITIONS = ["$unknown"] as readonly $.HumanPropelledType[];
 const AnimalPropelledType_ROOT =
         ["unavailable", "otherTypes", "animalMounted", "animalDrawnCarriage"] as readonly $.AnimalPropelledType[];
-const AnimalPropelledType_ADDITIONS = [] as readonly $.AnimalPropelledType[];
+const AnimalPropelledType_ADDITIONS = ["$unknown"] as readonly $.AnimalPropelledType[];
 const MotorizedPropelledType_ROOT = ["unavailable", "otherTypes", "wheelChair", "bicycle", "scooter",
         "selfBalancingDevice"] as readonly $.MotorizedPropelledType[];
-const MotorizedPropelledType_ADDITIONS = [] as readonly $.MotorizedPropelledType[];
+const MotorizedPropelledType_ADDITIONS = ["$unknown"] as readonly $.MotorizedPropelledType[];
 const HumanPropelledType_NUMBERS = { unavailable: 0, otherTypes: 1, onFoot: 2, skateboard: 3, pushOrKickScooter: 4,
         wheelchair: 5 } as Record<$.HumanPropelledType, number>;
 const HumanPropelledType_EXTENSIONS = { unavailable: false, otherTypes: false, onFoot: false, skateboard: false,
-        pushOrKickScooter: false, wheelchair: false } as Record<$.HumanPropelledType, boolean>;
+        pushOrKickScooter: false, wheelchair: false, $unknown: true } as Record<$.HumanPropelledType, boolean>;
 const AnimalPropelledType_NUMBERS = { unavailable: 0, otherTypes: 1, animalMounted: 2,
         animalDrawnCarriage: 3 } as Record<$.AnimalPropelledType, number>;
 const AnimalPropelledType_EXTENSIONS = { unavailable: false, otherTypes: false, animalMounted: false,
-        animalDrawnCarriage: false } as Record<$.AnimalPropelledType, boolean>;
+        animalDrawnCarriage: false, $unknown: true } as Record<$.AnimalPropelledType, boolean>;
 const MotorizedPropelledType_NUMBERS = { unavailable: 0, otherTypes: 1, wheelChair: 2, bicycle: 3, scooter: 4,
         selfBalancingDevice: 5 } as Record<$.MotorizedPropelledType, number>;
 const MotorizedPropelledType_EXTENSIONS = { unavailable: false, otherTypes: false, wheelChair: false, bicycle: false,
-        scooter: false, selfBalancingDevice: false } as Record<$.MotorizedPropelledType, boolean>;
+        scooter: false, selfBalancingDevice: false, $unknown: true } as Record<$.MotorizedPropelledType, boolean>;
 const BOUNDS_13 = new Bounds(0, 255, false);
 
 export function decodePersonalSafetyMessage(bits: BitBuffer): $.PersonalSafetyMessage {
@@ -270,7 +273,8 @@ export function encodePersonalSafetyMessage(bits: BitBuffer, value: $.PersonalSa
     bits.append((regionalPresent ? 1 : 0), 1);
     if (PersonalDeviceUserType_EXTENSIONS[basicType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PersonalDeviceUserType_NUMBERS[basicType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PersonalDeviceUserType_NUMBERS[UperRuntime.known(basicType, "PersonalDeviceUserType")]);
     } else {
         bits.append(0, 1);
         bits.append(PersonalDeviceUserType_NUMBERS[basicType], 3);
@@ -306,7 +310,8 @@ export function encodePersonalSafetyMessage(bits: BitBuffer, value: $.PersonalSa
     if (clusterSizePresent) {
         if (NumberOfParticipantsInCluster_EXTENSIONS[clusterSize]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, NumberOfParticipantsInCluster_NUMBERS[clusterSize]);
+            UperRuntime.appendNormallySmallWholeNumber(bits, NumberOfParticipantsInCluster_NUMBERS[
+                    UperRuntime.known(clusterSize, "NumberOfParticipantsInCluster")]);
         } else {
             bits.append(0, 1);
             bits.append(NumberOfParticipantsInCluster_NUMBERS[clusterSize], 2);
@@ -318,8 +323,8 @@ export function encodePersonalSafetyMessage(bits: BitBuffer, value: $.PersonalSa
     if (eventResponderTypePresent) {
         if (PublicSafetyEventResponderWorkerType_EXTENSIONS[eventResponderType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits,
-                    PublicSafetyEventResponderWorkerType_NUMBERS[eventResponderType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits, PublicSafetyEventResponderWorkerType_NUMBERS[
+                    UperRuntime.known(eventResponderType, "PublicSafetyEventResponderWorkerType")]);
         } else {
             bits.append(0, 1);
             bits.append(PublicSafetyEventResponderWorkerType_NUMBERS[eventResponderType], 3);
@@ -340,7 +345,8 @@ export function encodePersonalSafetyMessage(bits: BitBuffer, value: $.PersonalSa
     if (attachmentPresent) {
         if (Attachment_EXTENSIONS[attachment]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[attachment]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    Attachment_NUMBERS[UperRuntime.known(attachment, "Attachment")]);
         } else {
             bits.append(0, 1);
             bits.append(Attachment_NUMBERS[attachment], 3);
@@ -352,7 +358,8 @@ export function encodePersonalSafetyMessage(bits: BitBuffer, value: $.PersonalSa
     if (animalTypePresent) {
         if (AnimalType_EXTENSIONS[animalType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, AnimalType_NUMBERS[animalType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    AnimalType_NUMBERS[UperRuntime.known(animalType, "AnimalType")]);
         } else {
             bits.append(0, 1);
             bits.append(AnimalType_NUMBERS[animalType], 2);
@@ -424,7 +431,8 @@ export function encodePropelledInformation(bits: BitBuffer, value: $.PropelledIn
             bits.append(0, 2);
             if (HumanPropelledType_EXTENSIONS[value.value]) {
                 bits.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(bits, HumanPropelledType_NUMBERS[value.value]);
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        HumanPropelledType_NUMBERS[UperRuntime.known(value.value, "HumanPropelledType")]);
             } else {
                 bits.append(0, 1);
                 bits.append(HumanPropelledType_NUMBERS[value.value], 3);
@@ -436,7 +444,8 @@ export function encodePropelledInformation(bits: BitBuffer, value: $.PropelledIn
             bits.append(1, 2);
             if (AnimalPropelledType_EXTENSIONS[value.value]) {
                 bits.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(bits, AnimalPropelledType_NUMBERS[value.value]);
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        AnimalPropelledType_NUMBERS[UperRuntime.known(value.value, "AnimalPropelledType")]);
             } else {
                 bits.append(0, 1);
                 bits.append(AnimalPropelledType_NUMBERS[value.value], 2);
@@ -448,7 +457,8 @@ export function encodePropelledInformation(bits: BitBuffer, value: $.PropelledIn
             bits.append(2, 2);
             if (MotorizedPropelledType_EXTENSIONS[value.value]) {
                 bits.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(bits, MotorizedPropelledType_NUMBERS[value.value]);
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        MotorizedPropelledType_NUMBERS[UperRuntime.known(value.value, "MotorizedPropelledType")]);
             } else {
                 bits.append(0, 1);
                 bits.append(MotorizedPropelledType_NUMBERS[value.value], 3);
@@ -470,7 +480,8 @@ export function decodeAnimalPropelledType(bits: BitBuffer): $.AnimalPropelledTyp
 export function encodeAnimalPropelledType(bits: BitBuffer, value: $.AnimalPropelledType): void {
     if (AnimalPropelledType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, AnimalPropelledType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                AnimalPropelledType_NUMBERS[UperRuntime.known(value, "AnimalPropelledType")]);
     } else {
         bits.append(0, 1);
         bits.append(AnimalPropelledType_NUMBERS[value], 2);
@@ -485,7 +496,7 @@ export function decodeAnimalType(bits: BitBuffer): $.AnimalType {
 export function encodeAnimalType(bits: BitBuffer, value: $.AnimalType): void {
     if (AnimalType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, AnimalType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, AnimalType_NUMBERS[UperRuntime.known(value, "AnimalType")]);
     } else {
         bits.append(0, 1);
         bits.append(AnimalType_NUMBERS[value], 2);
@@ -500,7 +511,7 @@ export function decodeAttachment(bits: BitBuffer): $.Attachment {
 export function encodeAttachment(bits: BitBuffer, value: $.Attachment): void {
     if (Attachment_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[UperRuntime.known(value, "Attachment")]);
     } else {
         bits.append(0, 1);
         bits.append(Attachment_NUMBERS[value], 3);
@@ -524,7 +535,8 @@ export function decodeMotorizedPropelledType(bits: BitBuffer): $.MotorizedPropel
 export function encodeMotorizedPropelledType(bits: BitBuffer, value: $.MotorizedPropelledType): void {
     if (MotorizedPropelledType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, MotorizedPropelledType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                MotorizedPropelledType_NUMBERS[UperRuntime.known(value, "MotorizedPropelledType")]);
     } else {
         bits.append(0, 1);
         bits.append(MotorizedPropelledType_NUMBERS[value], 3);
@@ -541,7 +553,8 @@ export function decodeNumberOfParticipantsInCluster(bits: BitBuffer): $.NumberOf
 export function encodeNumberOfParticipantsInCluster(bits: BitBuffer, value: $.NumberOfParticipantsInCluster): void {
     if (NumberOfParticipantsInCluster_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, NumberOfParticipantsInCluster_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(value, "NumberOfParticipantsInCluster")]);
     } else {
         bits.append(0, 1);
         bits.append(NumberOfParticipantsInCluster_NUMBERS[value], 2);
@@ -557,7 +570,8 @@ export function decodeHumanPropelledType(bits: BitBuffer): $.HumanPropelledType 
 export function encodeHumanPropelledType(bits: BitBuffer, value: $.HumanPropelledType): void {
     if (HumanPropelledType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, HumanPropelledType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                HumanPropelledType_NUMBERS[UperRuntime.known(value, "HumanPropelledType")]);
     } else {
         bits.append(0, 1);
         bits.append(HumanPropelledType_NUMBERS[value], 3);
@@ -613,7 +627,8 @@ export function decodePersonalDeviceUserType(bits: BitBuffer): $.PersonalDeviceU
 export function encodePersonalDeviceUserType(bits: BitBuffer, value: $.PersonalDeviceUserType): void {
     if (PersonalDeviceUserType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PersonalDeviceUserType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                PersonalDeviceUserType_NUMBERS[UperRuntime.known(value, "PersonalDeviceUserType")]);
     } else {
         bits.append(0, 1);
         bits.append(PersonalDeviceUserType_NUMBERS[value], 3);
@@ -649,7 +664,8 @@ export function encodePublicSafetyEventResponderWorkerType(bits: BitBuffer,
         value: $.PublicSafetyEventResponderWorkerType): void {
     if (PublicSafetyEventResponderWorkerType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, PublicSafetyEventResponderWorkerType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, PublicSafetyEventResponderWorkerType_NUMBERS[
+                UperRuntime.known(value, "PublicSafetyEventResponderWorkerType")]);
     } else {
         bits.append(0, 1);
         bits.append(PublicSafetyEventResponderWorkerType_NUMBERS[value], 3);

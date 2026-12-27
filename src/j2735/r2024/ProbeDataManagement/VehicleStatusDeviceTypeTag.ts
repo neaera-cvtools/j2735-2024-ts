@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type VehicleStatusDeviceTypeTag =
-        "unknown" | "lights" | "wipers" | "brakes" | "stab" | "trac" | "abs" | "sunS" | "rainS" | "airTemp" | "steering" | "vertAccelThres" | "vertAccel" | "hozAccelLong" | "hozAccelLat" | "hozAccelCon" | "accel4way" | "confidenceSet" | "obDist" | "obDirect" | "yaw" | "yawRateCon" | "dateTime" | "fullPos" | "position2D" | "position3D" | "vehicle" | "speedHeadC" | "speedC";
+        "unknown" | "lights" | "wipers" | "brakes" | "stab" | "trac" | "abs" | "sunS" | "rainS" | "airTemp" | "steering" | "vertAccelThres" | "vertAccel" | "hozAccelLong" | "hozAccelLat" | "hozAccelCon" | "accel4way" | "confidenceSet" | "obDist" | "obDirect" | "yaw" | "yawRateCon" | "dateTime" | "fullPos" | "position2D" | "position3D" | "vehicle" | "speedHeadC" | "speedC" | "$unknown";
 export const VehicleStatusDeviceTypeTag = {
     unknown: "unknown",
     lights: "lights",
@@ -52,4 +52,6 @@ export const VehicleStatusDeviceTypeTag = {
     vehicle: "vehicle",
     speedHeadC: "speedHeadC",
     speedC: "speedC",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

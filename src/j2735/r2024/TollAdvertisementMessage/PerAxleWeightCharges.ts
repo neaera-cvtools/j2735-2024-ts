@@ -29,8 +29,10 @@ export interface PerAxleWeightCharges {
     readonly axleWeightCharge: $EfcDataDictionary.PaymentFee;
 }
 
-export type PerAxleWeightCharges_EnumeratedWeightLimitUnits = "pounds" | "kilograms";
+export type PerAxleWeightCharges_EnumeratedWeightLimitUnits = "pounds" | "kilograms" | "$unknown";
 export const PerAxleWeightCharges_EnumeratedWeightLimitUnits = {
     pounds: "pounds",
     kilograms: "kilograms",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

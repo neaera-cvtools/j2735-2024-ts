@@ -20,7 +20,8 @@
  * the License.
  *============================================================================*/
 
-export type MUTCDCode = "none" | "regulatory" | "warning" | "maintenance" | "motoristService" | "guide" | "rec";
+export type MUTCDCode =
+        "none" | "regulatory" | "warning" | "maintenance" | "motoristService" | "guide" | "rec" | "$unknown";
 export const MUTCDCode = {
     none: "none",
     regulatory: "regulatory",
@@ -29,4 +30,6 @@ export const MUTCDCode = {
     motoristService: "motoristService",
     guide: "guide",
     rec: "rec",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

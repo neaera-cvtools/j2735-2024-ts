@@ -26,21 +26,23 @@ import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 
-const TrafficLightType_ITEMS = [{ name: "reserved", number: 0, extension: false },
-        { name: "straight", number: 1, extension: false }, { name: "left-turn", number: 2, extension: false },
-        { name: "pedestrian", number: 3, extension: false }, { name: "bicycle", number: 4, extension: false },
-        { name: "right-turn", number: 5, extension: false }, { name: "bus", number: 6, extension: false },
-        { name: "u-turn", number: 7, extension: false }] as readonly EnumItem[];
-const ConsecutiveTrafficLight_ITEMS = [{ name: "none", number: 0, extension: false }, { name: "first", number: 1,
-        extension: false }, { name: "second", number: 2, extension: false }] as readonly EnumItem[];
-const TrafficLightIntervalType_ITEMS = [{ name: "static", number: 0, extension: false },
-        { name: "variable", number: 1, extension: false }] as readonly EnumItem[];
-const PermissiveNonProtected_ITEMS = [{ name: "none", number: 0, extension: false },
-        { name: "permissive", number: 1, extension: false }] as readonly EnumItem[];
+const TrafficLightType_ITEMS = [{ name: "reserved", number: 0, extension: false }, { name: "straight", number: 1,
+        extension: false }, { name: "left-turn", number: 2, extension: false }, { name: "pedestrian", number: 3,
+        extension: false }, { name: "bicycle", number: 4, extension: false }, { name: "right-turn", number: 5,
+        extension: false }, { name: "bus", number: 6, extension: false }, { name: "u-turn", number: 7,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const ConsecutiveTrafficLight_ITEMS = [{ name: "none", number: 0, extension: false },
+        { name: "first", number: 1, extension: false }, { name: "second", number: 2, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const TrafficLightIntervalType_ITEMS = [{ name: "static", number: 0, extension: false }, { name: "variable", number: 1,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const PermissiveNonProtected_ITEMS = [{ name: "none", number: 0, extension: false }, { name: "permissive", number: 1,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const TrafficLightingStatus_ITEMS = [{ name: "off", number: 0, extension: false }, { name: "red-on", number: 1,
         extension: false }, { name: "yellow-on", number: 2, extension: false }, { name: "green-on", number: 3,
         extension: false }, { name: "red-blinking", number: 4, extension: false }, { name: "yellow-blinking", number: 5,
-        extension: false }, { name: "green-blinking", number: 6, extension: false }] as readonly EnumItem[];
+        extension: false }, { name: "green-blinking", number: 6, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeTrafficLightStatusMessage(json: JsonValue): $.TrafficLightStatusMessage {
     const members = JerRuntime.obj(json, "TrafficLightStatusMessage");
@@ -167,13 +169,13 @@ export function encodeTrafficLightStatus(value: $.TrafficLightStatus): JsonValue
     const directionCode = value.directionCode;
     const reserved = value.reserved;
     const members: JsonObject = new Map();
-    members.set("trafficLightType", trafficLightType);
-    members.set("consecutiveTrafficLight", consecutiveTrafficLight);
-    members.set("trafficLightIntervalType", trafficLightIntervalType);
+    members.set("trafficLightType", JerRuntime.known(trafficLightType, "TrafficLightType"));
+    members.set("consecutiveTrafficLight", JerRuntime.known(consecutiveTrafficLight, "ConsecutiveTrafficLight"));
+    members.set("trafficLightIntervalType", JerRuntime.known(trafficLightIntervalType, "TrafficLightIntervalType"));
     members.set("pedestrianCall", pedestrianCall);
     members.set("actuatedinterval", actuatedinterval);
-    members.set("permissiveNonProtected", permissiveNonProtected);
-    members.set("lightingStatus", lightingStatus);
+    members.set("permissiveNonProtected", JerRuntime.known(permissiveNonProtected, "PermissiveNonProtected"));
+    members.set("lightingStatus", JerRuntime.known(lightingStatus, "TrafficLightingStatus"));
     members.set("maxIntervalLength", JerRuntime.number(maxIntervalLength));
     members.set("remainingTime", JerRuntime.number(remainingTime));
     members.set("directionCode", JerRuntime.number(directionCode));
@@ -195,7 +197,7 @@ export function decodeConsecutiveTrafficLight(json: JsonValue): $.ConsecutiveTra
 }
 
 export function encodeConsecutiveTrafficLight(value: $.ConsecutiveTrafficLight): JsonValue {
-    return value;
+    return JerRuntime.known(value, "ConsecutiveTrafficLight");
 }
 
 export function decodePedestrianCall(json: JsonValue): $.PedestrianCall {
@@ -212,7 +214,7 @@ export function decodePermissiveNonProtected(json: JsonValue): $.PermissiveNonPr
 }
 
 export function encodePermissiveNonProtected(value: $.PermissiveNonProtected): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PermissiveNonProtected");
 }
 
 export function decodeReservedBit(json: JsonValue): $.ReservedBit {
@@ -292,7 +294,7 @@ export function decodeTrafficLightIntervalType(json: JsonValue): $.TrafficLightI
 }
 
 export function encodeTrafficLightIntervalType(value: $.TrafficLightIntervalType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "TrafficLightIntervalType");
 }
 
 export function decodeTrafficLightOperationStatus(json: JsonValue): $.TrafficLightOperationStatus {
@@ -308,7 +310,7 @@ export function decodeTrafficLightingStatus(json: JsonValue): $.TrafficLightingS
 }
 
 export function encodeTrafficLightingStatus(value: $.TrafficLightingStatus): JsonValue {
-    return value;
+    return JerRuntime.known(value, "TrafficLightingStatus");
 }
 
 export function decodeTrafficLightType(json: JsonValue): $.TrafficLightType {
@@ -316,7 +318,7 @@ export function decodeTrafficLightType(json: JsonValue): $.TrafficLightType {
 }
 
 export function encodeTrafficLightType(value: $.TrafficLightType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "TrafficLightType");
 }
 
 export const TrafficLightStatusMessage: JerType<$.TrafficLightStatusMessage> =

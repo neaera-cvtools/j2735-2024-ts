@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type SegmentAttributeXY =
-        "reserved" | "doNotBlock" | "whiteLine" | "mergingLaneLeft" | "mergingLaneRight" | "curbOnLeft" | "curbOnRight" | "loadingzoneOnLeft" | "loadingzoneOnRight" | "turnOutPointOnLeft" | "turnOutPointOnRight" | "adjacentParkingOnLeft" | "adjacentParkingOnRight" | "adjacentBikeLaneOnLeft" | "adjacentBikeLaneOnRight" | "sharedBikeLane" | "bikeBoxInFront" | "transitStopOnLeft" | "transitStopOnRight" | "transitStopInLane" | "sharedWithTrackedVehicle" | "safeIsland" | "lowCurbsPresent" | "rumbleStripPresent" | "audibleSignalingPresent" | "adaptiveTimingPresent" | "rfSignalRequestPresent" | "partialCurbIntrusion" | "taperToLeft" | "taperToRight" | "taperToCenterLine" | "parallelParking" | "headInParking" | "freeParking" | "timeRestrictionsOnParking" | "costToPark" | "midBlockCurbPresent" | "unEvenPavementPresent";
+        "reserved" | "doNotBlock" | "whiteLine" | "mergingLaneLeft" | "mergingLaneRight" | "curbOnLeft" | "curbOnRight" | "loadingzoneOnLeft" | "loadingzoneOnRight" | "turnOutPointOnLeft" | "turnOutPointOnRight" | "adjacentParkingOnLeft" | "adjacentParkingOnRight" | "adjacentBikeLaneOnLeft" | "adjacentBikeLaneOnRight" | "sharedBikeLane" | "bikeBoxInFront" | "transitStopOnLeft" | "transitStopOnRight" | "transitStopInLane" | "sharedWithTrackedVehicle" | "safeIsland" | "lowCurbsPresent" | "rumbleStripPresent" | "audibleSignalingPresent" | "adaptiveTimingPresent" | "rfSignalRequestPresent" | "partialCurbIntrusion" | "taperToLeft" | "taperToRight" | "taperToCenterLine" | "parallelParking" | "headInParking" | "freeParking" | "timeRestrictionsOnParking" | "costToPark" | "midBlockCurbPresent" | "unEvenPavementPresent" | "$unknown";
 export const SegmentAttributeXY = {
     reserved: "reserved",
     doNotBlock: "doNotBlock",
@@ -61,4 +61,6 @@ export const SegmentAttributeXY = {
     costToPark: "costToPark",
     midBlockCurbPresent: "midBlockCurbPresent",
     unEvenPavementPresent: "unEvenPavementPresent",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

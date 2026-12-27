@@ -21,7 +21,7 @@
  *============================================================================*/
 
 export type LaneOffset =
-        "currentLane" | "firstLeftLane" | "firstRightLane" | "secondLeftLane" | "secondRightLane" | "thirdLeftLane" | "thirdRightLane";
+        "currentLane" | "firstLeftLane" | "firstRightLane" | "secondLeftLane" | "secondRightLane" | "thirdLeftLane" | "thirdRightLane" | "$unknown";
 export const LaneOffset = {
     currentLane: "currentLane",
     firstLeftLane: "firstLeftLane",
@@ -30,4 +30,6 @@ export const LaneOffset = {
     secondRightLane: "secondRightLane",
     thirdLeftLane: "thirdLeftLane",
     thirdRightLane: "thirdRightLane",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

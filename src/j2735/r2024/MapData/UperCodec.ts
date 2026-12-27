@@ -29,14 +29,14 @@ import * as $Common_UperCodec from "../Common/UperCodec.ts";
 
 const LayerType_ROOT = ["none", "mixedContent", "generalMapData", "intersectionData", "curveData", "roadwaySectionData",
         "parkingAreaData", "sharedLaneData"] as readonly $.LayerType[];
-const LayerType_ADDITIONS = [] as readonly $.LayerType[];
+const LayerType_ADDITIONS = ["$unknown"] as readonly $.LayerType[];
 const BOUNDS = new Bounds(0, 527040, false);
 const BOUNDS_2 = new Bounds(0, 127, false);
 const LayerType_NUMBERS = { none: 0, mixedContent: 1, generalMapData: 2, intersectionData: 3, curveData: 4,
         roadwaySectionData: 5, parkingAreaData: 6, sharedLaneData: 7 } as Record<$.LayerType, number>;
-const LayerType_EXTENSIONS =
-        { none: false, mixedContent: false, generalMapData: false, intersectionData: false, curveData: false,
-        roadwaySectionData: false, parkingAreaData: false, sharedLaneData: false } as Record<$.LayerType, boolean>;
+const LayerType_EXTENSIONS = { none: false, mixedContent: false, generalMapData: false, intersectionData: false,
+        curveData: false, roadwaySectionData: false, parkingAreaData: false, sharedLaneData: false,
+        $unknown: true } as Record<$.LayerType, boolean>;
 const BOUNDS_3 = new Bounds(0, 100, false);
 const BOUNDS_4 = new Bounds(1, 4, false);
 const BOUNDS_5 = new Bounds(0, 255, false);
@@ -58,7 +58,7 @@ const BOUNDS_18 = new Bounds(1, 254, false);
 const RestrictionAppliesTo_ROOT = ["none", "equippedTransit", "equippedTaxis", "equippedOther", "emissionCompliant",
         "equippedBicycle", "weightCompliant", "heightCompliant", "pedestrians", "slowMovingPersons", "wheelchairUsers",
         "visualDisabilities", "audioDisabilities", "otherUnknownDisabilities"] as readonly $.RestrictionAppliesTo[];
-const RestrictionAppliesTo_ADDITIONS = [] as readonly $.RestrictionAppliesTo[];
+const RestrictionAppliesTo_ADDITIONS = ["$unknown"] as readonly $.RestrictionAppliesTo[];
 const RestrictionAppliesTo_NUMBERS = { none: 0, equippedTransit: 1, equippedTaxis: 2, equippedOther: 3,
         emissionCompliant: 4, equippedBicycle: 5, weightCompliant: 6, heightCompliant: 7, pedestrians: 8,
         slowMovingPersons: 9, wheelchairUsers: 10, visualDisabilities: 11, audioDisabilities: 12,
@@ -67,7 +67,7 @@ const RestrictionAppliesTo_EXTENSIONS =
         { none: false, equippedTransit: false, equippedTaxis: false, equippedOther: false, emissionCompliant: false,
         equippedBicycle: false, weightCompliant: false, heightCompliant: false, pedestrians: false,
         slowMovingPersons: false, wheelchairUsers: false, visualDisabilities: false, audioDisabilities: false,
-        otherUnknownDisabilities: false } as Record<$.RestrictionAppliesTo, boolean>;
+        otherUnknownDisabilities: false, $unknown: true } as Record<$.RestrictionAppliesTo, boolean>;
 
 export function decodeMapData(bits: BitBuffer): $.MapData {
     const extensions = bits.consumeBit();
@@ -149,7 +149,8 @@ export function encodeMapData(bits: BitBuffer, value: $.MapData): void {
     if (layerTypePresent) {
         if (LayerType_EXTENSIONS[layerType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, LayerType_NUMBERS[layerType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LayerType_NUMBERS[UperRuntime.known(layerType, "LayerType")]);
         } else {
             bits.append(0, 1);
             bits.append(LayerType_NUMBERS[layerType], 3);
@@ -852,7 +853,8 @@ export function encodeRestrictionUserType(bits: BitBuffer, value: $.RestrictionU
             bits.append(0, 1);
             if (RestrictionAppliesTo_EXTENSIONS[value.value]) {
                 bits.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(bits, RestrictionAppliesTo_NUMBERS[value.value]);
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        RestrictionAppliesTo_NUMBERS[UperRuntime.known(value.value, "RestrictionAppliesTo")]);
             } else {
                 bits.append(0, 1);
                 bits.append(RestrictionAppliesTo_NUMBERS[value.value], 4);
@@ -1107,7 +1109,7 @@ export function decodeLayerType(bits: BitBuffer): $.LayerType {
 export function encodeLayerType(bits: BitBuffer, value: $.LayerType): void {
     if (LayerType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, LayerType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, LayerType_NUMBERS[UperRuntime.known(value, "LayerType")]);
     } else {
         bits.append(0, 1);
         bits.append(LayerType_NUMBERS[value], 3);
@@ -1123,7 +1125,8 @@ export function decodeRestrictionAppliesTo(bits: BitBuffer): $.RestrictionApplie
 export function encodeRestrictionAppliesTo(bits: BitBuffer, value: $.RestrictionAppliesTo): void {
     if (RestrictionAppliesTo_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, RestrictionAppliesTo_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                RestrictionAppliesTo_NUMBERS[UperRuntime.known(value, "RestrictionAppliesTo")]);
     } else {
         bits.append(0, 1);
         bits.append(RestrictionAppliesTo_NUMBERS[value], 4);

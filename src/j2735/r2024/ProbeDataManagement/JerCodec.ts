@@ -25,21 +25,22 @@ import type { EnumItem, JerType, JsonObject, JsonValue } from "../../../../../as
 import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 
-const VehicleStatusDeviceTypeTag_ITEMS = [{ name: "unknown", number: 0, extension: false }, { name: "lights", number: 1,
-        extension: false }, { name: "wipers", number: 2, extension: false }, { name: "brakes", number: 3,
-        extension: false }, { name: "stab", number: 4, extension: false }, { name: "trac", number: 5,
-        extension: false }, { name: "abs", number: 6, extension: false }, { name: "sunS", number: 7,
-        extension: false }, { name: "rainS", number: 8, extension: false }, { name: "airTemp", number: 9,
-        extension: false }, { name: "steering", number: 10, extension: false }, { name: "vertAccelThres", number: 11,
-        extension: false }, { name: "vertAccel", number: 12, extension: false }, { name: "hozAccelLong", number: 13,
-        extension: false }, { name: "hozAccelLat", number: 14, extension: false }, { name: "hozAccelCon", number: 15,
-        extension: false }, { name: "accel4way", number: 16, extension: false }, { name: "confidenceSet", number: 17,
-        extension: false }, { name: "obDist", number: 18, extension: false }, { name: "obDirect", number: 19,
-        extension: false }, { name: "yaw", number: 20, extension: false }, { name: "yawRateCon", number: 21,
-        extension: false }, { name: "dateTime", number: 22, extension: false }, { name: "fullPos", number: 23,
-        extension: false }, { name: "position2D", number: 24, extension: false }, { name: "position3D", number: 25,
-        extension: false }, { name: "vehicle", number: 26, extension: false }, { name: "speedHeadC", number: 27,
-        extension: false }, { name: "speedC", number: 28, extension: false }] as readonly EnumItem[];
+const VehicleStatusDeviceTypeTag_ITEMS = [{ name: "unknown", number: 0, extension: false },
+        { name: "lights", number: 1, extension: false }, { name: "wipers", number: 2, extension: false },
+        { name: "brakes", number: 3, extension: false }, { name: "stab", number: 4, extension: false },
+        { name: "trac", number: 5, extension: false }, { name: "abs", number: 6, extension: false },
+        { name: "sunS", number: 7, extension: false }, { name: "rainS", number: 8, extension: false },
+        { name: "airTemp", number: 9, extension: false }, { name: "steering", number: 10, extension: false },
+        { name: "vertAccelThres", number: 11, extension: false }, { name: "vertAccel", number: 12, extension: false },
+        { name: "hozAccelLong", number: 13, extension: false }, { name: "hozAccelLat", number: 14, extension: false },
+        { name: "hozAccelCon", number: 15, extension: false }, { name: "accel4way", number: 16, extension: false },
+        { name: "confidenceSet", number: 17, extension: false }, { name: "obDist", number: 18, extension: false },
+        { name: "obDirect", number: 19, extension: false }, { name: "yaw", number: 20, extension: false },
+        { name: "yawRateCon", number: 21, extension: false }, { name: "dateTime", number: 22, extension: false },
+        { name: "fullPos", number: 23, extension: false }, { name: "position2D", number: 24, extension: false },
+        { name: "position3D", number: 25, extension: false }, { name: "vehicle", number: 26, extension: false },
+        { name: "speedHeadC", number: 27, extension: false }, { name: "speedC", number: 28, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodeProbeDataManagement(json: JsonValue): $.ProbeDataManagement {
     const members = JerRuntime.obj(json, "ProbeDataManagement");
@@ -294,7 +295,7 @@ export function encodeVehicleStatusRequest(value: $.VehicleStatusRequest): JsonV
     const sendOnMoreThenValuePresent = sendOnMoreThenValue !== undefined;
     const sendAllPresent = sendAll !== undefined;
     const members: JsonObject = new Map();
-    members.set("dataType", dataType);
+    members.set("dataType", JerRuntime.known(dataType, "VehicleStatusDeviceTypeTag"));
     if (subTypePresent) {
         members.set("subType", JerRuntime.number(subType));
     }
@@ -364,7 +365,7 @@ export function decodeVehicleStatusDeviceTypeTag(json: JsonValue): $.VehicleStat
 }
 
 export function encodeVehicleStatusDeviceTypeTag(value: $.VehicleStatusDeviceTypeTag): JsonValue {
-    return value;
+    return JerRuntime.known(value, "VehicleStatusDeviceTypeTag");
 }
 
 export function decodeProbeDataManagement_RegionalExtension(json: JsonValue): $.ProbeDataManagement_RegionalExtension {

@@ -38,7 +38,7 @@ const VehicleStatusDeviceTypeTag_ROOT = ["unknown", "lights", "wipers", "brakes"
         "rainS", "airTemp", "steering", "vertAccelThres", "vertAccel", "hozAccelLong", "hozAccelLat", "hozAccelCon",
         "accel4way", "confidenceSet", "obDist", "obDirect", "yaw", "yawRateCon", "dateTime", "fullPos", "position2D",
         "position3D", "vehicle", "speedHeadC", "speedC"] as readonly $.VehicleStatusDeviceTypeTag[];
-const VehicleStatusDeviceTypeTag_ADDITIONS = [] as readonly $.VehicleStatusDeviceTypeTag[];
+const VehicleStatusDeviceTypeTag_ADDITIONS = ["$unknown"] as readonly $.VehicleStatusDeviceTypeTag[];
 const VehicleStatusDeviceTypeTag_NUMBERS = { unknown: 0, lights: 1, wipers: 2, brakes: 3, stab: 4, trac: 5, abs: 6,
         sunS: 7, rainS: 8, airTemp: 9, steering: 10, vertAccelThres: 11, vertAccel: 12, hozAccelLong: 13,
         hozAccelLat: 14, hozAccelCon: 15, accel4way: 16, confidenceSet: 17, obDist: 18, obDirect: 19, yaw: 20,
@@ -49,7 +49,7 @@ const VehicleStatusDeviceTypeTag_EXTENSIONS = { unknown: false, lights: false, w
         vertAccelThres: false, vertAccel: false, hozAccelLong: false, hozAccelLat: false, hozAccelCon: false,
         accel4way: false, confidenceSet: false, obDist: false, obDirect: false, yaw: false, yawRateCon: false,
         dateTime: false, fullPos: false, position2D: false, position3D: false, vehicle: false, speedHeadC: false,
-        speedC: false } as Record<$.VehicleStatusDeviceTypeTag, boolean>;
+        speedC: false, $unknown: true } as Record<$.VehicleStatusDeviceTypeTag, boolean>;
 const BOUNDS_10 = new Bounds(1, 15, false);
 const BOUNDS_11 = new Bounds(-32767, 32767, false);
 const BOUNDS_12 = new Bounds(1, 32, false);
@@ -303,7 +303,8 @@ export function encodeVehicleStatusRequest(bits: BitBuffer, value: $.VehicleStat
     bits.append((sendAllPresent ? 1 : 0), 1);
     if (VehicleStatusDeviceTypeTag_EXTENSIONS[dataType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleStatusDeviceTypeTag_NUMBERS[dataType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                VehicleStatusDeviceTypeTag_NUMBERS[UperRuntime.known(dataType, "VehicleStatusDeviceTypeTag")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleStatusDeviceTypeTag_NUMBERS[dataType], 5);
@@ -381,7 +382,8 @@ export function decodeVehicleStatusDeviceTypeTag(bits: BitBuffer): $.VehicleStat
 export function encodeVehicleStatusDeviceTypeTag(bits: BitBuffer, value: $.VehicleStatusDeviceTypeTag): void {
     if (VehicleStatusDeviceTypeTag_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleStatusDeviceTypeTag_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                VehicleStatusDeviceTypeTag_NUMBERS[UperRuntime.known(value, "VehicleStatusDeviceTypeTag")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleStatusDeviceTypeTag_NUMBERS[value], 5);

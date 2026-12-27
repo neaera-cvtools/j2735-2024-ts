@@ -20,8 +20,10 @@
  * the License.
  *============================================================================*/
 
-export type DataSourceInfo = "measured" | "derived";
+export type DataSourceInfo = "measured" | "derived" | "$unknown";
 export const DataSourceInfo = {
     measured: "measured",
     derived: "derived",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -20,7 +20,8 @@
  * the License.
  *============================================================================*/
 
-export type WiperStatus = "unavailable" | "off" | "intermittent" | "low" | "high" | "washerInUse" | "automaticPresent";
+export type WiperStatus =
+        "unavailable" | "off" | "intermittent" | "low" | "high" | "washerInUse" | "automaticPresent" | "$unknown";
 export const WiperStatus = {
     unavailable: "unavailable",
     off: "off",
@@ -29,4 +30,6 @@ export const WiperStatus = {
     high: "high",
     washerInUse: "washerInUse",
     automaticPresent: "automaticPresent",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

@@ -40,7 +40,7 @@ const GenericLocations_ROOT = ["on-bridges", "in-tunnels", "entering-or-leaving-
         "through", "area-of", "under", "over", "from", "approaching", "entering-at", "exiting-at", "across-tracks",
         "in-street", "on-curve", "shoulder", "crossover", "cross-road", "side-road", "bus-stop", "intersection",
         "roadside-park"] as readonly $.GenericLocations[];
-const GenericLocations_ADDITIONS = [] as readonly $.GenericLocations[];
+const GenericLocations_ADDITIONS = ["$unknown"] as readonly $.GenericLocations[];
 const GenericLocations_NUMBERS = { "on-bridges": 0, "in-tunnels": 1, "entering-or-leaving-tunnels": 2, "on-ramps": 3,
         "in-road-construction-area": 4, "around-a-curve": 5, "on-curve": 88, "on-tracks": 72, "in-street": 87,
         shoulder: 89, "on-minor-roads": 6, "in-the-opposing-lanes": 7, "adjacent-to-roadway": 8, "across-tracks": 86,
@@ -81,8 +81,8 @@ const GenericLocations_EXTENSIONS = { "on-bridges": false, "in-tunnels": false, 
         "park-and-ride-lot": false, "on-the-right": false, "on-the-left": false, "in-the-center": false,
         "in-the-opposite-direction": false, "cross-traffic": false, "northbound-traffic": false,
         "eastbound-traffic": false, "southbound-traffic": false, "westbound-traffic": false, north: false, south: false,
-        east: false, west: false, northeast: false, northwest: false, southeast: false,
-        southwest: false } as Record<$.GenericLocations, boolean>;
+        east: false, west: false, northeast: false, northwest: false, southeast: false, southwest: false,
+        $unknown: true } as Record<$.GenericLocations, boolean>;
 const IncidentResponseEquipment_ROOT =
         ["ground-fire-suppression", "heavy-ground-equipment", "aircraft", "marine-equipment", "support-equipment",
         "medical-rescue-unit", "other", "ground-fire-suppression-other", "engine", "truck-or-aerial", "quint",
@@ -99,7 +99,7 @@ const IncidentResponseEquipment_ROOT =
         "swat-team-van", "track-laying-vehicle", "unknown-vehicle", "white-lining-vehicle", "dump-truck",
         "supervisor-vehicle", "snow-blower", "rotary-snow-blower", "road-grader", "steam-truck",
         "flatbed-tow"] as readonly $.IncidentResponseEquipment[];
-const IncidentResponseEquipment_ADDITIONS = [] as readonly $.IncidentResponseEquipment[];
+const IncidentResponseEquipment_ADDITIONS = ["$unknown"] as readonly $.IncidentResponseEquipment[];
 const IncidentResponseEquipment_NUMBERS =
         { "ground-fire-suppression": 0, "heavy-ground-equipment": 1, aircraft: 2, "marine-equipment": 3,
         "support-equipment": 4, "medical-rescue-unit": 5, other: 6, "ground-fire-suppression-other": 7, engine: 8,
@@ -118,27 +118,27 @@ const IncidentResponseEquipment_NUMBERS =
         snowplow: 59, "steam-roller": 60, "swat-team-van": 61, "track-laying-vehicle": 62, "unknown-vehicle": 63,
         "white-lining-vehicle": 64, "dump-truck": 65, "supervisor-vehicle": 66, "snow-blower": 67,
         "rotary-snow-blower": 68, "road-grader": 69, "steam-truck": 70 } as Record<$.IncidentResponseEquipment, number>;
-const IncidentResponseEquipment_EXTENSIONS = { "ground-fire-suppression": false, "heavy-ground-equipment": false,
-        aircraft: false, "marine-equipment": false, "support-equipment": false, "medical-rescue-unit": false,
-        other: false, "ground-fire-suppression-other": false, engine: false, "truck-or-aerial": false, quint: false,
-        "tanker-pumper-combination": false, "brush-truck": false, "aircraft-rescue-firefighting": false,
-        "heavy-ground-equipment-other": false, "dozer-or-plow": false, tractor: false, "tanker-or-tender": false,
-        "aircraft-other": false, "aircraft-fixed-wing-tanker": false, helitanker: false, helicopter: false,
-        "marine-equipment-other": false, "fire-boat-with-pump": false, "boat-no-pump": false,
-        "support-apparatus-other": false, "breathing-apparatus-support": false, "light-and-air-unit": false,
-        "medical-rescue-unit-other": false, "rescue-unit": false, "urban-search-rescue-unit": false,
-        "high-angle-rescue": false, "crash-fire-rescue": false, "bLS-unit": false, "aLS-unit": false,
-        "mobile-command-post": false, "chief-officer-car": false, "hAZMAT-unit": false, "type-i-hand-crew": false,
-        "type-ii-hand-crew": false, "privately-owned-vehicle": false, "other-apparatus-resource": false,
-        ambulance: false, "bomb-squad-van": false, "combine-harvester": false, "construction-vehicle": false,
-        "farm-tractor": false, "grass-cutting-machines": false, "hAZMAT-containment-tow": false, "heavy-tow": false,
-        "light-tow": false, "flatbed-tow": false, "hedge-cutting-machines": false, "mobile-crane": false,
-        "refuse-collection-vehicle": false, "resurfacing-vehicle": false, "road-sweeper": false,
-        "roadside-litter-collection-crews": false, "salvage-vehicle": false, "sand-truck": false, snowplow: false,
-        "steam-roller": false, "swat-team-van": false, "track-laying-vehicle": false, "unknown-vehicle": false,
-        "white-lining-vehicle": false, "dump-truck": false, "supervisor-vehicle": false, "snow-blower": false,
-        "rotary-snow-blower": false, "road-grader": false, "steam-truck": false } as Record<$.IncidentResponseEquipment,
-        boolean>;
+const IncidentResponseEquipment_EXTENSIONS =
+        { "ground-fire-suppression": false, "heavy-ground-equipment": false, aircraft: false, "marine-equipment": false,
+        "support-equipment": false, "medical-rescue-unit": false, other: false, "ground-fire-suppression-other": false,
+        engine: false, "truck-or-aerial": false, quint: false, "tanker-pumper-combination": false, "brush-truck": false,
+        "aircraft-rescue-firefighting": false, "heavy-ground-equipment-other": false, "dozer-or-plow": false,
+        tractor: false, "tanker-or-tender": false, "aircraft-other": false, "aircraft-fixed-wing-tanker": false,
+        helitanker: false, helicopter: false, "marine-equipment-other": false, "fire-boat-with-pump": false,
+        "boat-no-pump": false, "support-apparatus-other": false, "breathing-apparatus-support": false,
+        "light-and-air-unit": false, "medical-rescue-unit-other": false, "rescue-unit": false,
+        "urban-search-rescue-unit": false, "high-angle-rescue": false, "crash-fire-rescue": false, "bLS-unit": false,
+        "aLS-unit": false, "mobile-command-post": false, "chief-officer-car": false, "hAZMAT-unit": false,
+        "type-i-hand-crew": false, "type-ii-hand-crew": false, "privately-owned-vehicle": false,
+        "other-apparatus-resource": false, ambulance: false, "bomb-squad-van": false, "combine-harvester": false,
+        "construction-vehicle": false, "farm-tractor": false, "grass-cutting-machines": false,
+        "hAZMAT-containment-tow": false, "heavy-tow": false, "light-tow": false, "flatbed-tow": false,
+        "hedge-cutting-machines": false, "mobile-crane": false, "refuse-collection-vehicle": false,
+        "resurfacing-vehicle": false, "road-sweeper": false, "roadside-litter-collection-crews": false,
+        "salvage-vehicle": false, "sand-truck": false, snowplow: false, "steam-roller": false, "swat-team-van": false,
+        "track-laying-vehicle": false, "unknown-vehicle": false, "white-lining-vehicle": false, "dump-truck": false,
+        "supervisor-vehicle": false, "snow-blower": false, "rotary-snow-blower": false, "road-grader": false,
+        "steam-truck": false, $unknown: true } as Record<$.IncidentResponseEquipment, boolean>;
 const BOUNDS = new Bounds(1, 500, false);
 const ALPHABET =
         "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\u0008\u0009\u000a\u000b\u000c\u000d\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f";
@@ -146,7 +146,7 @@ const ResponderGroupAffected_ROOT = ["emergency-vehicle-units", "federal-law-enf
         "county-police-units", "local-police-units", "ambulance-units", "rescue-units", "fire-units", "hAZMAT-units",
         "light-tow-unit", "heavy-tow-unit", "freeway-service-patrols", "transportation-response-units",
         "private-contractor-response-units"] as readonly $.ResponderGroupAffected[];
-const ResponderGroupAffected_ADDITIONS = [] as readonly $.ResponderGroupAffected[];
+const ResponderGroupAffected_ADDITIONS = ["$unknown"] as readonly $.ResponderGroupAffected[];
 const ResponderGroupAffected_NUMBERS = { "emergency-vehicle-units": 0, "federal-law-enforcement-units": 1,
         "state-police-units": 2, "county-police-units": 3, "local-police-units": 4, "ambulance-units": 5,
         "rescue-units": 6, "fire-units": 7, "hAZMAT-units": 8, "light-tow-unit": 9, "heavy-tow-unit": 10,
@@ -157,7 +157,7 @@ const ResponderGroupAffected_EXTENSIONS =
         "county-police-units": false, "local-police-units": false, "ambulance-units": false, "rescue-units": false,
         "fire-units": false, "hAZMAT-units": false, "light-tow-unit": false, "heavy-tow-unit": false,
         "freeway-service-patrols": false, "transportation-response-units": false,
-        "private-contractor-response-units": false } as Record<$.ResponderGroupAffected, boolean>;
+        "private-contractor-response-units": false, $unknown: true } as Record<$.ResponderGroupAffected, boolean>;
 const VehicleGroupAffected_ROOT = ["all-vehicles", "bicycles", "motorcycles", "cars", "light-vehicles",
         "cars-and-light-vehicles", "cars-with-trailers", "cars-with-recreational-trailers", "vehicles-with-trailers",
         "heavy-vehicles", "trucks", "buses", "articulated-buses", "school-buses", "vehicles-with-semi-trailers",
@@ -167,7 +167,7 @@ const VehicleGroupAffected_ROOT = ["all-vehicles", "bicycles", "motorcycles", "c
         "vehicles-with-parking-permits", "vehicles-with-catalytic-converters", "vehicles-without-catalytic-converters",
         "gas-powered-vehicles", "diesel-powered-vehicles", "lPG-vehicles", "military-convoys",
         "military-vehicles"] as readonly $.VehicleGroupAffected[];
-const VehicleGroupAffected_ADDITIONS = [] as readonly $.VehicleGroupAffected[];
+const VehicleGroupAffected_ADDITIONS = ["$unknown"] as readonly $.VehicleGroupAffected[];
 const VehicleGroupAffected_NUMBERS = { "all-vehicles": 0, bicycles: 1, motorcycles: 2, cars: 3, "light-vehicles": 4,
         "cars-and-light-vehicles": 5, "cars-with-trailers": 6, "cars-with-recreational-trailers": 7,
         "vehicles-with-trailers": 8, "heavy-vehicles": 9, trucks: 10, buses: 11, "articulated-buses": 12,
@@ -188,8 +188,8 @@ const VehicleGroupAffected_EXTENSIONS = { "all-vehicles": false, bicycles: false
         "vehicles-with-even-numbered-license-plates": false, "vehicles-with-odd-numbered-license-plates": false,
         "vehicles-with-parking-permits": false, "vehicles-with-catalytic-converters": false,
         "vehicles-without-catalytic-converters": false, "gas-powered-vehicles": false, "diesel-powered-vehicles": false,
-        "lPG-vehicles": false, "military-convoys": false, "military-vehicles": false } as Record<$.VehicleGroupAffected,
-        boolean>;
+        "lPG-vehicles": false, "military-convoys": false, "military-vehicles": false,
+        $unknown: true } as Record<$.VehicleGroupAffected, boolean>;
 const BOUNDS_2 = new Bounds(1, 100, false);
 const BOUNDS_3 = new Bounds(0, 65535, false);
 
@@ -202,7 +202,8 @@ export function decodeGenericLocations(bits: BitBuffer): $.GenericLocations {
 export function encodeGenericLocations(bits: BitBuffer, value: $.GenericLocations): void {
     if (GenericLocations_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, GenericLocations_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                GenericLocations_NUMBERS[UperRuntime.known(value, "GenericLocations")]);
     } else {
         bits.append(0, 1);
         bits.append(GenericLocations_NUMBERS[value], 7);
@@ -218,7 +219,8 @@ export function decodeIncidentResponseEquipment(bits: BitBuffer): $.IncidentResp
 export function encodeIncidentResponseEquipment(bits: BitBuffer, value: $.IncidentResponseEquipment): void {
     if (IncidentResponseEquipment_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, IncidentResponseEquipment_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                IncidentResponseEquipment_NUMBERS[UperRuntime.known(value, "IncidentResponseEquipment")]);
     } else {
         bits.append(0, 1);
         bits.append(IncidentResponseEquipment_NUMBERS[value], 7);
@@ -242,7 +244,8 @@ export function decodeResponderGroupAffected(bits: BitBuffer): $.ResponderGroupA
 export function encodeResponderGroupAffected(bits: BitBuffer, value: $.ResponderGroupAffected): void {
     if (ResponderGroupAffected_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ResponderGroupAffected_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                ResponderGroupAffected_NUMBERS[UperRuntime.known(value, "ResponderGroupAffected")]);
     } else {
         bits.append(0, 1);
         bits.append(ResponderGroupAffected_NUMBERS[value], 4);
@@ -258,7 +261,8 @@ export function decodeVehicleGroupAffected(bits: BitBuffer): $.VehicleGroupAffec
 export function encodeVehicleGroupAffected(bits: BitBuffer, value: $.VehicleGroupAffected): void {
     if (VehicleGroupAffected_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, VehicleGroupAffected_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits,
+                VehicleGroupAffected_NUMBERS[UperRuntime.known(value, "VehicleGroupAffected")]);
     } else {
         bits.append(0, 1);
         bits.append(VehicleGroupAffected_NUMBERS[value], 6);

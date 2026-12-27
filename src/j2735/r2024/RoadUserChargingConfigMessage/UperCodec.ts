@@ -38,20 +38,21 @@ const ALPHABET =
         "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\u0008\u0009\u000a\u000b\u000c\u000d\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f";
 const ChargingConfig_EnumeratedReportSched_ROOT =
         ["hourly", "weekly", "monthly", "quarterly"] as readonly $.ChargingConfig_EnumeratedReportSched[];
-const ChargingConfig_EnumeratedReportSched_ADDITIONS = [] as readonly $.ChargingConfig_EnumeratedReportSched[];
+const ChargingConfig_EnumeratedReportSched_ADDITIONS =
+        ["$unknown"] as readonly $.ChargingConfig_EnumeratedReportSched[];
 const ChargingConfig_EnumeratedReportSched_NUMBERS =
         { hourly: 0, weekly: 1, monthly: 2, quarterly: 3 } as Record<$.ChargingConfig_EnumeratedReportSched, number>;
 const ChargingConfig_EnumeratedReportSched_EXTENSIONS = { hourly: false, weekly: false, monthly: false,
-        quarterly: false } as Record<$.ChargingConfig_EnumeratedReportSched, boolean>;
+        quarterly: false, $unknown: true } as Record<$.ChargingConfig_EnumeratedReportSched, boolean>;
 const ConfigInfo_EnumeratedConfigurationFeeType_ROOT = ["excluded", "replacesOtherCharges",
         "addedToOtherCharges"] as readonly $.ConfigInfo_EnumeratedConfigurationFeeType[];
 const ConfigInfo_EnumeratedConfigurationFeeType_ADDITIONS =
-        [] as readonly $.ConfigInfo_EnumeratedConfigurationFeeType[];
+        ["$unknown"] as readonly $.ConfigInfo_EnumeratedConfigurationFeeType[];
 const BOUNDS_3 = new Bounds(0, 64, true);
 const ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS = { excluded: 0, replacesOtherCharges: 1,
         addedToOtherCharges: 2 } as Record<$.ConfigInfo_EnumeratedConfigurationFeeType, number>;
 const ConfigInfo_EnumeratedConfigurationFeeType_EXTENSIONS = { excluded: false, replacesOtherCharges: false,
-        addedToOtherCharges: false } as Record<$.ConfigInfo_EnumeratedConfigurationFeeType, boolean>;
+        addedToOtherCharges: false, $unknown: true } as Record<$.ConfigInfo_EnumeratedConfigurationFeeType, boolean>;
 const BOUNDS_4 = new Bounds(10, 10, false);
 const BOUNDS_5 = new Bounds(2, 2, true);
 const Extent_ROOT = ["useInstantlyOnly", "useFor3meters", "useFor10meters", "useFor50meters", "useFor100meters",
@@ -65,14 +66,14 @@ const Extent_NUMBERS = { useInstantlyOnly: 0, useFor3meters: 1, useFor10meters: 
         useFor5000000meters: 13, useFor10000000meters: 14, forever: 15 } as Record<$Common.Extent, number>;
 const BOUNDS_7 = new Bounds(1, 5, true);
 const Driven_ROOT = ["perMin", "perHour", "perDay", "perDistMile", "perDistKilo"] as readonly $.Driven[];
-const Driven_ADDITIONS = [] as readonly $.Driven[];
+const Driven_ADDITIONS = ["$unknown"] as readonly $.Driven[];
 const Parked_ROOT = ["perMin", "perHour", "perDay"] as readonly $.Parked[];
-const Parked_ADDITIONS = [] as readonly $.Parked[];
+const Parked_ADDITIONS = ["$unknown"] as readonly $.Parked[];
 const Driven_NUMBERS = { perMin: 0, perHour: 1, perDay: 2, perDistMile: 3, perDistKilo: 4 } as Record<$.Driven, number>;
-const Driven_EXTENSIONS = { perMin: false, perHour: false, perDay: false, perDistMile: false,
-        perDistKilo: false } as Record<$.Driven, boolean>;
+const Driven_EXTENSIONS = { perMin: false, perHour: false, perDay: false, perDistMile: false, perDistKilo: false,
+        $unknown: true } as Record<$.Driven, boolean>;
 const Parked_NUMBERS = { perMin: 0, perHour: 1, perDay: 2 } as Record<$.Parked, number>;
-const Parked_EXTENSIONS = { perMin: false, perHour: false, perDay: false } as Record<$.Parked, boolean>;
+const Parked_EXTENSIONS = { perMin: false, perHour: false, perDay: false, $unknown: true } as Record<$.Parked, boolean>;
 
 export function decodeRoadUserChargingConfigMessage(bits: BitBuffer): $.RoadUserChargingConfigMessage {
     const extensions = bits.consumeBit();
@@ -190,7 +191,8 @@ export function encodeChargingConfig(bits: BitBuffer, value: $.ChargingConfig): 
     encodeConfigInfo(bits, configInfo);
     if (ChargingConfig_EnumeratedReportSched_EXTENSIONS[reportSched]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ChargingConfig_EnumeratedReportSched_NUMBERS[reportSched]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ChargingConfig_EnumeratedReportSched_NUMBERS[
+                UperRuntime.known(reportSched, "ChargingConfig.EnumeratedReportSched")]);
     } else {
         bits.append(0, 1);
         bits.append(ChargingConfig_EnumeratedReportSched_NUMBERS[reportSched], 2);
@@ -215,7 +217,8 @@ export function encodeChargingConfig_EnumeratedReportSched(bits: BitBuffer,
         value: $.ChargingConfig_EnumeratedReportSched): void {
     if (ChargingConfig_EnumeratedReportSched_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ChargingConfig_EnumeratedReportSched_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ChargingConfig_EnumeratedReportSched_NUMBERS[
+                UperRuntime.known(value, "ChargingConfig.EnumeratedReportSched")]);
     } else {
         bits.append(0, 1);
         bits.append(ChargingConfig_EnumeratedReportSched_NUMBERS[value], 2);
@@ -275,8 +278,8 @@ export function encodeConfigInfo(bits: BitBuffer, value: $.ConfigInfo): void {
     $Common_UperCodec.encodeDDateTime(bits, expirationDate);
     if (ConfigInfo_EnumeratedConfigurationFeeType_EXTENSIONS[configurationFeeType]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits,
-                ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[configurationFeeType]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[
+                UperRuntime.known(configurationFeeType, "ConfigInfo.EnumeratedConfigurationFeeType")]);
     } else {
         bits.append(0, 1);
         bits.append(ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[configurationFeeType], 2);
@@ -295,7 +298,8 @@ export function encodeConfigInfo_EnumeratedConfigurationFeeType(bits: BitBuffer,
         value: $.ConfigInfo_EnumeratedConfigurationFeeType): void {
     if (ConfigInfo_EnumeratedConfigurationFeeType_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[
+                UperRuntime.known(value, "ConfigInfo.EnumeratedConfigurationFeeType")]);
     } else {
         bits.append(0, 1);
         bits.append(ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value], 2);
@@ -671,7 +675,8 @@ export function encodeChargingUnits(bits: BitBuffer, value: $.ChargingUnits): vo
             bits.append(0, 1);
             if (Driven_EXTENSIONS[value.value]) {
                 bits.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(bits, Driven_NUMBERS[value.value]);
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        Driven_NUMBERS[UperRuntime.known(value.value, "Driven")]);
             } else {
                 bits.append(0, 1);
                 bits.append(Driven_NUMBERS[value.value], 3);
@@ -683,7 +688,8 @@ export function encodeChargingUnits(bits: BitBuffer, value: $.ChargingUnits): vo
             bits.append(1, 1);
             if (Parked_EXTENSIONS[value.value]) {
                 bits.append(1, 1);
-                UperRuntime.appendNormallySmallWholeNumber(bits, Parked_NUMBERS[value.value]);
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        Parked_NUMBERS[UperRuntime.known(value.value, "Parked")]);
             } else {
                 bits.append(0, 1);
                 bits.append(Parked_NUMBERS[value.value], 2);
@@ -704,7 +710,7 @@ export function decodeDriven(bits: BitBuffer): $.Driven {
 export function encodeDriven(bits: BitBuffer, value: $.Driven): void {
     if (Driven_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, Driven_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, Driven_NUMBERS[UperRuntime.known(value, "Driven")]);
     } else {
         bits.append(0, 1);
         bits.append(Driven_NUMBERS[value], 3);
@@ -719,7 +725,7 @@ export function decodeParked(bits: BitBuffer): $.Parked {
 export function encodeParked(bits: BitBuffer, value: $.Parked): void {
     if (Parked_EXTENSIONS[value]) {
         bits.append(1, 1);
-        UperRuntime.appendNormallySmallWholeNumber(bits, Parked_NUMBERS[value]);
+        UperRuntime.appendNormallySmallWholeNumber(bits, Parked_NUMBERS[UperRuntime.known(value, "Parked")]);
     } else {
         bits.append(0, 1);
         bits.append(Parked_NUMBERS[value], 2);

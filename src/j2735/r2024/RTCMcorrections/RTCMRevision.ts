@@ -20,10 +20,12 @@
  * the License.
  *============================================================================*/
 
-export type RTCMRevision = "unknown" | "rtcmRev2" | "rtcmRev3" | "reserved";
+export type RTCMRevision = "unknown" | "rtcmRev2" | "rtcmRev3" | "reserved" | "$unknown";
 export const RTCMRevision = {
     unknown: "unknown",
     rtcmRev2: "rtcmRev2",
     rtcmRev3: "rtcmRev3",
     reserved: "reserved",
+    /** An item that a later version added.  It can't be written. */
+    $unknown: "$unknown",
 } as const;

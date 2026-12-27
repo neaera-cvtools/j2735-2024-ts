@@ -30,11 +30,11 @@ import * as $RoadSideAlert_UperCodec from "../RoadSideAlert/UperCodec.ts";
 
 const ResponseType_ROOT = ["notInUseOrNotEquipped", "emergency", "nonEmergency", "pursuit", "stationary", "slowMoving",
         "stopAndGoMovement"] as readonly $Common.ResponseType[];
-const ResponseType_ADDITIONS = [] as readonly $Common.ResponseType[];
+const ResponseType_ADDITIONS = ["$unknown"] as readonly $Common.ResponseType[];
 const VehicleType_ROOT = ["none", "unknown", "special", "moto", "car", "carOther", "bus", "axleCnt2", "axleCnt3",
         "axleCnt4", "axleCnt4Trailer", "axleCnt5Trailer", "axleCnt6Trailer", "axleCnt5MultiTrailer",
         "axleCnt6MultiTrailer", "axleCnt7MultiTrailer"] as readonly $Common.VehicleType[];
-const VehicleType_ADDITIONS = [] as readonly $Common.VehicleType[];
+const VehicleType_ADDITIONS = ["$unknown"] as readonly $Common.VehicleType[];
 const VehicleGroupAffected_ROOT = ["all-vehicles", "bicycles", "motorcycles", "cars", "light-vehicles",
         "cars-and-light-vehicles", "cars-with-trailers", "cars-with-recreational-trailers", "vehicles-with-trailers",
         "heavy-vehicles", "trucks", "buses", "articulated-buses", "school-buses", "vehicles-with-semi-trailers",
@@ -44,7 +44,7 @@ const VehicleGroupAffected_ROOT = ["all-vehicles", "bicycles", "motorcycles", "c
         "vehicles-with-parking-permits", "vehicles-with-catalytic-converters", "vehicles-without-catalytic-converters",
         "gas-powered-vehicles", "diesel-powered-vehicles", "lPG-vehicles", "military-convoys",
         "military-vehicles"] as readonly $ITIS.VehicleGroupAffected[];
-const VehicleGroupAffected_ADDITIONS = [] as readonly $ITIS.VehicleGroupAffected[];
+const VehicleGroupAffected_ADDITIONS = ["$unknown"] as readonly $ITIS.VehicleGroupAffected[];
 const IncidentResponseEquipment_ROOT =
         ["ground-fire-suppression", "heavy-ground-equipment", "aircraft", "marine-equipment", "support-equipment",
         "medical-rescue-unit", "other", "ground-fire-suppression-other", "engine", "truck-or-aerial", "quint",
@@ -61,18 +61,19 @@ const IncidentResponseEquipment_ROOT =
         "swat-team-van", "track-laying-vehicle", "unknown-vehicle", "white-lining-vehicle", "dump-truck",
         "supervisor-vehicle", "snow-blower", "rotary-snow-blower", "road-grader", "steam-truck",
         "flatbed-tow"] as readonly $ITIS.IncidentResponseEquipment[];
-const IncidentResponseEquipment_ADDITIONS = [] as readonly $ITIS.IncidentResponseEquipment[];
+const IncidentResponseEquipment_ADDITIONS = ["$unknown"] as readonly $ITIS.IncidentResponseEquipment[];
 const ResponderGroupAffected_ROOT = ["emergency-vehicle-units", "federal-law-enforcement-units", "state-police-units",
         "county-police-units", "local-police-units", "ambulance-units", "rescue-units", "fire-units", "hAZMAT-units",
         "light-tow-unit", "heavy-tow-unit", "freeway-service-patrols", "transportation-response-units",
         "private-contractor-response-units"] as readonly $ITIS.ResponderGroupAffected[];
-const ResponderGroupAffected_ADDITIONS = [] as readonly $ITIS.ResponderGroupAffected[];
+const ResponderGroupAffected_ADDITIONS = ["$unknown"] as readonly $ITIS.ResponderGroupAffected[];
 const BOUNDS = new Bounds(0, 527040, false);
 const BOUNDS_2 = new Bounds(4, 4, false);
 const ResponseType_NUMBERS = { notInUseOrNotEquipped: 0, emergency: 1, nonEmergency: 2, pursuit: 3, stationary: 4,
         slowMoving: 5, stopAndGoMovement: 6 } as Record<$Common.ResponseType, number>;
 const ResponseType_EXTENSIONS = { notInUseOrNotEquipped: false, emergency: false, nonEmergency: false, pursuit: false,
-        stationary: false, slowMoving: false, stopAndGoMovement: false } as Record<$Common.ResponseType, boolean>;
+        stationary: false, slowMoving: false, stopAndGoMovement: false, $unknown: true } as Record<$Common.ResponseType,
+        boolean>;
 const BOUNDS_3 = new Bounds(0, 255, false);
 const VehicleType_NUMBERS = { none: 0, unknown: 1, special: 2, moto: 3, car: 4, carOther: 5, bus: 6, axleCnt2: 7,
         axleCnt3: 8, axleCnt4: 9, axleCnt4Trailer: 10, axleCnt5Trailer: 11, axleCnt6Trailer: 12,
@@ -80,8 +81,8 @@ const VehicleType_NUMBERS = { none: 0, unknown: 1, special: 2, moto: 3, car: 4, 
         number>;
 const VehicleType_EXTENSIONS = { none: false, unknown: false, special: false, moto: false, car: false, carOther: false,
         bus: false, axleCnt2: false, axleCnt3: false, axleCnt4: false, axleCnt4Trailer: false, axleCnt5Trailer: false,
-        axleCnt6Trailer: false, axleCnt5MultiTrailer: false, axleCnt6MultiTrailer: false,
-        axleCnt7MultiTrailer: false } as Record<$Common.VehicleType, boolean>;
+        axleCnt6Trailer: false, axleCnt5MultiTrailer: false, axleCnt6MultiTrailer: false, axleCnt7MultiTrailer: false,
+        $unknown: true } as Record<$Common.VehicleType, boolean>;
 const VehicleGroupAffected_NUMBERS = { "all-vehicles": 0, bicycles: 1, motorcycles: 2, cars: 3, "light-vehicles": 4,
         "cars-and-light-vehicles": 5, "cars-with-trailers": 6, "cars-with-recreational-trailers": 7,
         "vehicles-with-trailers": 8, "heavy-vehicles": 9, trucks: 10, buses: 11, "articulated-buses": 12,
@@ -103,8 +104,8 @@ const VehicleGroupAffected_EXTENSIONS = { "all-vehicles": false, bicycles: false
         "vehicles-with-even-numbered-license-plates": false, "vehicles-with-odd-numbered-license-plates": false,
         "vehicles-with-parking-permits": false, "vehicles-with-catalytic-converters": false,
         "vehicles-without-catalytic-converters": false, "gas-powered-vehicles": false, "diesel-powered-vehicles": false,
-        "lPG-vehicles": false, "military-convoys": false,
-        "military-vehicles": false } as Record<$ITIS.VehicleGroupAffected, boolean>;
+        "lPG-vehicles": false, "military-convoys": false, "military-vehicles": false,
+        $unknown: true } as Record<$ITIS.VehicleGroupAffected, boolean>;
 const IncidentResponseEquipment_NUMBERS =
         { "ground-fire-suppression": 0, "heavy-ground-equipment": 1, aircraft: 2, "marine-equipment": 3,
         "support-equipment": 4, "medical-rescue-unit": 5, other: 6, "ground-fire-suppression-other": 7, engine: 8,
@@ -144,7 +145,7 @@ const IncidentResponseEquipment_EXTENSIONS =
         "salvage-vehicle": false, "sand-truck": false, snowplow: false, "steam-roller": false, "swat-team-van": false,
         "track-laying-vehicle": false, "unknown-vehicle": false, "white-lining-vehicle": false, "dump-truck": false,
         "supervisor-vehicle": false, "snow-blower": false, "rotary-snow-blower": false, "road-grader": false,
-        "steam-truck": false } as Record<$ITIS.IncidentResponseEquipment, boolean>;
+        "steam-truck": false, $unknown: true } as Record<$ITIS.IncidentResponseEquipment, boolean>;
 const ResponderGroupAffected_NUMBERS = { "emergency-vehicle-units": 0, "federal-law-enforcement-units": 1,
         "state-police-units": 2, "county-police-units": 3, "local-police-units": 4, "ambulance-units": 5,
         "rescue-units": 6, "fire-units": 7, "hAZMAT-units": 8, "light-tow-unit": 9, "heavy-tow-unit": 10,
@@ -155,7 +156,7 @@ const ResponderGroupAffected_EXTENSIONS =
         "county-police-units": false, "local-police-units": false, "ambulance-units": false, "rescue-units": false,
         "fire-units": false, "hAZMAT-units": false, "light-tow-unit": false, "heavy-tow-unit": false,
         "freeway-service-patrols": false, "transportation-response-units": false,
-        "private-contractor-response-units": false } as Record<$ITIS.ResponderGroupAffected, boolean>;
+        "private-contractor-response-units": false, $unknown: true } as Record<$ITIS.ResponderGroupAffected, boolean>;
 const BOUNDS_4 = new Bounds(1, 4, false);
 
 export function decodeEmergencyVehicleAlert(bits: BitBuffer): $.EmergencyVehicleAlert {
@@ -263,7 +264,8 @@ export function encodeEmergencyVehicleAlert(bits: BitBuffer, value: $.EmergencyV
     if (responseTypePresent) {
         if (ResponseType_EXTENSIONS[responseType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[responseType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponseType_NUMBERS[UperRuntime.known(responseType, "ResponseType")]);
         } else {
             bits.append(0, 1);
             bits.append(ResponseType_NUMBERS[responseType], 3);
@@ -278,7 +280,8 @@ export function encodeEmergencyVehicleAlert(bits: BitBuffer, value: $.EmergencyV
     if (basicTypePresent) {
         if (VehicleType_EXTENSIONS[basicType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleType_NUMBERS[basicType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleType_NUMBERS[UperRuntime.known(basicType, "VehicleType")]);
         } else {
             bits.append(0, 1);
             bits.append(VehicleType_NUMBERS[basicType], 4);
@@ -287,7 +290,8 @@ export function encodeEmergencyVehicleAlert(bits: BitBuffer, value: $.EmergencyV
     if (vehicleTypePresent) {
         if (VehicleGroupAffected_EXTENSIONS[vehicleType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleGroupAffected_NUMBERS[vehicleType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleGroupAffected_NUMBERS[UperRuntime.known(vehicleType, "VehicleGroupAffected")]);
         } else {
             bits.append(0, 1);
             bits.append(VehicleGroupAffected_NUMBERS[vehicleType], 6);
@@ -296,7 +300,8 @@ export function encodeEmergencyVehicleAlert(bits: BitBuffer, value: $.EmergencyV
     if (responseEquipPresent) {
         if (IncidentResponseEquipment_EXTENSIONS[responseEquip]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, IncidentResponseEquipment_NUMBERS[responseEquip]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    IncidentResponseEquipment_NUMBERS[UperRuntime.known(responseEquip, "IncidentResponseEquipment")]);
         } else {
             bits.append(0, 1);
             bits.append(IncidentResponseEquipment_NUMBERS[responseEquip], 7);
@@ -305,7 +310,8 @@ export function encodeEmergencyVehicleAlert(bits: BitBuffer, value: $.EmergencyV
     if (responderTypePresent) {
         if (ResponderGroupAffected_EXTENSIONS[responderType]) {
             bits.append(1, 1);
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponderGroupAffected_NUMBERS[responderType]);
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponderGroupAffected_NUMBERS[UperRuntime.known(responderType, "ResponderGroupAffected")]);
         } else {
             bits.append(0, 1);
             bits.append(ResponderGroupAffected_NUMBERS[responderType], 4);

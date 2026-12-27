@@ -26,36 +26,40 @@ import type * as $ from "./index.ts";
 import type * as $Common from "../Common/index.ts";
 import * as $Common_JerCodec from "../Common/JerCodec.ts";
 
-const PersonalDeviceUserType_ITEMS =
-        [{ name: "unavailable", number: 0, extension: false }, { name: "aPEDESTRIAN", number: 1,
-        extension: false }, { name: "aPEDALCYCLIST", number: 2, extension: false }, { name: "aPUBLICSAFETYWORKER",
-        number: 3, extension: false }, { name: "anANIMAL", number: 4, extension: false }] as readonly EnumItem[];
-const NumberOfParticipantsInCluster_ITEMS = [{ name: "unavailable", number: 0, extension: false },
-        { name: "small", number: 1, extension: false }, { name: "medium", number: 2, extension: false },
-        { name: "large", number: 3, extension: false }] as readonly EnumItem[];
+const PersonalDeviceUserType_ITEMS = [{ name: "unavailable", number: 0, extension: false },
+        { name: "aPEDESTRIAN", number: 1, extension: false }, { name: "aPEDALCYCLIST", number: 2, extension: false },
+        { name: "aPUBLICSAFETYWORKER", number: 3, extension: false }, { name: "anANIMAL", number: 4, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const NumberOfParticipantsInCluster_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "small",
+        number: 1, extension: false }, { name: "medium", number: 2, extension: false }, { name: "large", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const PublicSafetyEventResponderWorkerType_ITEMS = [{ name: "unavailable", number: 0,
         extension: false }, { name: "towOperater", number: 1, extension: false }, { name: "fireAndEMSWorker", number: 2,
         extension: false }, { name: "aDOTWorker", number: 3, extension: false }, { name: "lawEnforcement", number: 4,
         extension: false }, { name: "hazmatResponder", number: 5, extension: false }, { name: "animalControlWorker",
-        number: 6, extension: false }, { name: "otherPersonnel", number: 7, extension: false }] as readonly EnumItem[];
+        number: 6, extension: false }, { name: "otherPersonnel", number: 7, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
 const Attachment_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "stroller", number: 1,
         extension: false }, { name: "bicycleTrailer", number: 2, extension: false }, { name: "cart", number: 3,
         extension: false }, { name: "wheelchair", number: 4, extension: false }, { name: "otherWalkAssistAttachments",
-        number: 5, extension: false }, { name: "pet", number: 6, extension: false }] as readonly EnumItem[];
-const AnimalType_ITEMS = [{ name: "unavailable", number: 0, extension: false },
-        { name: "serviceUse", number: 1, extension: false }, { name: "pet", number: 2, extension: false },
-        { name: "farm", number: 3, extension: false }] as readonly EnumItem[];
-const HumanPropelledType_ITEMS = [{ name: "unavailable", number: 0, extension: false },
-        { name: "otherTypes", number: 1, extension: false }, { name: "onFoot", number: 2, extension: false },
-        { name: "skateboard", number: 3, extension: false }, { name: "pushOrKickScooter", number: 4, extension: false },
-        { name: "wheelchair", number: 5, extension: false }] as readonly EnumItem[];
+        number: 5, extension: false }, { name: "pet", number: 6, extension: false }, { name: "$unknown",
+        number: -2147483648, extension: true }] as readonly EnumItem[];
+const AnimalType_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "serviceUse", number: 1,
+        extension: false }, { name: "pet", number: 2, extension: false }, { name: "farm", number: 3,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const HumanPropelledType_ITEMS = [{ name: "unavailable", number: 0, extension: false }, { name: "otherTypes", number: 1,
+        extension: false }, { name: "onFoot", number: 2, extension: false }, { name: "skateboard", number: 3,
+        extension: false }, { name: "pushOrKickScooter", number: 4, extension: false }, { name: "wheelchair", number: 5,
+        extension: false }, { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 const AnimalPropelledType_ITEMS = [{ name: "unavailable", number: 0, extension: false },
         { name: "otherTypes", number: 1, extension: false }, { name: "animalMounted", number: 2, extension: false },
-        { name: "animalDrawnCarriage", number: 3, extension: false }] as readonly EnumItem[];
-const MotorizedPropelledType_ITEMS = [{ name: "unavailable", number: 0, extension: false },
-        { name: "otherTypes", number: 1, extension: false }, { name: "wheelChair", number: 2, extension: false },
-        { name: "bicycle", number: 3, extension: false }, { name: "scooter", number: 4, extension: false },
-        { name: "selfBalancingDevice", number: 5, extension: false }] as readonly EnumItem[];
+        { name: "animalDrawnCarriage", number: 3, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
+const MotorizedPropelledType_ITEMS =
+        [{ name: "unavailable", number: 0, extension: false }, { name: "otherTypes", number: 1, extension: false },
+        { name: "wheelChair", number: 2, extension: false }, { name: "bicycle", number: 3, extension: false },
+        { name: "scooter", number: 4, extension: false }, { name: "selfBalancingDevice", number: 5, extension: false },
+        { name: "$unknown", number: -2147483648, extension: true }] as readonly EnumItem[];
 
 export function decodePersonalSafetyMessage(json: JsonValue): $.PersonalSafetyMessage {
     const members = JerRuntime.obj(json, "PersonalSafetyMessage");
@@ -223,7 +227,7 @@ export function encodePersonalSafetyMessage(value: $.PersonalSafetyMessage): Jso
     const animalTypePresent = animalType !== undefined;
     const regionalPresent = regional !== undefined;
     const members: JsonObject = new Map();
-    members.set("basicType", basicType);
+    members.set("basicType", JerRuntime.known(basicType, "PersonalDeviceUserType"));
     members.set("secMark", JerRuntime.number(secMark));
     members.set("msgCnt", JerRuntime.number(msgCnt));
     members.set("id", toHex(id));
@@ -253,13 +257,13 @@ export function encodePersonalSafetyMessage(value: $.PersonalSafetyMessage): Jso
         members.set("crossState", crossState);
     }
     if (clusterSizePresent) {
-        members.set("clusterSize", clusterSize);
+        members.set("clusterSize", JerRuntime.known(clusterSize, "NumberOfParticipantsInCluster"));
     }
     if (clusterRadiusPresent) {
         members.set("clusterRadius", JerRuntime.number(clusterRadius));
     }
     if (eventResponderTypePresent) {
-        members.set("eventResponderType", eventResponderType);
+        members.set("eventResponderType", JerRuntime.known(eventResponderType, "PublicSafetyEventResponderWorkerType"));
     }
     if (activityTypePresent) {
         members.set("activityType", JerRuntime.toBitStringOfAnySize(activityType));
@@ -274,13 +278,13 @@ export function encodePersonalSafetyMessage(value: $.PersonalSafetyMessage): Jso
         members.set("sizing", JerRuntime.toBitStringOfAnySize(sizing));
     }
     if (attachmentPresent) {
-        members.set("attachment", attachment);
+        members.set("attachment", JerRuntime.known(attachment, "Attachment"));
     }
     if (attachmentRadiusPresent) {
         members.set("attachmentRadius", JerRuntime.number(attachmentRadius));
     }
     if (animalTypePresent) {
-        members.set("animalType", animalType);
+        members.set("animalType", JerRuntime.known(animalType, "AnimalType"));
     }
     if (regionalPresent) {
         members.set("regional", encodePersonalSafetyMessage_SequenceOfRegional(regional));
@@ -328,15 +332,15 @@ export function encodePropelledInformation(value: $.PropelledInformation): JsonV
     let json2: JsonValue;
     switch (value.kind) {
         case "human": {
-            json2 = jsonObject(["human", value.value]);
+            json2 = jsonObject(["human", JerRuntime.known(value.value, "HumanPropelledType")]);
             break;
         }
         case "animal": {
-            json2 = jsonObject(["animal", value.value]);
+            json2 = jsonObject(["animal", JerRuntime.known(value.value, "AnimalPropelledType")]);
             break;
         }
         case "motor": {
-            json2 = jsonObject(["motor", value.value]);
+            json2 = jsonObject(["motor", JerRuntime.known(value.value, "MotorizedPropelledType")]);
             break;
         }
         default: {
@@ -351,7 +355,7 @@ export function decodeAnimalPropelledType(json: JsonValue): $.AnimalPropelledTyp
 }
 
 export function encodeAnimalPropelledType(value: $.AnimalPropelledType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "AnimalPropelledType");
 }
 
 export function decodeAnimalType(json: JsonValue): $.AnimalType {
@@ -359,7 +363,7 @@ export function decodeAnimalType(json: JsonValue): $.AnimalType {
 }
 
 export function encodeAnimalType(value: $.AnimalType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "AnimalType");
 }
 
 export function decodeAttachment(json: JsonValue): $.Attachment {
@@ -367,7 +371,7 @@ export function decodeAttachment(json: JsonValue): $.Attachment {
 }
 
 export function encodeAttachment(value: $.Attachment): JsonValue {
-    return value;
+    return JerRuntime.known(value, "Attachment");
 }
 
 export function decodeAttachmentRadius(json: JsonValue): $.AttachmentRadius {
@@ -384,7 +388,7 @@ export function decodeMotorizedPropelledType(json: JsonValue): $.MotorizedPropel
 }
 
 export function encodeMotorizedPropelledType(value: $.MotorizedPropelledType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "MotorizedPropelledType");
 }
 
 export function decodeNumberOfParticipantsInCluster(json: JsonValue): $.NumberOfParticipantsInCluster {
@@ -393,7 +397,7 @@ export function decodeNumberOfParticipantsInCluster(json: JsonValue): $.NumberOf
 }
 
 export function encodeNumberOfParticipantsInCluster(value: $.NumberOfParticipantsInCluster): JsonValue {
-    return value;
+    return JerRuntime.known(value, "NumberOfParticipantsInCluster");
 }
 
 export function decodeHumanPropelledType(json: JsonValue): $.HumanPropelledType {
@@ -401,7 +405,7 @@ export function decodeHumanPropelledType(json: JsonValue): $.HumanPropelledType 
 }
 
 export function encodeHumanPropelledType(value: $.HumanPropelledType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "HumanPropelledType");
 }
 
 export function decodePersonalAssistive(json: JsonValue): $.PersonalAssistive {
@@ -450,7 +454,7 @@ export function decodePersonalDeviceUserType(json: JsonValue): $.PersonalDeviceU
 }
 
 export function encodePersonalDeviceUserType(value: $.PersonalDeviceUserType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PersonalDeviceUserType");
 }
 
 export function decodePublicSafetyAndRoadWorkerActivity(json: JsonValue): $.PublicSafetyAndRoadWorkerActivity {
@@ -475,7 +479,7 @@ export function decodePublicSafetyEventResponderWorkerType(json: JsonValue): $.P
 }
 
 export function encodePublicSafetyEventResponderWorkerType(value: $.PublicSafetyEventResponderWorkerType): JsonValue {
-    return value;
+    return JerRuntime.known(value, "PublicSafetyEventResponderWorkerType");
 }
 
 export function decodeUserSizeAndBehaviour(json: JsonValue): $.UserSizeAndBehaviour {
